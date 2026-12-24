@@ -514,6 +514,30 @@ body.flightGuide222Active :is(#action19,#dockStatus22,#capture215-dock,#photoFin
  #flightGuideStart222{width:100%;min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){#flightGuide222 *,#flightGuide222 .flight222-scrim,#flightBulb222 .bulb222-inner,.flight222-rotate .rot222-phone,#flightRotateHint222 .rot222-phone{animation:none!important;transition:none!important}}
+</style><style id="onboard2351">
+/* V23.5.1: recommend destination-led flight first, keep manual camera control explicit. */
+#flightGuide222 .flight222-go{margin:18px 0 12px;padding:13px 16px;gap:13px;align-items:center;border:1px solid #b9c3a7;border-radius:8px;background:#e7ead9;color:#50604d;font-size:13px}
+#flightGuide222 .flight222-go svg{width:32px;height:32px;flex:0 0 32px;stroke:#617c5c}
+#flightGuide222 .flight222-go b{font-size:20px;line-height:1.3;color:#314f3b;margin-bottom:3px}
+#flightGuide222 .flight222-manual{font-size:12px;font-weight:650;color:#657961;margin:8px 0 0}
+#flightGuide222 .flight222-grid{margin:8px 0 14px}
+#flightGuide222 .flight222-footHint{font-size:12px;line-height:1.4;color:#697364}
+#flightGuide222.closing .flight222-go,#flightGuide222.closing .flight222-manual{opacity:0;transition:opacity .30s ease}
+@media(max-height:460px) and (min-width:551px){
+ #flightGuide222 .flight222-go{margin:8px 0 5px;padding:7px 10px;gap:8px;font-size:11px}
+ #flightGuide222 .flight222-go b{font-size:16px;margin-bottom:1px}
+ #flightGuide222 .flight222-go svg{width:25px;height:25px;flex-basis:25px}
+ #flightGuide222 .flight222-manual{margin-top:4px;font-size:11px}
+ #flightGuide222 .flight222-grid{margin:4px 0 6px}
+ #flightGuide222 .flight222-cardlet svg{height:44px}
+ #flightGuide222 .flight222-footHint{font-size:11px}
+}
+@media(max-width:550px){
+ #flightGuide222 .flight222-go{margin:12px 0 9px;padding:10px 12px;gap:9px}
+ #flightGuide222 .flight222-go b{font-size:17px}
+ #flightGuide222 .flight222-grid{margin:6px 0 9px}
+ #flightGuide222 .flight222-cardlet svg{height:51px}
+}
 </style><style id="finale-credits223">#board16 .board-credits223{display:grid;gap:3px;margin-top:8px;padding-top:3px;color:#d9d1b9;font:400 clamp(11px,1.1vw,13px)/1.45 system-ui,-apple-system,"Microsoft YaHei",sans-serif;letter-spacing:.025em}#board16[data-mode="start"] .board-credits223{display:none}#board16[data-mode="start"] .board-credits223[hidden]{display:none!important}@media(max-height:420px) and (orientation:landscape){#board16 .board-credits223{font-size:11px;gap:2px;margin-top:2px;padding:0}#board16:not([data-mode="start"]) .board-about{margin-top:7px}#board16:not([data-mode="start"]) .board-about summary{padding:4px 0}}</style><style id="credits-compact223">@media(max-height:420px) and (orientation:landscape){
  #board16:not([data-mode="start"]) .board-sheet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto auto auto auto auto;column-gap:clamp(15px,4vw,40px);row-gap:5px;align-content:center;align-items:start;justify-items:start;width:min(920px,100%);min-height:0;max-width:100%;padding:12px clamp(10px,3vw,26px)}
  #board16:not([data-mode="start"]) .board-kicker{grid-column:1;grid-row:1;margin:0;font-size:10px;line-height:1.3}
@@ -2993,7 +3017,7 @@ function setup(){if(el)return;const board=$('#board16'),host=board?.querySelecto
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
 window.postcard205={start,arrive,sample,board,mark,history,proof,close};
-})();</script><script type="module" src="./assets/scene-05.js?r=25c567b7ceb0"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();setTimeout(()=>{if(!window.V13READY)fallback()},11000);</script><script>/* V17 main-world controls rail. No cloning, moving, or onclick changes. */
+})();</script><script type="module" src="./assets/scene-05.js?r=e337608f8396"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();setTimeout(()=>{if(!window.V13READY)fallback()},11000);</script><script>/* V17 main-world controls rail. No cloning, moving, or onclick changes. */
 (function(){
 const ids=['fieldLeave15','endBoard16','notebookBtn15','menuX','freeFly','flyExit','flightHint16','compass','src'];
 const managed=new Set(), $=id=>document.getElementById(id);
