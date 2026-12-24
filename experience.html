@@ -1127,7 +1127,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     feedback=()=>({strokes:strokes.length,dirty,sync:syncProgress20});refresh();look=new V(0,y,-D+.2);
   }
   G.userData={v16Room:id,sourceLabel};parent.updateMatrixWorld(true);const world=q=>G.localToWorld(q?.isVector3?q.clone():new V(...q));
-  const approach=facade.doorOut?.clone?.()||world([0,1.7,3.2]),door=world([0,1.68,.04]),inner=world([0,1.78,-Math.min(2.25,D*.25)]),focus=id==='activity'?world([W*.12,2.05,-D*.37]):world([0,1.94,-D*.44]),aim=world(look);
+  const approach=facade.doorOut?.clone?.()||world([0,1.7,3.2]),door=world([0,1.68,.04]),inner=world([0,1.78,-Math.min(2.25,D*.25)]),focus=id==='activity'?world([W*.12,2.05,-D*.37]):world([0,1.94,-D*.29]),aim=world(look);
   return {group:G,key:id,approach,door,inner,focus,look:aim,exitWay:[inner.clone(),door.clone(),approach.clone()],route:[approach.clone(),door.clone(),inner.clone(),focus.clone()],targets,hit:targets[0],sourceLabel,interact,traceUV,reset,getState:feedback};
 }
 })();
