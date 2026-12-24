@@ -21,6 +21,7 @@ function place(){
  const dialog=[...document.querySelectorAll("dialog[open]")].reverse().find(visible);let host=null,loc="",anchor=null;
  if(dialog){if(dialog.id==="paper18"&&dialog.querySelector("header")){host=dialog.querySelector("header");loc="paper";anchor=host.querySelector("[data-n18=close]")}else{host=dialog;loc="dialog"}}
  else if(visible(get("v15nb"))){const head=get("v15nb").querySelector(".nb-head"),close=head?.querySelector(".nb-close");if(head&&close){host=head.querySelector(".nb-music225-group");if(!host){host=document.createElement("span");host.className="nb-music225-group";close.before(host);host.append(close)}loc="notebook";anchor=close}}
+ else if(visible(get("v14-epi"))){host=get("v14-epi").querySelector(".ep-top");loc="epilogue";anchor=host?.querySelector(".ep-exit")}
  else if(visible(get("board16"))){host=get("board16");loc="board"}
  else if(visible(get("flightGuide222"))){host=get("flightGuide222");loc="floating"}
  else if(visible(get("capture215-preview"))){host=get("capture215-preview");loc="floating"}
