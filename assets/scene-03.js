@@ -455,7 +455,7 @@ window.makeV14Optics=function(T,A,detail,options={}){
  const scope=new T.Group();scope.name='V14 microscope / detailed original geometry';scope.position.fromArray(detail.local.scienceDesk);A.add(scope);
  const ev=new T.Vector3(-.032,.3491248917,.2231248917),axis=new T.Vector3(0,Math.SQRT1_2,Math.SQRT1_2);
  A.updateWorldMatrix(true,true);scope.updateWorldMatrix(true,true);
- const eyepiece=scope.localToWorld(ev.clone()),dir=axis.clone().transformDirection(scope.matrixWorld),deskEye=scope.localToWorld(new T.Vector3(.60,.48,.78)),deskAim=scope.localToWorld(new T.Vector3(0,.25,0));
+ const eyepiece=scope.localToWorld(ev.clone()),dir=axis.clone().transformDirection(scope.matrixWorld),deskEye=scope.localToWorld(new T.Vector3(.88,.62,1.15)),deskAim=scope.localToWorld(new T.Vector3(.16,.20,.02));
  const hit=new T.Mesh(new T.SphereGeometry(.026,18,12),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.copy(ev);hit.name='interactive-eyepiece';scope.add(hit);
  const micro=new T.Scene();micro.background=new T.Color(0xdde9dd);micro.add(new T.HemisphereLight(0xf7f3db,0x587d78,2));let light=new T.DirectionalLight(0xffffff,2.1);light.position.set(-4,9,8);micro.add(light);
  // An original, neutral simulated optical field (not a photograph); a 3D cellular overview, not membrane resolution.
