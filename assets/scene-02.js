@@ -1,6 +1,6 @@
 (function runtime(data){
  const esc = x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const names={kl_gate2008:'看横幅上的字',kl_wenshi_ai:'翻看议课厅现场',kl_main509:'看那天的研修课堂',kl_tjb104:'两间教室，同一堂课',kl_gym:'翻看体育馆相册',wq_library_archive:'走进图书馆二楼',wq_science_a:'看学院里的实验台',wq_arts:'翻看那次展览',wq_auditorium:'看毕业礼的后排视角',wq_qixue:'翻看齐学楼的两间课堂',wq_dorm:'翻看迎新日记'};
+ const names={kl_gate2008:'看横幅上的字',kl_wenshi_ai:'翻看议课厅现场',kl_main509:'看那天的研修课堂',kl_tjb104:'智慧教室，同步观摩',kl_gym:'翻看体育馆相册',wq_library_archive:'走进图书馆二楼',wq_science_a:'看学院里的实验台',wq_arts:'翻看那次展览',wq_auditorium:'看毕业礼的后排视角',wq_qixue:'翻看齐学楼的两间课堂',wq_dorm:'翻看迎新日记'};
  const src=p=>p.reuse==='gate'?document.querySelector('#archive15 img')?.getAttribute('src'):p.reuse==='grad30'?window.AUD_IMAGES20?.[30]:p.src;
  function photos(id){
   const a=(data[id]||[]).filter(x=>src(x));if(!a.length)return '';
