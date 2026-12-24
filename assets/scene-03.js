@@ -154,7 +154,7 @@ function makeV14Geography(THREE, scene) {
   let name=f.name||'',c=[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]; if(name)namedAnchors[name]=new V(kxy[0]+c[0],0,kxy[1]+c[1]);
   if(f.kind==='boundary'){poly(pts,.25,-.15,ground,kunGroup);loop(pts,.24,0x978d75,kunGroup)}
   else if(f.kind==='building'){
-   if([116609761,116609733,116609745].includes(Number(f.id)))continue;let h=(f.id===mainId?21:f.id===wenshiId?17:f.id===gymId?11:f.id===libId?14:Math.max(7,Math.min(16,Math.max(bb[2]-bb[0],bb[3]-bb[1])*.22)));
+   if([116609761,116609733,116609745,116609747].includes(Number(f.id)))continue;let h=(f.id===mainId?21:f.id===wenshiId?17:f.id===gymId?11:f.id===libId?14:Math.max(7,Math.min(16,Math.max(bb[2]-bb[0],bb[3]-bb[1])*.22)));
    // Main, Wenshi and sports building each occupy the actual OSM polygon; height and roof are artistic.
    let col=f.id===mainId?warm:f.id===wenshiId?pale:whiteStone, body=poly(pts,h,.13,col,kunGroup);body.name=name||('building '+f.id);
    if(f.id===wenshiId)wenshiBody=body;
