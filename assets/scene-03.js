@@ -73,7 +73,7 @@ const mainDoor226=new T.Group();mainDoor226.name='Science central door · user-c
 B(mainDoor226,-2.48,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,2.58,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,.05,3.57,front+.03,7.64,.29,.58,pale);
 for(let x of [-3.45,-1.75,1.85,3.55])B(mainDoor226,x,1.72,front+.09,.115,3.40,.24,dark);
 for(let x of [-2.60,2.70]){B(mainDoor226,x,1.71,front+.046,1.62,3.13,.055,gl);B(mainDoor226,x,1.02,front+.115,1.58,.105,.10,dark)}
-for(const sign of [-1,1]){let leaf=new T.Group();leaf.name=sign<0?'Science sliding door · left':'Science sliding door · right';leaf.position.set(.05+sign*2.53,0,front+.13);mainDoor226.add(leaf);B(leaf,0,1.71,0,1.68,3.13,.075,gl);B(leaf,0,1.02,.07,1.65,.105,.10,dark);for(const side of [-1,1])B(leaf,side*.82,1.71,.06,.07,3.25,.12,dark);B(leaf,-sign*.70,1.27,.14,.065,.48,.10,grey)}
+for(const sign of [-1,1]){let leaf=new T.Group();leaf.name=sign<0?'Science sliding door · left':'Science sliding door · right';leaf.position.set(.05+sign*2.53,0,front+.29);mainDoor226.add(leaf);B(leaf,0,1.71,0,1.68,3.13,.075,gl);B(leaf,0,1.02,.07,1.57,.105,.10,dark);for(const side of [-1,1])B(leaf,side*.82,1.71,.06,.07,3.25,.12,dark);B(leaf,-sign*.70,1.27,.14,.065,.48,.10,grey)}
 B(mainDoor226,.05,.12,front+.51,7.7,.16,1.7,cream);B(mainDoor226,.05,.055,front+1.39,8.0,.11,1.0,cream);
 B(sci,22.7,h/2,front-.04,.59,h,.43,pale);
 let side=[];for(let i=0;i<6;i++)for(let k=0;k<7;k++)for(let sg of [-1,1])side.push([sg*23.05,2.05+i*step,-11.8+k*3.8,PI/2]);
