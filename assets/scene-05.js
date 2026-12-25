@@ -3768,43 +3768,15 @@ window.northGallery238=(()=>{
  const animal=register('animal',[0,0,0.25]);box(4.5,.61,3.0,oak,[0,.31,0],animal);box(4.38,.11,2.88,dark,[0,.64,0],animal);box(4.24,.065,2.74,material(0x9ab7ad,{roughness:.67}),[0,.72,0],animal);
  const glass=material(0x9db7ad,{transparent:true,opacity:.17,roughness:.25,depthWrite:false});
  for(const sign of [-1,1]){box(4.28,.31,.026,glass,[0,.88,sign*1.38],animal);box(.026,.31,2.76,glass,[sign*2.13,.88,0],animal);box(4.32,.025,.025,gold,[0,1.04,sign*1.39],animal);box(.025,.025,2.78,gold,[sign*2.15,1.04,0],animal)}
- for(let i=0;i<23;i++){const a=i*2.399;const r=1.03+((i*17)%11)/30,x=Math.sin(a)*r*1.65,z=Math.cos(a)*r*.86;const low=z>.75&&x>-.65&&x<.9;const b=ball(.19+(i%4)*.055,low?.049:.12+(i%3)*.055,.22,rockM[i%3],[x,low?.755:.78,z],animal);b.rotation.set(low?0:i*.37,i*.51,low?0:i*.15)}
- const bio=new T.Group();bio.name='新疆北鲵 · 连续形态示意';bio.position.set(-.22,.91,.08);bio.rotation.y=.18;animal.add(bio);
- // Smooth anatomical teaching model, not a specimen. A flattened head, rounded trunk, and
- // progressively laterally flattened tail use one continuous closed indexed skin.
- // Form references: 中国两栖类 Ranodon sibiricus; 新疆林草局《“活化石”新疆北鲵》2022.
- const skin=material(0xffffff,{vertexColors:true,roughness:.68}),toeMat=material(0x59634f,{roughness:.74}),toeTip=material(0x454e41),eyes=material(0x1c2621);
- const profile=[
- [-1.10,0,.016,.022],[-1.06,0,.076,.135],[-.99,0,.105,.211],[-.88,0,.120,.251],[-.78,0,.124,.261],[-.65,0,.125,.226],[-.54,0,.133,.172],
- [-.43,0,.145,.208],[-.31,0,.163,.230],[-.13,0,.168,.239],[.08,0,.167,.234],[.27,0,.155,.217],[.43,0,.141,.185],
- [.57,.02,.128,.149],[.72,.07,.128,.111],[.87,.145,.121,.081],[1.02,.25,.114,.058],[1.17,.365,.098,.045],[1.31,.47,.081,.033],[1.45,.55,.060,.024],[1.58,.59,.034,.014],[1.67,.60,.010,.006]];
- const ps=[],cs=[],idx=[],sides=24,rows=profile.length,back=new T.Color(0x59634f),belly=new T.Color(0xb6b39a),color=new T.Color();
- for(let j=0;j<rows;j++){
-  const [x,z,ry,rz]=profile[j],pr=profile[Math.max(j-1,0)],nx=profile[Math.min(j+1,rows-1)],dx=nx[0]-pr[0],dz=nx[1]-pr[1],len=Math.hypot(dx,dz)||1;
-  for(let i=0;i<sides;i++){const angle=i/sides*Math.PI*2,cy=Math.cos(angle),sz=Math.sin(angle)*rz;
-   ps.push(x-dz/len*sz,ry*cy,z+dx/len*sz);
-   // Olive dorsal tone, pale belly; quiet irregular mottling rather than a bead-like dotted spine.
-   color.copy(back).lerp(belly,Math.max(0,(-cy-.14)*.84));
-   const grain=.94+.09*Math.sin(j*2.29+i*3.71)+.03*Math.sin(i*.72+j*5.11);
-   color.multiplyScalar(grain);cs.push(color.r,color.g,color.b);
-  }
- }
- for(let j=0;j<rows-1;j++)for(let i=0;i<sides;i++){const a=j*sides+i,b=j*sides+(i+1)%sides,c=a+sides,d=b+sides;idx.push(a,b,c,b,d,c)}
- // close the tiny nose and tail rings; the profile has no intersecting segment seams
- for(let i=1;i<sides-1;i++){idx.push(0,i+1,i);const a=(rows-1)*sides;idx.push(a,a+i,a+i+1)}
- const bodyGeo=new T.BufferGeometry();bodyGeo.setAttribute('position',new T.Float32BufferAttribute(ps,3));bodyGeo.setAttribute('color',new T.Float32BufferAttribute(cs,3));bodyGeo.setIndex(idx);bodyGeo.computeVertexNormals();
- const bodyMesh=mesh(bodyGeo,skin,[0,0,0],bio);bodyMesh.name='连续头部—躯干—尾部';
- for(const [x,n] of [[-.46,4],[.39,5]])for(const side of [-1,1]){
-  const handX=x+(n===4?-.17:.10);
-  line([[x,-.025,side*.16],[x-.055,-.075,side*.34],[handX,-.115,side*.54]],.063,toeMat,bio);
-  ball(.088,.041,.067,toeMat,[handX,-.115,side*.54],bio);
-  for(let i=0;i<n;i++){const offset=(i-(n-1)/2)*.041;
-   const toe=line([[handX+offset*.42,-.12,side*.56],[handX+offset,-.135,side*(.665+.014*(1-Math.abs(offset)/.09))]],.018,toeTip,bio);
-   toe.name=(n===4?'前肢指':'后肢趾')+' '+(i+1);
-  }
- }
- for(const side of [-1,1]){ball(.042,.031,.046,eyes,[-.958,.065,.205*side],bio);ball(.011,.009,.010,cream,[-.971,.081,.232*side],bio)}
-txt('溪流里的生命','放大模型 · 形态示意',2.4,.48,[0,.46,1.53],animal);
+ for(let i=0;i<23;i++){const a=i*2.399;const r=1.03+((i*17)%11)/30,x=Math.sin(a)*r*1.65,z=Math.cos(a)*r*.86+(i===13?.17:0);const low=z>.75&&x>-.65&&x<.9;const b=ball(.19+(i%4)*.055,low?.049:.12+(i%3)*.055,.22,rockM[i%3],[x,low?.755:.78,z],animal);b.rotation.set(low?0:i*.37,i*.51,low?0:i*.15)}
+ const bio=new T.Group();bio.name='新疆北鲵 · 形态示意';bio.position.set(-.22,0.9352068,.08);bio.rotation.y=.18;animal.add(bio);
+ const skin=material(0x584f39),belly=material(0x78684a), toeMat=material(0x63553b),spot=material(0x9d865a);
+ ball(.77,.15,.245,skin,[0,0,0],bio);ball(.31,.14,.295,belly,[-.8,.01,0],bio);ball(.25,.15,.25,skin,[-.62,.015,0],bio);
+ for(let j=0;j<12;j++){const t=j/11;ball(.235*(1-t)+.035,.13*(1-t)+.025,.17*(1-t)+.017,skin,[.55+t*1.15,-.008,Math.sin(t*Math.PI*.9)*.54],bio)}
+ for(const x of [-.47,.43])for(const z of [-1,1]){line([[x,-.01,z*.13],[x-.1,-.075,z*.37],[x+.04,-.12,z*.57]],.065,toeMat,bio);for(let k=0,n=x<0?4:5;k<n;k++)line([[x+.04,-.12,z*.57],[x-(n===4?.02:.0435)+k*.047,-.13,z*.71]],.018,toeMat,bio)}
+ for(const side of [-1,1]){ball(.046,.036,.043,material(0x181f1c),[-.94,.1,.22*side],bio);ball(.013,.012,.012,cream,[-.955,.12,.225*side],bio)}
+ for(let i=0;i<35;i++){const x=-.59+(i%12)*.102,z=((i*11)%7-3)*.052;ball(.032,.012,.021,spot,[x,.12*Math.sqrt(Math.max(.12,1-(z/.26)**2)),z],bio)}
+ txt('溪流里的生命','放大模型 · 形态示意',2.4,.48,[0,.46,1.53],animal);
  const legacy=register('legacy',[-4.55,0,-3.0]);box(3.5,.74,1.45,oak,[0,.37,0],legacy);box(3.5,.08,1.45,dark,[0,.79,0],legacy);box(3.65,1.5,.13,sage,[0,1.65,-.55],legacy);
  txt('两代科研','野外调查 → 现代研究',3.2,1.0,[0,1.73,-.465],legacy);
  for(let i=0;i<5;i++){let b=box(.4,.052,.54,i%2?cream:gold,[-1.05+i*.45,.87,.13],legacy);b.rotation.y=(i%3-1)*.09}
