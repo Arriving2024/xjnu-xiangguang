@@ -819,6 +819,26 @@ html.pointer224 #paper18 h2[tabindex="-1"]:focus{outline:none!important}
 #board16 .trailEmpty235{font:400 14px/1.45 "Kaiti SC",STKaiti,KaiTi,SimSun,serif;color:#dfd2ba}
 @media(max-width:600px){#board16 .trailList235{grid-template-columns:1fr;gap:7px}#board16 .trailList235 li+li:before{display:none}#board16 .trailCopy235{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline}}
 @media(max-height:500px) and (orientation:landscape){#board16 .trailEnd235{margin:3px 0 6px;padding-block:5px}#board16 .trailRoute235{margin-bottom:4px;font-size:11px}#board16 .trailList235{grid-template-columns:1fr;gap:3px}#board16 .trailList235 li{grid-template-columns:17px 1fr;gap:5px}#board16 .trailList235 li+li:before{display:none}#board16 .trailList235 svg{width:16px;height:16px}#board16 .trailCopy235{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:11px}#board16 .trailCopy235 b{font-size:12px}#board16 .trailEnd235>small{padding-top:2px}#board16 .trailEmpty235{font-size:12px}}
+</style><style id="personalMemory253">
+#board16 .memoryCover253{display:contents}
+#board16 .memoryHint253{color:#eadfc9;font-size:13px;line-height:1.4;margin:0 0 5px}
+#board16 .memoryPair253{color:#eccb98}
+#board16 .memoryHead253{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px;font-size:12px;color:#edcca0}
+#board16 .memoryClear253{background:none;border:1px solid #ccb98c80;padding:3px 10px;min-height:32px;min-width:54px;color:#f7e8c7;font-size:12px}
+#board16 .memoryClear253:disabled{opacity:.55}
+#board16 .memoryList253{display:grid;gap:5px;max-height:min(25vh,210px);overflow-y:auto;scrollbar-width:thin;padding:2px 4px 2px 0;overscroll-behavior:contain}
+#board16 .memoryRow253{display:flex;align-items:stretch;gap:5px;min-width:0}
+#board16 .memoryRow253>.memoryChoice253{flex:1;min-width:0;display:grid;grid-template-columns:48px minmax(0,1fr) 22px;align-items:center;gap:7px;text-align:left;color:#eee2cc;border:1px solid #cbb88e70;background:#24483dba;padding:6px 9px;min-height:44px;border-radius:3px;box-shadow:none}
+#board16 .memoryRow253>.memoryChoice253[aria-pressed=true]{border-color:#e9be79;background:#29503f;box-shadow:inset 0 0 0 1px #e9be79a0}
+#board16 .memoryKind253{font:600 12px/1.25 system-ui;color:#e8c18b;white-space:nowrap}
+#board16 .memoryLabel253{display:grid;gap:2px;min-width:0}
+#board16 .memoryLabel253>b{font:600 14px/1.25 system-ui;overflow-wrap:anywhere;color:#f9efd8}
+#board16 .memoryLabel253>span{font:400 12px/1.25 system-ui;overflow-wrap:anywhere}
+#board16 .memoryTick253{font-size:17px;text-align:center;color:#e4bf81}
+#board16 .memoryRow253>a{display:flex;align-items:center;justify-content:center;min-width:46px;padding:4px;color:#e8d3ab;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+#board16 .memoryStatus253{font-size:11px;color:#ead9b6;min-height:1em;margin:3px 0 0}
+@media(min-width:680px) and (orientation:landscape){#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto auto auto auto auto;gap:10px clamp(24px,5vw,68px);align-content:center;align-items:start;justify-items:start;width:min(1100px,100%);min-height:0;max-width:100%;padding:clamp(13px,3vh,40px) clamp(12px,3vw,36px)}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .memoryCover253{display:flex;grid-column:1;grid-row:1/4;align-self:center;flex-direction:column;align-items:flex-start;gap:clamp(8px,2.3vh,22px);width:100%;min-width:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-kicker{grid-column:1;grid-row:1;margin:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) h1.boardTitle203{grid-column:1;grid-row:2;margin:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-deck{grid-column:1;grid-row:3;margin:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-credits223{grid-column:1;grid-row:4/6;margin:6px 0 0;align-self:start}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-finish{grid-column:2;grid-row:1/3;width:100%;min-width:0;margin:0;padding:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-sub{display:none}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-actions{grid-column:2;grid-row:3;width:100%;margin:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) #postcard205-open{grid-column:2;grid-row:4;margin:0}#board16:not([data-mode=start]) .board-sheet:has(#trailEnd235) .board-about{grid-column:2;grid-row:5;width:100%;margin:0}#board16 .memoryList253{max-height:min(37vh,290px)}}
+@media(max-height:500px) and (orientation:landscape){#board16 .memoryHint253{font-size:11px;margin-bottom:2px}#board16 .memoryHead253{margin-bottom:2px}#board16 .memoryList253{max-height:100px;gap:3px}#board16 .memoryRow253>.memoryChoice253{min-height:44px;padding:4px 7px;grid-template-columns:32px minmax(0,1fr) 16px;gap:4px}#board16 .memoryLabel253>b{font-size:12px}#board16 .memoryLabel253>span,#board16 .memoryKind253{font-size:11px}#board16 .memoryClear253{min-height:32px}#board16 .memoryStatus253{font-size:10px}}
 </style><style id="science235CSS">#sciNote18{width:min(94vw,780px)!important;max-width:min(94vw,780px)!important;max-height:min(90dvh,730px)!important;padding:15px 21px!important;background:linear-gradient(90deg,#eee3c8 0,#f8f1dc 3%,#f8f3e3 97%,#eee2c3)!important;border:1px solid #9f9175;border-radius:5px;scrollbar-width:thin}#sciNote18 .s235-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-right:48px;border-bottom:1px solid #cdbc93;padding-bottom:5px}#sciNote18 .s235-head h2{margin:2px 0;font-size:clamp(22px,3vw,31px)}#sciNote18 .s235-head button{flex:none;min-height:44px;background:transparent;border:1px solid #b8ab8d;font-size:12px}#sciNote18 .s23-path{margin:8px 0;gap:7px}#sciNote18 .s23-path button:disabled{opacity:.57;cursor:default}#sciNote18 .s235-sub{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:14px;color:#385849}#sciNote18 .s235-sub small{font-size:11px;letter-spacing:0}#sciNote18 .s235-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:5px 3px}#sciNote18 .s235-ticket{position:relative;padding:4px!important;background:#fbf8e9;border:1.5px solid #baad8e;box-shadow:0 2px 5px #3b483d15;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;transition:transform .24s ease,opacity .24s}#sciNote18 .s235-ticket svg{display:block;width:100%;height:auto;max-height:115px}#sciNote18 .s235-ticket span{font-size:12px;font-weight:650;padding-bottom:3px}#sciNote18 .s235-ticket i{position:absolute;right:6px;top:6px;width:22px;height:22px;display:none;place-items:center;background:#b99150;color:white;border-radius:50%;font:600 13px system-ui}#sciNote18 .s235-ticket.selected{transform:translateY(-2px);border-color:#b99150;opacity:.74}#sciNote18 .s235-ticket.selected i{display:grid}#sciNote18 .s235-order{margin:7px 0;display:flex;align-items:center;gap:8px;background:#ede4cc;border:1px solid #cbbf9f;padding:6px;border-radius:4px}#sciNote18 .s235-order>span{font-size:11px;color:#6b775f;white-space:nowrap}#sciNote18 .s235-order ol{margin:0;flex:1;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;list-style:none}#sciNote18 .s235-order li{min-height:34px;border:1px dashed #b2a786;display:grid;place-items:center;font-size:12px;text-align:center;padding:3px}#sciNote18 .s235-order li.filled{border:1px solid #b18e4e;background:#e1e7ce;animation:noteClip235 .28s ease-out;color:#285846;font-weight:600}@keyframes noteClip235{from{transform:translateY(-6px);opacity:.5}to{transform:translateY(0);opacity:1}}#sciNote18 .s235-msg{min-height:24px;margin:6px 0 3px;color:#3c5f4f;background:#e7e9d4;border-left:3px solid #b8924d;padding:5px 8px;font-size:12px;line-height:1.35}#sciNote18 .s235-msg.try{background:#f2e3c9;color:#6b4c31}#sciNote18 .s235-links{display:flex;justify-content:flex-end;gap:10px}#sciNote18 .s235-links button{border:0;background:transparent;color:#4e6659;font-size:12px;text-decoration:underline;min-height:38px;padding:4px 6px}#sciNote18 .s235-records{display:grid;grid-template-columns:1fr 1fr;gap:10px}#sciNote18 .s235-records article{background:#f8f2dc;padding:8px 12px;border:1px solid #b8aa87;border-left:4px solid #a78651;box-shadow:1px 2px 2px #715f3620}#sciNote18 .s235-records i{font-size:11px;color:#9c7946;font-style:normal}#sciNote18 .s235-records h3{margin:1px 0 3px;color:#34594a;font-size:15px}#sciNote18 .s235-records p{margin:2px 0;line-height:1.35;font-size:13px}#sciNote18 .s235-question{font-size:14px;font-weight:650;margin:8px 0 5px}#sciNote18 .s235-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sciNote18 .s235-choice button{font-size:13px;line-height:1.3;text-align:left;min-height:52px;background:#f4ebd3;border-radius:4px;padding:8px 10px}#sciNote18 .s235-choice button[aria-pressed=true]{background:#496653;color:#fff6dc;border-color:#496653}#sciNote18 .s235-choice button.try{border-color:#b69061}#sciNote18 .s235-transfer{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:center;margin:7px 0}#sciNote18 .s235-transfer p{font-size:13px;line-height:1.36;margin:0}#sciNote18 .s235-board{display:flex;flex-direction:column;align-items:center;color:#f1ead4;background:#315245;padding:6px;border:3px solid #ac966c;font-size:11px;letter-spacing:.08em}#sciNote18 .s235-board svg{height:42px;max-width:100%}#sciNote18 .s23-evidence{margin-top:7px;font-size:11px}#sciNote18 .s23-footer{background:#f8f2df!important;display:flex!important;gap:8px;justify-content:space-between;min-height:44px;padding:4px 0 0!important;margin-top:4px;position:sticky;bottom:0}#sciNote18 .s23-footer>button:disabled{opacity:.47;cursor:default}#sciNote18 #sciKeep18{background:#425b4c!important;color:#fdf8e6!important}#sciNote18 .s23-footer #sciPrev233{border:1px solid #bdac88}#sciNote18 .s23-footer #action19{margin-left:auto}#sciNote18 [hidden]{display:none!important}@media(max-height:500px) and (orientation:landscape){#sciNote18{max-height:94dvh!important;padding:7px 13px!important}#sciNote18 .s235-head h2{font-size:21px}#sciNote18 .s235-head button{min-height:36px}#sciNote18 .s235-sub{gap:0;margin:2px 0;font-size:13px}#sciNote18 .s23-path{margin:4px 0}#sciNote18 .s23-path button{min-height:30px}#sciNote18 .s235-tray{gap:7px;padding:2px}#sciNote18 .s235-ticket svg{max-height:61px}#sciNote18 .s235-ticket span{font-size:11px}#sciNote18 .s235-order{margin:3px 0;padding:3px}#sciNote18 .s235-order li{min-height:27px;font-size:11px}#sciNote18 .s235-msg{padding:4px 7px;margin:3px 0;min-height:20px;font-size:11px}#sciNote18 .s235-links button{min-height:28px;font-size:11px;padding:2px 5px}#sciNote18 .s235-records article{padding:5px 8px}#sciNote18 .s235-records h3{font-size:13px}#sciNote18 .s235-records p{font-size:11px}#sciNote18 .s235-question{margin:3px 0}#sciNote18 .s235-choice button{min-height:40px;padding:5px 7px;font-size:11px}#sciNote18 .s235-transfer{gap:6px;margin:4px 0}#sciNote18 .s235-transfer p{font-size:12px}#sciNote18 .s235-board svg{height:35px}#sciNote18 .s23-footer{min-height:38px!important}}@media(max-width:520px) and (orientation:portrait){#sciNote18{width:96vw!important;max-width:96vw!important;padding:10px 12px!important}#sciNote18 .s235-records,#sciNote18 .s235-choice,#sciNote18 .s235-transfer{grid-template-columns:1fr}#sciNote18 .s235-tray{gap:5px}#sciNote18 .s235-ticket span{font-size:10px}#sciNote18 .s235-order ol{gap:2px}#sciNote18 .s235-order li{font-size:10px}}</style><style id="immersiveTouchGuard237">
 /* Keep native selection out of the flight/scene controls without changing pan or scroll gestures. */
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none; }
@@ -1564,7 +1584,7 @@ window.setBoardTitle203=function(h,parts){if(!h||!Array.isArray(parts)||!parts.l
  canvas.addEventListener('pointermove',ev=>{if(!pen)return;let p=point(ev);distance+=Math.hypot((p[0]-last[0])*width,(p[1]-last[1])*height);last=p;ink[ink.length-1].push(p);paint();});
  canvas.addEventListener('pointerup',ev=>{if(!pen)return;pen=false;if(distance>7){window.pendingInk18=ink.at(-1).map(q=>[q[0],q[1]]);go(onStart)};});canvas.addEventListener('pointercancel',()=>{pen=false});
  root.addEventListener('click',ev=>{let b=ev.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action;if(a==='start')go(onStart);if(a==='resume')go(onResume);if(a==='replay')go(onReplay);});
- function key(ev){if(window.chalkFinale222?.active()){if(ev.key==='Escape'||ev.key==='Tab'){ev.preventDefault();ev.stopImmediatePropagation();if(ev.key==='Escape')window.chalkFinale222.skip();else document.getElementById('chalkSkip222')?.focus({preventScroll:true})}return}if(!opened||window.paper18Active?.())return;if(ev.key==='Escape'&&mode!=='start'){ev.preventDefault();go(onResume);return}if((ev.key===' '||ev.key==='Enter')&&ev.target===canvas){ev.preventDefault();go(onStart);return}if(ev.key==='Tab'){let a=[...root.querySelectorAll('button:not([hidden]),canvas:not([hidden]),summary')].filter(x=>x.getClientRects().length);if(!a.length)return;let i=a.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();a[a.length-1].focus()}else if(!ev.shiftKey&&i===a.length-1){ev.preventDefault();a[0].focus()}}}
+ function key(ev){if(window.chalkFinale222?.active()){if(ev.key==='Escape'||ev.key==='Tab'){ev.preventDefault();ev.stopImmediatePropagation();if(ev.key==='Escape')window.chalkFinale222.skip();else document.getElementById('chalkSkip222')?.focus({preventScroll:true})}return}if(!opened||window.paper18Active?.())return;if(ev.key==='Escape'&&mode!=='start'){ev.preventDefault();go(onResume);return}if((ev.key===' '||ev.key==='Enter')&&ev.target===canvas){ev.preventDefault();go(onStart);return}if(ev.key==='Tab'){let a=[...root.querySelectorAll('button:not([hidden]):not([disabled]),canvas:not([hidden]),summary,a[href]')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],[inert]')&&getComputedStyle(x).visibility==='visible'&&(!x.closest('details:not([open])')||x.matches('summary')));if(!a.length)return;let i=a.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();a[a.length-1].focus()}else if(!ev.shiftKey&&(i<0||i===a.length-1)){ev.preventDefault();a[0].focus()}}}
  function open(m='start'){mode=['start','end','exit'].includes(m)?m:'start';if(!opened)oldFocus=document.activeElement;opened=true;started=false;pen=false;ink=[];root.hidden=false;details.open=false;const first=mode==='start';root.dataset.mode=mode;details.hidden=false;begin.hidden=!first;finish.hidden=first;root.querySelector('[data-action=start]').hidden=!first;root.querySelector('[data-action=resume]').hidden=first;root.querySelector('[data-action=replay]').hidden=first;window.setBoardTitle203(title,first?['从一笔','出发']:mode==='end'?['这一笔','仍在延续']:['在这里','稍作停留']);deck.textContent=first?'百年师范，一路向光。':'你接过的光，仍会照亮下一间课堂。';let n=typeof getCount==='function'?getCount():0;if(Array.isArray(n))n=n.length;if(!Number.isFinite(Number(n)))n=0;count.textContent='已收集 '+Math.max(0,Math.floor(Number(n)))+' 枚印记';document.addEventListener('keydown',key,true);window.addEventListener('resize',resize);requestAnimationFrame(()=>{if(!opened)return;if(first){resize();canvas.focus({preventScroll:true})}else root.querySelector('[data-action=resume]').focus({preventScroll:true})});}
  function close(){if(!opened)return;opened=false;root.hidden=true;document.removeEventListener('keydown',key,true);window.removeEventListener('resize',resize);if(oldFocus?.isConnected)try{oldFocus.focus({preventScroll:true})}catch{}}
  return {open,close,isOpen:()=>opened,element:root};
@@ -2893,7 +2913,7 @@ let route=null,records=[],keys=new Set(),lastInk=null,seq=0;
 const clean=(s,n)=>typeof s==='string'?s.trim().replace(/\s+/g,' ').slice(0,n):'';
 const safeSource=s=>{if(typeof s==='string'){try{return /^https?:$/.test(new URL(s).protocol)?s:undefined}catch{return undefined}}if(s&&typeof s==='object'){let url=safeSource(s.url),title=clean(s.title,80);return url?{title,url}:undefined}return undefined};
 function snapshot(){return records.map(o=>({...o,...(o.source&&typeof o.source==='object'?{source:{...o.source}}:{})}))}
-function mark(o){if(!route||!o||typeof o!=='object')return false;let id=clean(o.id,90),campus=({K:'K',W:'W','昆仑':'K','温泉':'W'})[o.campus],title=clean(o.title,40),action=clean(o.action,48),detail=clean(o.detail,120);if(!id||!campus||!title||!action||!detail||keys.has(id)||records.length>=100)return false;keys.add(id);let source=safeSource(o.source);records.push({id,campus,title,action,detail,...(source?{source}:{}),at:++seq});return true}
+function mark(o){if(!route||!o||typeof o!=='object')return false;let id=clean(o.id,90),campus=({K:'K',W:'W','昆仑':'K','温泉':'W'})[o.campus],title=clean(o.title,40),action=clean(o.action,48),detail=clean(o.detail,120);if(!id||!campus||!title||!action||!detail||keys.has(id)||records.length>=100)return false;keys.add(id);let source=safeSource(o.source);records.push({id,campus,title,action,detail,...(['观察','完成'].includes(o.kind)?{kind:o.kind}:{}),...(source?{source}:{}),at:++seq});return true}
 function reset(name='free',ink=null,ref=null){route=String(name||'free');records=[];keys.clear();seq=0;let k=({kunlun:'K',teacher:'K',student:'K',full:'K',wenquan:'W',campus:'W'})[route];if(k&&Array.isArray(ink)&&ink.length>1&&ref!==lastInk){lastInk=ref;mark({id:'journey:chalk',campus:k,title:'开场黑板',action:'亲手起笔',detail:'在黑板上亲手画下开始漫游的第一笔。'})}else if(ref)lastInk=ref}
 function render(host,phase){if(!host||host.hidden)return;let row=host.querySelector('.lt235');if(!row){row=document.createElement('div');row.className='lt235';row.innerHTML='<svg viewBox="0 0 48 14" aria-hidden="true"><path class="lt235Stroke" d="M1 10 Q7 1 13 8 T29 8 H34" fill="none" stroke="#9e854c" stroke-width="1.4" stroke-linecap="round"/><g class="lt235Pen"><path d="M29 9.5l3.9-4.1L43.7.8l3.1 3.2-11.3 6.5z" fill="#9b7951"/><path d="M29 9.5l6.5 1L32.9 5.4z" fill="#e1c798"/><path d="M29 9.5l1.9-.9.7 1.3z" fill="#4c5742"/></g></svg><span class="lt235Txt" aria-live="polite"></span>';host.querySelector('#story20Cue')?.insertAdjacentElement('afterend',row)}
 const item=records.at(-1),tx=item?('第'+String(records.length).padStart(2,'0')+'笔 · '+item.action):'起笔 · 循光而行',str=row.querySelector('.lt235Txt');if(str.textContent!==tx){str.textContent=tx;str.title=item?item.title+' · '+item.detail:tx}if(row.dataset.phase!==phase)row.dataset.phase=phase||''}
@@ -2938,7 +2958,7 @@ function makeStory20({snap,arrive,perform,leave,finish,report}={}){
 
  function explorerUnmount203(){if(!explorerNb203)return;explorerNb203.classList.remove('explorer203');explorerNb203.setAttribute('aria-label','行迹手记');if(explorerSheet203)explorerSheet203.hidden=true;finishIntent203=null;}
  function explorerClose203(){explorerUnmount203();document.querySelector('#v15nb .nb-close')?.click();}
- function drawExplorer203(){const p=explorerSheet203;if(!p)return;const tabs=p.querySelector('.explorer-tabs203'),grid=p.querySelector('.explorer-grid203'),desc=p.querySelector('.explorer-context203'),earned=earnExplore203(),progress=progressExplore203(),status=p.querySelector('.explorer-progress203'),recommend=p.querySelector('.explorer-rec203'),finishPanel=p.querySelector('.explorer-finish203');tabs.replaceChildren();grid.replaceChildren();status.textContent=progress.rows.map(r=>(r.key==='K'?'昆仑校区':'温泉校区')+' '+r.done+'/'+r.total).join('　·　')+' 枚印记';recommend.replaceChildren();const suggestion=nextExploreRecommendation203();if(suggestion){let b=document.createElement('button');b.type='button';b.dataset.exploreId203=suggestion.id;b.className='explorer-recommend203';b.textContent='推荐后续主线站 · '+suggestion.name+' ↗';recommend.append(b)}else{const t=document.createElement('span');t.textContent='后续主线暂无待探索的地点，可任选其他站或完成本次探索。';recommend.append(t)}finishPanel.hidden=!(finishIntent203||progress.done>0);finishPanel.classList.toggle('finishing203',!!finishIntent203);if(finishIntent203)p.querySelector('.explorer-tabs203').before(finishPanel);else p.append(finishPanel);finishPanel.querySelector('p').textContent=progress.done<progress.total?'还有 '+(progress.total-progress.done)+' 枚校园印记未留印。可以继续探索，也可以在此完成。':'两校区的印记均已留存，仍可回看任何地点。';finishPanel.querySelector('[data-explore-continue203]').hidden=!finishIntent203;
+ function drawExplorer203(){const p=explorerSheet203;if(!p)return;const title=finishIntent203?'在这里结束，还是继续探索？':'选择探索点';p.querySelector('.explorer-head203 h2').textContent=title;explorerNb203?.setAttribute('aria-label',title);const tabs=p.querySelector('.explorer-tabs203'),grid=p.querySelector('.explorer-grid203'),desc=p.querySelector('.explorer-context203'),earned=earnExplore203(),progress=progressExplore203(),status=p.querySelector('.explorer-progress203'),recommend=p.querySelector('.explorer-rec203'),finishPanel=p.querySelector('.explorer-finish203');tabs.replaceChildren();grid.replaceChildren();status.textContent=progress.rows.map(r=>(r.key==='K'?'昆仑校区':'温泉校区')+' '+r.done+'/'+r.total).join('　·　')+' 枚印记';recommend.replaceChildren();const suggestion=nextExploreRecommendation203();if(suggestion){let b=document.createElement('button');b.type='button';b.dataset.exploreId203=suggestion.id;b.className='explorer-recommend203';b.textContent='推荐后续主线站 · '+suggestion.name+' ↗';recommend.append(b)}else{const t=document.createElement('span');t.textContent='后续主线暂无待探索的地点，可任选其他站或完成本次探索。';recommend.append(t)}finishPanel.hidden=!(finishIntent203||progress.done>0);finishPanel.classList.toggle('finishing203',!!finishIntent203);if(finishIntent203)p.querySelector('.explorer-tabs203').before(finishPanel);else p.append(finishPanel);finishPanel.querySelector('p').textContent=progress.done<progress.total?'还有 '+(progress.total-progress.done)+' 枚校园印记未留印。可以继续探索，也可以在此完成。':'两校区的印记均已留存，仍可回看任何地点。';finishPanel.querySelector('[data-explore-continue203]').hidden=!finishIntent203;
 for(const [k,t] of [['K','昆仑校区'],['W','温泉校区']]){const b=document.createElement('button');b.type='button';b.dataset.exploreCampus203=k;b.textContent=t+' · '+(progress.rows.find(r=>r.key===k)?.done||0)+'/'+(progress.rows.find(r=>r.key===k)?.total||0);b.setAttribute('aria-pressed',String(explorerCampus203===k));tabs.append(b)}
  desc.textContent=borrow203?'仍保留原主线：'+STOPS[index].name+'。也可继续探索另一站。':'当前主线：'+STOPS[index].name+'。任选地点，参观后可回到这一站。';
  const extraExploreKeys203={kl_gym:['kl_gym_tradition231'],kl_gate2008:['kl_firstnormal23'],kl_tjb104:['kl_tjb_patron231'],wq_auditorium:['wq_redflow23']},missingExtra203=id=>(extraExploreKeys203[id]||[]).filter(k=>!earned.has(k)).length;const entries=[...catalog.values()].filter(x=>x.campus===explorerCampus203).sort((a,b)=>{const rank=x=>x.id===stop().id?-1:earned.has(x.id)&&!missingExtra203(x.id)?2:seenExplore203.has(x.id)||earned.has(x.id)?1:0;return rank(a)-rank(b)});
@@ -3026,7 +3046,7 @@ g.makeStory20=makeStory20;
 })(globalThis);</script>
 <script id="postcard205-js">(()=>{'use strict';
 const W=1080,H=1440,$=s=>document.querySelector(s),MAX_POINTS=650, names={
-kl_gate2008:'昆仑老校门',kl_dorm231:'昆仑8号公寓',kl_gym:'昆仑体育馆',kl_main509:'509研修室',kl_wenshi_ai:'智慧议课厅',kl_tjb104:'田家炳智慧观摩',
+kl_canteen:'昆仑餐厅',wq_canteen:'清餐厅',kl_gate2008:'昆仑老校门',kl_dorm231:'昆仑8号公寓',kl_gym:'昆仑体育馆',kl_main509:'509研修室',kl_wenshi_ai:'智慧议课厅',kl_tjb104:'田家炳智慧观摩',
 wq_dorm:'9号学生公寓',wq_stadium:'温泉田径场',wq_qixue:'齐学楼',wq_history:'往日旧影',wq_library_archive:'黄文弼图书馆',wq_science_a:'科技楼',wq_arts:'心象展厅',wq_auditorium:'昆仑讲堂',far_classroom:'远方课堂',kl_main2012:'旧日主楼',kl_library2012:'昆仑旧图书馆'};
 const campusName={K:'昆仑',W:'温泉'};
 const themes={
@@ -3037,43 +3057,60 @@ teacher:{label:'教育传承',en:'THE ART OF PASSING ON',headline:'一笔相传'
 campus:{label:'校园求知',en:'THE CAMPUS IN MY NOTEBOOK',headline:'纸上两城',sub:'沿着旧影与新页，记下校园的模样。',bg:'#e8e3d4',ink:'#31443e',accent:'#6d7050',faint:'#acaa8b',pale:'#d4d3bc',panel:'#dfdbca',footer:'看过的风景，成为手中的一页。'},
 full:{label:'完整漫游',en:'A JOURNEY ACROSS TWO CAMPUSES',headline:'两城一册',sub:'一路收下旧影、新知与新的问题。',bg:'#e8e3d4',ink:'#31443e',accent:'#6d7050',faint:'#acaa8b',pale:'#d4d3bc',panel:'#dfdbca',footer:'每一站，是一页仍可翻开的手记。'},
 free:{label:'自由探索',en:'MY OWN FLIGHT PATH',headline:'随光而行',sub:'在校园之间，走出自己的一条线。',bg:'#e6ebe2',ink:'#233c40',accent:'#b66c44',faint:'#80979a',pale:'#b9cdca',panel:'#dbe4de',footer:'在空中留下路线，在心里留下风景。'}};
-let gymMoments=[];const gymMomentNames={opening:'2026开学典礼',graduation:'2024毕业典礼'};function recordGymMoment(k){if(started&&Object.hasOwn(gymMomentNames,k)&&!gymMoments.includes(k))gymMoments.push(k)}
-let mode=null,visits=[],flight={K:[],W:[]},regions=[],last=0,open=false,started=false,uri=null,downloadURL=null,el=null,sessionInk=null,lastByCampus={},prevFreeMode='';const seen=new Set();
+let gymMoments=[];const gymMomentNames={opening:'2026开学典礼',graduation:'2024毕业典礼'};function recordGymMoment(k){if(started&&Object.hasOwn(gymMomentNames,k)&&!gymMoments.includes(k)){gymMoments.push(k);observe253('kl_gym:'+k,'昆仑体育馆 · '+gymMomentNames[k],'走进典礼现场','在数字场景中观看典礼空间。','K')}}
+let mode=null,visits=[],flight={K:[],W:[]},regions=[],last=0,open=false,started=false,uri=null,downloadURL=null,el=null,sessionInk=null,lastByCampus={},prevFreeMode='';const seen=new Set(),arrivals253=new Set(),observed253=new Map(),chosen253=new Set();
 function realInk(){let a=window.pendingInk18;if(!Array.isArray(a)||a.length<2)return null;let ok=a.filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])).map(x=>[Math.max(0,Math.min(1,+x[0])),Math.max(0,Math.min(1,+x[1]))]);if(ok.length<2)return null;return ok;}
-function start(id,preserve=false){if(preserve&&started&&mode===id)return;if(!themes[id])id='free'; mode=id;visits=[];gymMoments=[];flight={K:[],W:[]};regions=[];prevFreeMode='';lastByCampus={};seen.clear();last=0;sessionInk=realInk();window.lightTrail235?.reset(id,sessionInk,window.pendingInk18);started=true;}
+function start(id,preserve=false){if(!themes[id])id='free';if(started){if(mode!==id){mode=id;prevFreeMode='';lastByCampus={};window.lightTrail235?.carry?.(id)}return;}mode=id;visits=[];gymMoments=[];flight={K:[],W:[]};regions=[];prevFreeMode='';lastByCampus={};seen.clear();arrivals253.clear();observed253.clear();chosen253.clear();last=0;sessionInk=realInk();window.lightTrail235?.reset(id,sessionInk,window.pendingInk18);started=true;}
 function markRegion(r){if(campusName[r]&&!regions.includes(r))regions.push(r);}
-function arrive(route,id){if(!started||mode!==route)start(route);mark(id);}
-function mark(id,spatial=true){if(!names[id])return;if(spatial){if(id.startsWith('kl_'))markRegion('K');if(id.startsWith('wq_'))markRegion('W');}if(seen.has(id))return;seen.add(id);visits.push(id);}
-function history(id){if(mode==='free')mark(({oldgate:'kl_gate2008',oldmain:'kl_main2012',oldlibrary:'kl_library2012',relocation:'wq_history'})[id]||id);}
-function sample(now){if(!started||mode!=='free'||now-last<420||document.hidden)return;last=now;const r=window.proof19?.();if(!r)return;const s=r.snapshot||{},camp=s.campus;if(s.board||s.menuUp||s.trip||s.flight||s.busy||s.roomLeg){prevFreeMode='';return}let a=window.freeNotesProof203?.()?.at||null,g=window.history204Proof?.()?.current||null;if(g)history(g);if(s.field&&s.fieldMode==='at'){mark(s.field);markRegion(camp)}if(a)mark(a);if(s.epilogue&&$('#v14-epi')?.dataset.filmScope==='remote')mark('far_classroom');if(s.modal==='archive'&&!g)mark('kl_gate2008',false);if(s.stickOn&&campusName[camp]&&Array.isArray(r.camera)){let x=r.camera[0],z=r.camera[2];if(!Number.isFinite(x)||!Number.isFinite(z))return;markRegion(camp);let groups=flight[camp],seg=groups.at(-1);if(prevFreeMode!==camp||!seg){seg=[];groups.push(seg);if(groups.length>32)groups.shift();lastByCampus[camp]=null}let prev=lastByCampus[camp];if(!prev||Math.hypot(x-prev[0],z-prev[1])>=.35){seg.push([x,z]);lastByCampus[camp]=[x,z];if(seg.length>MAX_POINTS){seg.splice(1,1)}}prevFreeMode=camp;return}prevFreeMode='';}
-function proof(){return{route:mode,gymMoments:gymMoments.slice(),visited:visits.slice(),names:visits.map(x=>names[x]),ink:sessionInk!==null,points:sessionInk?.length||0,regions:regions.slice(),freeStrokes:{K:flight.K.map(s=>s.length),W:flight.W.map(s=>s.length)},preview:open};}
-/* trailFinale235: a route is not an accomplishment. Actual completed gestures only. */
+function name253(id){if(names[id])return names[id];let item=window.V15RECORDS?.find?.(q=>q?.id===id);const title=item?.place||item?.title;if(typeof title==='string'&&title.trim())names[id]=title.trim();return names[id]||null}
+function recordSource253(id){return window.V15RECORDS?.find?.(r=>r?.id===id)?.source}
+function campus253(id){return id?.startsWith('kl_')?'K':id?.startsWith('wq_')?'W':'S'}
+function virtual253(id){return ['wq_history','kl_main2012','kl_library2012','far_classroom'].includes(id)}
+function observe253(id,title,action,detail,campus=campus253(id),source){if(!started||!title||observed253.has(id))return;observed253.set(id,{id:'view:'+id,campus,title,action,detail,kind:'观察',source:source||recordSource253(id)});}
+function arrive(route,id){if(!started||mode!==route)start(route);if(virtual253(id))return;mark(id);}
+function mark(id,spatial=true,physical=true){if(!started||!name253(id))return;if(spatial){if(id.startsWith('kl_'))markRegion('K');if(id.startsWith('wq_'))markRegion('W');}if(physical&&!virtual253(id))arrivals253.add(id);if(seen.has(id))return;seen.add(id);visits.push(id);}
+function history(id){const k=({oldgate:'kl_gate2008',oldmain:'kl_main2012',oldlibrary:'kl_library2012',relocation:'wq_history'})[id]||id,title=name253(k);if(title){mark(k,true,false);observe253(k,title,'打开往日旧影','查看历史资料与数字校园的空间对照。');}}
+function captureActual253(r=window.proof19?.()){if(!started||!r)return null;const s=r.snapshot||{},camp=s.campus;if(s.board||s.menuUp||s.trip||s.flight||s.busy||s.roomLeg){prevFreeMode='';return null}const a=window.freeNotesProof203?.()?.at||null,g=window.history204Proof?.()?.current||null;if(g)history(g);if(s.field&&s.fieldMode==='at'){mark(s.field);markRegion(camp)}if(a&&!virtual253(a))mark(a);if(s.armed&&!s.stickOn)mark(s.armed);if(s.epilogue&&$('#v14-epi')?.dataset.filmScope==='remote'){mark('far_classroom',false,false);observe253('far_classroom','远方课堂','打开远方课堂','在作品的原创课堂情境中观察知识传递。','S')}if(s.modal==='archive'&&!g){mark('kl_gate2008',false,false);observe253('kl_gate2008','昆仑老校门','打开校门档案','在场景中查看校门档案。','K')}return r;}
+function sample(now){if(!started||now-last<420||document.hidden)return;last=now;let t=captureActual253();if(!t||mode!=='free'){prevFreeMode='';return}const r=t,s=r.snapshot||{},camp=s.campus;if(s.stickOn&&campusName[camp]&&Array.isArray(r.camera)){let x=r.camera[0],z=r.camera[2];if(!Number.isFinite(x)||!Number.isFinite(z))return;markRegion(camp);let groups=flight[camp],seg=groups.at(-1);if(prevFreeMode!==camp||!seg){seg=[];groups.push(seg);if(groups.length>32)groups.shift();lastByCampus[camp]=null}let prev=lastByCampus[camp];if(!prev||Math.hypot(x-prev[0],z-prev[1])>=.35){seg.push([x,z]);lastByCampus[camp]=[x,z];if(seg.length>MAX_POINTS){seg.splice(1,1)}}prevFreeMode=camp;return}prevFreeMode='';}
+function proof(){return{route:mode,gymMoments:gymMoments.slice(),visited:visits.slice(),names:visits.map(x=>names[x]),ink:sessionInk!==null,points:sessionInk?.length||0,regions:regions.slice(),arrivals:[...arrivals253],memories:memories253(),selected:selected253(),freeStrokes:{K:flight.K.map(s=>s.length),W:flight.W.map(s=>s.length)},preview:open};}
+/* A route is not an accomplishment. Keep observed records separate from completed actions and explicit selections. */
+const completed253=new Set(['journey:chalk','kl_gym:graduation','kl_gym:wish','wq_arts:colour','kl_tjb104:topology','kl_wenshi_ai:excerpt','wq_library_archive:evidence','kl_dorm231:book','wq_dorm:book','kl_canteen:sharedmeal','wq_canteen:firstmeal','wq_qixue:classnote','wq_auditorium:tassel','wq_auditorium:wish','wq_science_a:bei_ni','wq_redflow23:press','wq_redflow23:print']);
+function kind253(r){return ['观察','完成'].includes(r.kind)?r.kind:completed253.has(r.id)||r.id.startsWith('wq_science_a:')&&['evidence','judgement','teach'].includes(r.id.split(':').at(-1))?'完成':'观察'}
+function memories253(){let actions=evidence235(),notes=[...observed253.values()];const found=new Set(actions.map(r=>r.id));notes=notes.filter(r=>!found.has(r.id));const arrived=[...arrivals253].map(id=>({id:'arrival:'+id,campus:campus253(id),title:name253(id)||id,action:'来到这里',detail:'在本次数字校园漫游中到达该处。',kind:'到访'}));return [...actions,...notes,...arrived]}
+function selected253(pool=memories253()){const by=new Map(pool.map(r=>[r.id,r]));return [...chosen253].map(id=>by.get(id)).filter(Boolean).slice(0,3)}
+function toggle253(id,pool){if(chosen253.has(id)){chosen253.delete(id);return true}if(chosen253.size>=3||!pool.some(r=>r.id===id))return false;chosen253.add(id);return true}
+function source253(r){if(!r.source)return null;const u=typeof r.source==='string'?r.source:r.source.url;try{const a=new URL(u);if(!/^https?:$/.test(a.protocol))return null;return {url:a.href,title:(typeof r.source==='object'&&r.source.title)||a.hostname}}catch{return null}}
+function tally253(d){const o=d.memories.filter(r=>r.kind==='观察').length,c=d.memories.filter(r=>r.kind==='完成').length;return '本次 '+d.arrivals.length+' 处到访 · '+o+' 次观察 · '+c+' 次完成'}
+
 function evidence235(){
  let records=[];try{records=window.lightTrail235?.snapshot?.()||[]}catch{}if(!Array.isArray(records))return [];
- const ids=new Set();return records.filter(r=>r&&typeof r.id==='string'&&!ids.has(r.id)&&r.action&&r.title&&['K','W'].includes(r.campus)&&(ids.add(r.id),true)).map(r=>({id:r.id,campus:r.campus,title:String(r.title).slice(0,40),action:String(r.action).slice(0,60),detail:String(r.detail||'').slice(0,110)}));
+ const ids=new Set();return records.filter(r=>r&&typeof r.id==='string'&&!ids.has(r.id)&&r.action&&r.title&&['K','W'].includes(r.campus)&&(ids.add(r.id),true)).map(r=>({id:r.id,campus:r.campus,title:String(r.title).slice(0,40),action:String(r.action).slice(0,60),detail:String(r.detail||'').slice(0,110),kind:kind253(r),source:r.source}));
 }
-function moments235(a){
- // Keep the sequence intelligible: first, an intermediate different gesture, last.
- const unique=[];for(const r of a){const old=unique.findIndex(x=>x.title===r.title&&x.campus===r.campus);if(old>=0)unique.splice(old,1);unique.push(r);}
- const pool=unique.length>=3?unique:a;if(pool.length<=3)return pool.slice();return [pool[0],pool[Math.floor((pool.length-1)/2)],pool.at(-1)];
-}
-function route235(d){return (themes[d.mode]||themes.free).label+(d.regions.length===2?' · 两校区':'')+(d.visits.length?' · '+d.visits.length+'处到访':'');}
+function route235(d){return (themes[d.mode]||themes.free).label+(d.regions.length===2?' · 两校区':'')+(d.arrivals.length?' · '+d.arrivals.length+'处到访':'');}
 function glyph235(r){const key=r.id+' '+r.title+' '+r.action;if(/science|科技|显微|科研|证据|观察|实验/.test(key))return 'lens';if(/press|教材|印刷|红流|纸/.test(key))return 'paper';if(/book|library|手记|图书馆|考察/.test(key))return 'book';if(/tjb|509|qixue|课堂|教学|研修|拓扑|黑板|讲/.test(key))return 'board';return 'pen';}
 const glyphPaths235={lens:'M6 9a6 6 0 1112 0a6 6 0 01-12 0m10.4 4.4L22 19',paper:'M6 3h10l4 4v16H6zM16 3v5h4M9 11h8M9 15h8M9 19h6',book:'M3 5q5-2 9 1v15q-4-3-9-1zM12 6q4-3 9-1v15q-5-2-9 1',board:'M3 4h18v14H3zM7 12l3-3 3 2 4-4m-8 15h6',pen:'M4 20l3-7L18 2l4 4L11 17zM4 20l7-3M7 13l4 4'};
 function boardTrail235(d){
  const host=el?.board?.querySelector('.board-finish');if(!host)return;
- let panel=host.querySelector('#trailEnd235');if(!panel){panel=document.createElement('section');panel.id='trailEnd235';panel.className='trailEnd235';panel.setAttribute('aria-label','本次漫游留下的行动');const count=host.querySelector('.board-count');count?.after(panel);}
- panel.replaceChildren();
- const top=document.createElement('div');top.className='trailRoute235';top.textContent=route235(d);panel.append(top);
- const chosen=moments235(d.evidence);
- const list=document.createElement('ol');list.className='trailList235';
- for(const r of chosen){
-  const item=document.createElement('li'),ns='http://www.w3.org/2000/svg',icon=document.createElementNS(ns,'svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',glyphPaths235[glyph235(r)]);icon.append(p);
-  const t=document.createElement('span');t.className='trailCopy235';const strong=document.createElement('b');strong.textContent=r.title;const verb=document.createElement('span');verb.textContent=r.action; t.append(strong,verb);item.append(icon,t);list.append(item);
+ let panel=host.querySelector('#trailEnd235');if(!panel){panel=document.createElement('section');panel.id='trailEnd235';panel.className='trailEnd235';panel.setAttribute('aria-label','选择本次想带走的记忆');const count=host.querySelector('.board-count');count?.after(panel);}
+ panel.replaceChildren();const tally=host.querySelector('.board-count');if(tally)tally.textContent=tally253(d);
+ const pool=d.memories,live=document.createElement('p');live.className='memoryStatus253';live.setAttribute('role','status');
+ const note=document.createElement('p');note.className='memoryHint253';const pairK=pool.find(r=>['kl_gate2008:qigong2002','kl_gate:schoolname'].includes(r.id)),pairW=pool.find(r=>['wq_library_archive:zhaorengui2024','wq_library_archive:nameheritage'].includes(r.id));note.textContent=pool.length?'想带走哪一笔？点选最多三枚，也可以留白。':'这一页留给下一段旅程，不必填满。';if(pairK&&pairW){const pair=document.createElement('span');pair.textContent='校名的一笔，从老校门延伸到新校园的书页。';pair.className='memoryPair253';note.append(document.createElement('br'),pair)}panel.append(note);
+ const header=document.createElement('div');header.className='memoryHead253';
+ const stat=document.createElement('b');stat.id='memoryCount253';
+ const clear=document.createElement('button');clear.type='button';clear.className='memoryClear253';clear.textContent='留白';clear.addEventListener('click',()=>{chosen253.clear();sync();list.querySelector('button')?.focus({preventScroll:true});live.textContent='留白，仍可带走这段旅程。'});
+ header.append(stat,clear);panel.append(header);const list=document.createElement('div');list.className='memoryList253';list.setAttribute('role','group');list.setAttribute('aria-label','从本次实际记录选择');
+ const rank=r=>(r===pairK||r===pairW)&&pairK&&pairW?-1:r.kind==='到访'?1:0;const ordered=pool.slice().sort((a,b)=>rank(a)-rank(b));for(const r of ordered){
+  const row=document.createElement('div');row.className='memoryRow253';
+  const b=document.createElement('button');b.type='button';b.className='memoryChoice253';b.dataset.memory253=r.id;b.title=r.detail||r.action;
+  const tag=document.createElement('span');tag.className='memoryKind253';tag.textContent=r.kind;const desc=document.createElement('span');desc.className='memoryLabel253';const bold=document.createElement('b');bold.textContent=r.title;const verb=document.createElement('span');verb.textContent=(campusName[r.campus]?campusName[r.campus]+' · ':'')+r.action;
+  desc.append(bold,verb);const mark=document.createElement('span');mark.className='memoryTick253';mark.setAttribute('aria-hidden','true');b.append(tag,desc,mark);row.append(b);
+  const source=source253(r);if(source){const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='来源 ↗';a.title=source.title;a.setAttribute('aria-label',r.title+'的资料来源：'+source.title);row.append(a)}
+  b.addEventListener('click',()=>{if(!toggle253(r.id,pool)){live.textContent='已选三枚，先取消一枚再选。';return}sync();live.textContent=chosen253.has(r.id)?'已选入：'+r.title:'已取消：'+r.title});list.append(row);
  }
- if(chosen.length){panel.append(list);if(d.evidence.length>chosen.length){const more=document.createElement('small');more.textContent='选自本次 '+d.evidence.length+' 个真实行动';panel.append(more);}}
- else{const note=document.createElement('p');note.className='trailEmpty235';note.textContent=d.visits.length?'这次先看了校园。下一笔，随你续写。':'旅程刚刚起笔，故事仍可继续。';panel.append(note);}
- const tally=host.querySelector('.board-count');if(tally&&!tally.textContent.startsWith('手记累计'))tally.textContent=tally.textContent.replace('已收集','手记累计');
+ if(pool.length)panel.append(list);else{header.hidden=true;const blank=document.createElement('p');blank.className='trailEmpty235';blank.textContent='在校园里继续走走，或带着留白暂别。';panel.append(blank)}
+ panel.append(live);
+ function sync(){let count=selected253(pool).length;stat.textContent='共 '+pool.length+' 枚 · 已选 '+count+' / 3';clear.disabled=!count;for(const b of list.querySelectorAll('[data-memory253]')){const on=chosen253.has(b.dataset.memory253);b.setAttribute('aria-pressed',String(on));b.querySelector('.memoryTick253').textContent=on?'✓':'＋'}if(el?.openButton)el.openButton.textContent=count?'带走这 '+count+' 枚印记 →':'带走一张明信片 →'}
+ sync();
 }
 const fSerif='"Kaiti SC","STKaiti","KaiTi","Songti SC","SimSun","Noto Serif CJK SC",serif',fSans='system-ui,"PingFang SC","Microsoft YaHei",sans-serif';
 const draw=(cv,data)=>{const c=cv.getContext('2d',{alpha:false});const t=themes[data.mode]||themes.free;
@@ -3084,9 +3121,9 @@ const draw=(cv,data)=>{const c=cv.getContext('2d',{alpha:false});const t=themes[
  const spacious=(s,x,y,size,color,spacing=4)=>{c.font=size+'px '+fSans;c.textBaseline='alphabetic';c.fillStyle=color;for(const q of [...s]){c.fillText(q,x,y);x+=c.measureText(q).width+spacing;}};
  const arc=(x,y,r,a=0,b=Math.PI*2,color=t.faint,w=2)=>{c.beginPath();c.arc(x,y,r,a,b);stroke(color,w)};
  function clipArt(){c.save();c.beginPath();c.rect(69,330,942,646);c.clip()}
- function routeLine(){let r=data.visits;if(!r.length)return;let pts=r.map((_,i)=>{let k=r.length===1?.5:i/(r.length-1);return [170+k*740,843-68*Math.sin(k*Math.PI*1.55+.08)]});line(pts,t.faint,2.5);pts.forEach((p,i)=>{c.beginPath();c.arc(...p,i===pts.length-1?7:4.5,0,Math.PI*2);c.fillStyle=i===pts.length-1?t.accent:t.faint;c.fill()});}
+ function routeLine(){let r=data.arrivals;if(!r.length)return;let pts=r.map((_,i)=>{let k=r.length===1?.5:i/(r.length-1);return [170+k*740,843-68*Math.sin(k*Math.PI*1.55+.08)]});line(pts,t.faint,2.5);pts.forEach((p,i)=>{c.beginPath();c.arc(...p,i===pts.length-1?7:4.5,0,Math.PI*2);c.fillStyle=i===pts.length-1?t.accent:t.faint;c.fill()});}
  function inkCurve(){if(!data.ink)return;let a=data.ink;let xs=a.map(p=>p[0]),ys=a.map(p=>p[1]),minx=Math.min(...xs),miny=Math.min(...ys),dx=Math.max(.02,Math.max(...xs)-minx),dy=Math.max(.02,Math.max(...ys)-miny),ratio=Math.min(654/dx,284/dy);let pts=a.map(p=>[540+(p[0]-minx-dx/2)*ratio,620+(p[1]-miny-dy/2)*ratio]);c.globalAlpha=.17;line(pts,t.ink,18);c.globalAlpha=1;line(pts,t.accent,8);text('开场的那一笔',775,391,23,t.ink,fSerif,188);}
- function freeRoutes(){let ks=['K','W'].filter(k=>data.flight[k].some(a=>a.length));if(!ks.length)return false;for(let [i,k] of ks.entries()){let seq=data.flight[k].filter(a=>a.length),pts=seq.flat(),xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]),minx=Math.min(...xs),miny=Math.min(...ys),dx=Math.max(.2,Math.max(...xs)-minx),dy=Math.max(.2,Math.max(...ys)-miny),cell=ks.length===1?716:364,mid=ks.length===1?540:348+i*384,ratio=Math.min((cell-54)/dx,270/dy);for(const sg of seq){let p=sg.map(a=>[mid+(a[0]-minx-dx/2)*ratio,611+(a[1]-miny-dy/2)*ratio]);line(p,t.ink,4.8)}text(campusName[k]+' · 航迹',mid-86,800,23,t.ink,fSerif,175);if(ks.length===2&&i===0)line([[540,448],[540,770]],t.faint,1.5)}return true}
+ function freeRoutes(){let ks=['K','W'].filter(k=>data.flight[k].some(a=>a.length));if(!ks.length)return false;for(let [i,k] of ks.entries()){let seq=data.flight[k].filter(a=>a.length),pts=seq.flat(),xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]),minx=Math.min(...xs),miny=Math.min(...ys),dx=Math.max(.2,Math.max(...xs)-minx),dy=Math.max(.2,Math.max(...ys)-miny),cell=ks.length===1?716:364,mid=ks.length===1?540:348+i*384,ratio=Math.min((cell-54)/dx,270/dy);for(const sg of seq){let p=sg.map(a=>[mid+(a[0]-minx-dx/2)*ratio,611+(a[1]-miny-dy/2)*ratio]);line(p,t.ink,4.8)}text(campusName[k]+' · 虚拟航迹',mid-86,800,23,t.ink,fSerif,175);if(ks.length===2&&i===0)line([[540,448],[540,770]],t.faint,1.5)}return true}
  rect(0,0,W,H,t.bg);c.strokeStyle=t.faint;c.lineWidth=1.2;c.strokeRect(32,32,W-64,H-64);
  // Type and editorial imprint.
  spacious('XINJIANG NORMAL UNIVERSITY',71,86,19,t.ink,2.9);text('新师 · 向光',836,86,23,t.ink,fSerif,170);
@@ -3115,44 +3152,44 @@ const draw=(cv,data)=>{const c=cv.getContext('2d',{alpha:false});const t=themes[
   }else if(!plotted)text('空中一程',381,640,65,t.ink,fSerif,319);
  }else{inkCurve();if(!data.ink){text((data.mode==='teacher'||data.mode==='kunlun')?'学 · 传':(data.mode==='student'||data.mode==='wenquan')?'知 · 行':'见 · 闻',396,644,78,t.accent,fSerif,340)}routeLine()}
  c.restore();
- line([[87,944],[993,944]],t.faint,1);text(data.mode==='free'?'空中手记':'校园纪行',90,967,23,t.ink,fSerif);
+ line([[87,944],[993,944]],t.faint,1);text(data.mode==='free'?'数字航拍 · 航迹手记':'校园漫游 · 路线示意',90,967,23,t.ink,fSerif);
  text(data.mode==='free'?(data.regions.length?data.regions.map(k=>campusName[k]).join(' · '):'自由航拍'):t.label,834,967,22,t.ink,fSerif,150);
  // True recorded gestures are distinct from route dots and visits.
- const moments=moments235(data.evidence||[]), n=data.visits.map(id=>names[id]).filter(Boolean);
- text(moments.length?'这一路，留下的笔迹':'这一次，走过的路',72,1036,35,t.ink,fSerif,830);
+ const moments=data.selected||[],n=data.arrivals.map(id=>name253(id)).filter(Boolean);
+ text(moments.length?'这一页，想带走的记忆':'这一页，留白',72,1036,35,t.ink,fSerif,830);
  spacious(moments.length?'MY FIELDNOTES':'CAMPUS ROUTE',777,1034,14,t.accent,2.2);line([[70,1055],[1010,1055]],t.faint,1);
  function iconMark(r,x,y){c.save();c.translate(x,y);c.scale(2.25,2.25);const shape=new Path2D(glyphPaths235[glyph235(r)]);c.lineCap='round';c.lineJoin='round';c.lineWidth=1.35;c.strokeStyle=t.accent;c.stroke(shape);c.restore();}
  if(moments.length){
   for(let [i,r] of moments.entries()){
    const y=1092+i*82;iconMark(r,81,y-24);
-   let title=r.title+'  ·  '+r.action;text(title,153,y,30,t.ink,fSerif,830);
-   if(r.detail)text(r.detail,153,y+35,25,t.ink,fSans,830);
+   let title=r.kind+'  ·  '+r.title+'  ·  '+r.action;text(title.length>51?title.slice(0,50)+'…':title,153,y,28,t.ink,fSerif,830);
+    if(r.detail)text(r.detail.length>49?r.detail.slice(0,48)+'…':r.detail,153,y+26,21,t.ink,fSans,830);
+    const source=source253(r);if(source)text('资料：'+source.title.slice(0,38),153,y+46,16,t.accent,fSans,830);
    if(i<moments.length-1)line([[153,y+52],[988,y+52]],t.faint,1);
   }
- }else{
-  text(n.length?'路上的风景，也可以成为下一次的起点。':'旅程刚刚起笔，故事仍可继续。',76,1111,29,t.ink,fSerif,920);
-  if(n.length){const rows=Math.min(2,Math.ceil(n.length/5));for(let i=0;i<rows;i++)text(n.slice(i*5,i*5+5).join('  ·  '),77,1173+i*43,25,t.ink,fSans,915);}
-  else if(data.regions.length){text(data.regions.map(k=>campusName[k]+'校区').join(' / '),77,1173,25,t.accent);}
+  }else{
+   text('下一笔，等你慢慢续写。',76,1111,34,t.ink,fSerif,920);
+   if(n.length)text('把途中走过的路，留在上方的纪行里。',77,1168,25,t.accent,fSans,915);
  }
  if(data.gymMoments.length)text('馆内到访  ·  昆仑体育馆  /  '+data.gymMoments.join('  ·  '),74,1315,20,t.ink,fSans,925);
- const summary=route235(data)+(moments.length?'  ·  本次 '+data.evidence.length+' 个行动':'');
+ const summary=tally253(data)+' · 想带走 '+moments.length+' 枚';
  text(summary,74,1341,22,t.accent,fSans,925);
  line([[71,1364],[1009,1364]],t.faint,1);text(t.footer,73,1394,25,t.ink,fSerif,700);text('向光 / FIELD EDITION',810,1394,15,t.accent,fSans,192);
 };
-function snapshot(){return{mode:mode||'free',gymMoments:gymMoments.map(k=>gymMomentNames[k]),evidence:evidence235(),visits:visits.slice(),regions:regions.slice(),ink:sessionInk,flight:{K:flight.K.map(s=>s.slice()),W:flight.W.map(s=>s.slice())}};}
+function snapshot(){const pool=memories253();return{mode:mode||'free',gymMoments:gymMoments.map(k=>gymMomentNames[k]),evidence:evidence235(),visits:visits.slice(),arrivals:[...arrivals253],memories:pool,selected:selected253(pool),regions:regions.slice(),ink:sessionInk,flight:{K:flight.K.map(s=>s.slice()),W:flight.W.map(s=>s.slice())}};}
 function release(){if(uri)URL.revokeObjectURL(uri);uri=null;downloadURL=null;}
 function close(){if(!el||!open)return;open=false;el.preview.hidden=true;el.board.removeAttribute('data-postcard205');release();el.openButton.focus({preventScroll:true});}
-function setup(){if(el)return;const board=$('#board16'),host=board?.querySelector('.board-actions');if(!host)return;
- let b=document.createElement('button');b.type='button';b.id='postcard205-open';b.textContent='带走一张明信片';b.hidden=true;host.after(b);let preview=document.createElement('div');preview.id='postcard205';preview.hidden=true;preview.innerHTML='<div class="pc205-poster"><img class="pc205-art" alt="本次校园漫游的明信片预览"></div><div class="pc205-info"><p class="pc205-kicker">新师 · 向光 / 校园纪行</p><h2>把这段路带走</h2><p class="pc205-route"></p><button type="button" id="postcard205-download" disabled>下载明信片 PNG ↓</button><button type="button" id="postcard205-close">返回黑板</button><p class="pc205-status" role="status"></p></div>';board.append(preview);const cv=document.createElement('canvas');cv.width=W;cv.height=H;el={board,preview,openButton:b,cv,img:preview.querySelector('img'),download:preview.querySelector('#postcard205-download'),status:preview.querySelector('.pc205-status')};
+function setup(){if(el)return;const board=$('#board16'),host=board?.querySelector('.board-actions');if(!host)return;const sheet=board.querySelector('.board-sheet'),cover=document.createElement('div');cover.className='memoryCover253';sheet.prepend(cover);for(const sel of ['.board-kicker','h1','.board-deck']){const n=sheet.querySelector(sel);if(n)cover.append(n)}
+ let b=document.createElement('button');b.type='button';b.id='postcard205-open';b.textContent='带走一张明信片';b.hidden=true;host.after(b);let preview=document.createElement('div');preview.id='postcard205';preview.hidden=true;preview.innerHTML='<div class="pc205-poster"><img class="pc205-art" alt="本次校园漫游的明信片预览"></div><div class="pc205-info"><p class="pc205-kicker">新师 · 向光 / 校园纪行</p><h2>把这段路带走</h2><p class="pc205-route"></p><button type="button" id="postcard205-download" disabled>下载明信片 PNG ↓</button><button type="button" id="postcard205-close">返回选印记</button><p class="pc205-status" role="status"></p></div>';board.append(preview);const cv=document.createElement('canvas');cv.width=W;cv.height=H;el={board,preview,openButton:b,cv,img:preview.querySelector('img'),download:preview.querySelector('#postcard205-download'),status:preview.querySelector('.pc205-status')};
  document.getElementById('postcard205-close').onclick=close;
  el.download.onclick=()=>{if(!uri)return;let a=document.createElement('a');a.href=uri;a.download='新师向光_'+themes[mode||'free'].label+'_明信片.png';a.style.display='none';preview.append(a);a.click();a.remove();el.status.textContent='如未开始下载，也可长按保存明信片。';};
- b.onclick=()=>{if(!started)return;open=true;el.board.dataset.postcard205='open';preview.hidden=false;preview.querySelector('.pc205-route').textContent=route235(snapshot());el.download.disabled=true;el.status.textContent='正在印出你的手记…';release();let d=snapshot();draw(cv,d);el.img.src=cv.toDataURL('image/png');el.img.alt='本次校园漫游明信片，'+route235(d)+(d.gymMoments.length?'；昆仑体育馆馆内到访：'+d.gymMoments.join('、'):'')+(d.evidence.length?'，'+moments235(d.evidence).map(r=>r.title+'：'+r.action).join('；'):'');const token=++renderToken;cv.toBlob(blob=>{if(!open||!blob||token!==renderToken)return;uri=URL.createObjectURL(blob);el.download.disabled=false;el.status.textContent='1080 × 1440 · PNG';},'image/png');document.getElementById('postcard205-close').focus({preventScroll:true});};
+ b.onclick=()=>{if(!started)return;open=true;el.board.dataset.postcard205='open';preview.hidden=false;preview.querySelector('.pc205-route').textContent=route235(snapshot());el.download.disabled=true;el.status.textContent='正在印出你的手记…';release();let d=snapshot();draw(cv,d);el.img.src=cv.toDataURL('image/png');el.img.alt='本次校园漫游明信片，'+route235(d)+(d.gymMoments.length?'；昆仑体育馆馆内到访：'+d.gymMoments.join('、'):'')+(d.selected.length?'，'+d.selected.map(r=>r.kind+' '+r.title+'：'+r.action).join('；'):'，记忆页留白');const token=++renderToken;cv.toBlob(blob=>{if(!open||!blob||token!==renderToken)return;uri=URL.createObjectURL(blob);el.download.disabled=false;el.status.textContent='1080 × 1440 · PNG';},'image/png');document.getElementById('postcard205-close').focus({preventScroll:true});};
  document.addEventListener('keydown',ev=>{if(open&&ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();close()}},true);
 }
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
-window.postcard205={start,arrive,sample,board,mark,history,proof,close,recordGymMoment,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
-})();</script><script type="module" src="./assets/scene-05.js?r=11d5f0496e91"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();// A stalled initial download may finish after the advisory timeout. Undo only
+window.postcard205={start,arrive,sample,board,mark,history,proof,close,recordGymMoment,captureNow:captureActual253,chosenMemories:selected253,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
+})();</script><script type="module" src="./assets/scene-05.js?r=6ee0e0b79bc5"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();// A stalled initial download may finish after the advisory timeout. Undo only
 // the fallback this timer displayed; a failed or still-lost renderer keeps it.
 let restoreSlowCore252=null;
 document.querySelector('script[type="module"][src*="/scene-05.js"]')?.addEventListener('load',()=>{
@@ -3442,6 +3479,110 @@ function placeHeritage231(){if(k231.hidden||!matchMedia('(max-width:570px) and (
 addEventListener('resize',()=>requestAnimationFrame(placeHeritage231));try{const l=document.getElementById('local19');if(l)new ResizeObserver(placeHeritage231).observe(l)}catch{}
 setInterval(()=>{const p=window.proof19?.()?.snapshot||{}, at=p.field&&p.fieldMode==='at'&&!p.busy&&!p.flight&&!p.modal&&!p.roomLeg&&!p.notebook&&!p.board&&!p.menuUp;const id=at&&p.field==='kl_tjb104'?'kl_tjb_patron231':at&&p.field==='kl_gym'&&window.gymMoment236Proof?.()!=='graduation'?'kl_gym_tradition231':null;const text=id==='kl_tjb_patron231'?'田家炳 · 兴学育才':'体育育人 · 赛场记忆';k231.hidden=!id||!root.hidden;k231.textContent=text;k231.onclick=id?()=>open(id):null;placeHeritage231();},240);
 window.V15RECORDS?.push(...records,{"id":"kl_dorm231","campus":"昆仑","place":"8号公寓 · 老校区的房间","location":{"status":"osm_named_footprint","osm_way":116609747,"wgs84_center":[87.58745,43.83187],"note":"公开地图8号公寓；寝室室内为通用艺术化场景，不复刻具体住户。"},"interaction":{"type":"choose"},"fact":"2023年5月17日，体育学院承办的第44期学生社区育人工作坊在昆仑校区8号宿舍楼开展，学长分享考研经验。在一张课桌与同伴的交流里，大学生活也承载着自主学习和共同成长。","interpretation":"体验打开行李、整理一张学习桌；感受老校区共同生活。","date":{"event":"2023-05-17"},"source":{"title":"学生社区育人工作坊——考研经验分享会","url":"https://mztywh.xjnu.edu.cn/info/1095/1385.htm","short_credit":"新疆师范大学体育文化研究中心 · 2023"}},{"id":"kl_tjb_patron231","campus":"昆仑","place":"兴学育才 · 田家炳楼","location":{"status":"story_linked_archive","wgs84_center":null,"note":"在既有真实场馆内的主题延伸。"},"interaction":{"type":"choose"},"fact":"田家炳少年时因父亲去世辍学经商，后来在香港创业。1982年，他出资创立基金会，把经营所得用于教育等公益事业。 田家炳基金会公布的受惠师范院校名单包含新疆师范大学。今天的昆仑田家炳楼104智慧教室，师生在协作与观摩中练习如何教好一堂课。","date":{"event":"01 / 1935—1982"},"source":{"title":"田家炳基金会 · 创办人简介","url":"https://www.tinkaping.org/tinkaping/?lang=zh-hans","short_credit":"教育传承 · 昆仑","sources":[{"title":"田家炳基金会 · 创办人简介","url":"https://www.tinkaping.org/tinkaping/?lang=zh-hans"},{"title":"田家炳基金会 · 命名与受惠机构","url":"https://www.tinkaping.org/%E5%91%BD%E5%90%8D%E9%A1%B9%E7%9B%AE%E5%8F%97%E6%83%A0%E6%9C%BA%E6%9E%84/?lang=zh-hans"},{"title":"新疆师范大学 · 智慧教室观摩","url":"https://www.xjnu.edu.cn/info/1069/16801.htm"}]}},{"id":"kl_gym_tradition231","campus":"昆仑","place":"体育育人 · 体育馆","location":{"status":"story_linked_archive","wgs84_center":null,"note":"在既有真实场馆内的主题延伸。"},"interaction":{"type":"choose"},"fact":"新疆师范大学体育学院男子十一人制足球队于2010年获得全国大学生足球联赛冠军。赛场上的训练、配合与坚持，也是师范生理解体育教育的生动经历。 昆仑校区体育馆包含篮球、足球、排球、乒乓球、羽毛球等训练场地。体育学院推动民族传统体育文化与现代健身项目结合，将体育带进日常生活。","date":{"event":"01 / 2010"},"source":{"title":"体育学院 · 学院简介","url":"https://tyxy.xjnu.edu.cn/xygk1/xyjj.htm","short_credit":"教育传承 · 昆仑","sources":[{"title":"体育学院 · 学院简介","url":"https://tyxy.xjnu.edu.cn/xygk1/xyjj.htm"},{"title":"体育学院 · 场馆介绍","url":"https://tyxy.xjnu.edu.cn/xygk1/cgjs.htm"},{"title":"体育学院 · 学院简介","url":"https://tyxy.xjnu.edu.cn/xygk1/xyjj.htm"}]}});
+})();
+</script>
+
+<style id="nameHeritage262-style">
+.heritageName262{box-sizing:border-box;margin:9px 0;color:#364c40;border:1px solid #bfc3a9;border-radius:5px;background:#f7f0dc}
+.heritageName262[hidden],.heritageName262 [hidden]{display:none!important}
+.heritageName262>summary{display:block;min-height:44px;position:relative;cursor:pointer;padding:11px 28px 11px 12px;font:600 13px/1.4 system-ui;color:#395344;list-style:none;touch-action:manipulation}
+.heritageName262>summary::-webkit-details-marker{display:none}
+.heritageName262>summary:after{content:'＋';position:absolute;right:11px;top:10px;color:#89734d}
+.heritageName262[open]>summary:after{content:'−'}
+.heritageName262>summary .hnDate262{display:inline-block;color:#8b7857;font-size:11px;font-weight:500;margin-right:8px;letter-spacing:.04em}
+.heritageName262 .hnBody262{border-top:1px solid #d8ceb4;padding:9px 12px 12px}
+.heritageName262 .hnBody262 h3{font:600 clamp(16px,2.2vw,20px)/1.3 "Songti SC",SimSun,serif;color:#395344;margin:1px 0 5px}
+.heritageName262 .hnBody262 p{font:13px/1.65 system-ui;color:#405247;margin:4px 0}
+.heritageName262 .hnEcho262{border-left:2px solid #aa8c50;padding-left:8px;margin:7px 0!important;color:#806338!important}
+.heritageName262 .hnRefs262{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0}
+.heritageName262 .hnRefs262>a{color:#4a6a57;font:12px/1.5 system-ui;min-height:32px;display:flex;align-items:center;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#archive15 .heritageName262 .hnKeep262,#lib18 .heritageName262 .hnKeep262,#history23 .heritageName262 .hnKeep262{border:1px solid #3d5546;background:#3d5546;color:#fff8e9;min-height:44px;border-radius:4px;padding:8px 12px;font:600 12px/1.4 system-ui;touch-action:manipulation}
+#archive15 .heritageName262 .hnKeep262:disabled,#lib18 .heritageName262 .hnKeep262:disabled,#history23 .heritageName262 .hnKeep262:disabled{opacity:1;background:#e3e8d7;color:#4e6550;border-color:#bfc3a9}
+.heritageName262 .hnStatus262{font-size:12px!important;color:#706747!important}
+@media(max-height:500px){.heritageName262{margin:6px 0}.heritageName262>summary{padding-block:9px}.heritageName262 .hnBody262{padding:7px 10px}}
+</style>
+<script id="nameHeritage262-data">
+(function(){
+'use strict';
+const paper='https://www.xjnu.edu.cn/info/1073/26981.htm',charter='https://www.xjnu.edu.cn/xxgk/xxzc.htm';
+const source={title:'新疆师范大学 · 赵仁珪教授捐赠近200种图书（2024）',url:paper};
+const entries={
+ gate:{date:'2002 · 昆仑',summary:'校名里的老师',title:'一笔校名 · 启功先生',paragraph:'2002年，北京师范大学对口支援新疆师范大学。九十岁高龄的启功先生为学校题写了新的校名，今天的学校标识仍保留着这段渊源。',ending:'看见校名，也看见跨越千里的教育结缘。',record:{id:'kl_gate2008:qigong2002',campus:'K',title:'一笔校名 · 2002',action:'读到启功题写校名',detail:'2002年，北师大对口支援新师。九十岁高龄的启功先生为学校题写新的校名。',source}},
+ library:{date:'2024 · 温泉',summary:'书页里的师承',title:'二十二年后 · 赵仁珪教授',paragraph:'启功在北京师范大学招收的首届研究生中，有一位赵仁珪教授。2024年，学校报道他将收藏的近200种启功研究资料赠给我校坚净居国学书屋。2016年成立的书屋，名字取意于启功曾用的砚。',ending:'从题字到赠书，前辈把学问和记忆留给新一代师生。',record:{id:'wq_library_archive:zhaorengui2024',campus:'W',title:'书页里的师承 · 2024',action:'读到赵仁珪捐赠启功研究资料',detail:'启功首届北师大研究生赵仁珪，将近200种启功研究资料赠予校内坚净居国学书屋。',source}}
+};
+const $=s=>document.querySelector(s);
+const boxes=new Map();
+function saved(key){return !!window.lightTrail235?.snapshot?.().some(x=>x.id===entries[key].record.id)}
+function shown(n){return !!n&&n.isConnected&&!n.closest('[hidden]')&&!!n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'}
+function sync(){
+ const both=saved('gate')&&saved('library');
+ boxes.forEach((b,id)=>{
+  const key=b.dataset.nameHeritage262,done=saved(key);
+  const keep=b.querySelector('.hnKeep262'),echo=b.querySelector('.hnEcho262');
+  keep.disabled=done;keep.textContent=done?'已收入探索手记':'把这一笔收入手记';
+  echo.hidden=!both;
+ });
+}
+function element(tag,text,cls){let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+function make(key,id){
+ if(boxes.has(id))return boxes.get(id);
+ const q=entries[key],b=element('details',null,'heritageName262');b.id=id;b.dataset.nameHeritage262=key;
+ const summary=element('summary');summary.append(element('span',q.date,'hnDate262'),document.createTextNode(q.summary));b.append(summary);
+ const body=element('div',null,'hnBody262');body.append(element('h3',q.title),element('p',q.paragraph),element('p',q.ending));
+ const echo=element('p','校门的一笔、书页的一册：你已在两座校园遇见同一份师承。','hnEcho262');echo.hidden=true;body.append(echo);
+ const refs=element('div',null,'hnRefs262');const a=element('a','学校原始报道 ↗');a.href=paper;a.target='_blank';a.rel='noopener noreferrer';refs.append(a);
+ if(key==='gate'){const l=element('a','学校章程 ↗');l.href=charter;l.target='_blank';l.rel='noopener noreferrer';refs.append(l)}
+ body.append(refs);
+ const keep=element('button','把这一笔收入手记','hnKeep262');keep.type='button';body.append(keep);
+ const status=element('p',null,'hnStatus262');status.setAttribute('aria-live','polite');status.hidden=true;body.append(status);
+ keep.addEventListener('click',()=>{
+  if(!b.open||!shown(b)||!shown(keep))return;
+  const found=saved(key);
+  if(found||window.lightTrail235?.mark?.({...q.record,source:{...q.record.source}})){
+   status.textContent='这一笔已夹入手记。';status.hidden=false;sync();return;
+  }
+  status.textContent='这页还在这里，可以继续阅读。';status.hidden=false;
+ });
+ b.addEventListener('toggle',()=>{if(b.open){status.hidden=true;sync()}});
+ b.append(body);boxes.set(id,b);return b;
+}
+function updateHistory(){
+ const box=boxes.get('gateHistoryName262'),state=window.history23?.proof?.();
+ if(!box)return;
+ const allow=state?.open===true&&state.id==='kl_firstnormal23'&&state.page===3;
+ if(box.hidden===allow){box.hidden=!allow;if(!allow)box.open=false;}
+ if(allow)sync();
+}
+function setup(){
+ const archive=$('#archive15'),gateHost=$('#historyOriginal204')||$('#archive15>#originalArchive15')||$('#archive15>div');
+ if(gateHost&&!boxes.has('gateName262')){
+  const b=make('gate','gateName262');gateHost.append(b);
+  if(archive)new MutationObserver(()=>{if(archive.hidden)b.open=false;else sync()}).observe(archive,{attributes:true,attributeFilter:['hidden']});
+ }
+ const history=$('#history23'),historyHost=history?.querySelector('.copy');
+ if(historyHost&&!boxes.has('gateHistoryName262')){
+  const b=make('gate','gateHistoryName262');b.hidden=true;historyHost.append(b);
+  const o=new MutationObserver(updateHistory);o.observe(history,{attributes:true,attributeFilter:['hidden']});
+  const progress=history.querySelector('#h23progress');if(progress)o.observe(progress,{subtree:true,characterData:true,childList:true});
+  updateHistory();
+ }
+ const library=$('#lib18'),libraryHost=library?.querySelector('.l18-scroll233');
+ if(libraryHost&&!boxes.has('libraryName262')){
+  const b=make('library','libraryName262');const neighbor=libraryHost.querySelector('#libraryMemory2041')||libraryHost.querySelector('.l18-books');
+  if(neighbor)neighbor.after(b);else libraryHost.append(b);
+  new MutationObserver(()=>{if(library.hidden)b.open=false;else sync()}).observe(library,{attributes:true,attributeFilter:['hidden']});
+ }
+ return boxes.size===3;
+}
+function reveal(id){
+ setup();const b=boxes.get(id);if(!shown(b))return false;
+ b.open=true;sync();const summary=b.querySelector('summary');
+ requestAnimationFrame(()=>{if(!shown(b))return;summary.focus({preventScroll:true});summary.scrollIntoView({block:'nearest',behavior:'auto'})});
+ return true;
+}
+function ready(){if(setup())return;const o=new MutationObserver(()=>{if(setup())o.disconnect()});o.observe(document.body,{childList:true,subtree:true});setTimeout(()=>o.disconnect(),12000)}
+window.nameHeritage262={openGate:()=>reveal('gateName262'),openLibrary:()=>reveal('libraryName262'),proof:()=>({gateSaved:saved('gate'),librarySaved:saved('library'),boxes:[...boxes.entries()].map(([id,b])=>({id,open:b.open,shown:shown(b),disabled:b.querySelector('button').disabled}))})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
 </script>
 
