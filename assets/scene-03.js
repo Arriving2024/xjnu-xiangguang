@@ -389,7 +389,37 @@ box(room,-6.38,6.35,-2.85,.22,3.66,7.05,wall);box(room,6.38,6.35,-2.85,.22,3.66,
 box(room,0,6.35,-6.30,13,.18,3.66,wall); // corrected orientation below: uses length across X, height and thickness explicitly
 let wb=room.children[room.children.length-1];wb.geometry.dispose();wb.geometry=new T.BoxGeometry(13.0,3.66,.16);wb.position.set(0,6.34,-6.31);
 // Front interior wall is split, physically clear central entry. Open arch joins original model.
-for(let s of [-1,1])box(room,s*3.92,6.34,.95,4.86,3.66,.14,wall);
+// A quiet, original reading guide, printed on the existing entrance wall. No hotspot or geometry.
+for(let s of [-1,1]){
+ const panel=box(room,s*3.92,6.34,.95,4.86,3.66,.14,wall);
+ if(s!==1)continue;
+ const cn=document.createElement('canvas');cn.width=768;cn.height=576;
+ const ctx=cn.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,768,576);
+ // White border and white atlas texel preserve all undecorated wall faces.
+ const x=205,y=95,w=358,h=225;
+ ctx.fillStyle='#f7f5eb';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#b5a688';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,h-2);
+ ctx.strokeStyle='#9a8b72';ctx.beginPath();ctx.moveTo(x+18,y+22);ctx.lineTo(x+w-18,y+22);ctx.stroke();
+ ctx.fillStyle='#435a4a';ctx.textAlign='center';ctx.font='600 25px "Microsoft YaHei", "PingFang SC", sans-serif';ctx.fillText('怎样读一条考察记录',384,y+63);
+ ctx.fillStyle='#857d68';ctx.font='16px "Microsoft YaHei", "PingFang SC", sans-serif';ctx.fillText('从田野到书页',384,y+90);
+ const centers=[270,384,498],labels=['地点','所见','记录'];
+ ctx.strokeStyle='#627561';ctx.fillStyle='#627561';ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';
+ for(let j=0;j<3;j++){
+   const cx=centers[j],cy=y+140;
+   ctx.beginPath();
+   if(j===0){ctx.moveTo(cx,cy+21);ctx.bezierCurveTo(cx-32,cy-13,cx-11,cy-28,cx,cy-28);ctx.bezierCurveTo(cx+26,cy-28,cx+25,cy-9,cx,cy+21);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy-9,6,0,2*Math.PI);ctx.stroke();}
+   if(j===1){ctx.moveTo(cx-23,cy);ctx.quadraticCurveTo(cx,cy-31,cx+23,cy);ctx.quadraticCurveTo(cx,cy+31,cx-23,cy);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,7,0,2*Math.PI);ctx.stroke();}
+   if(j===2){ctx.rect(cx-19,cy-24,38,46);ctx.stroke();ctx.beginPath();for(let k=0;k<3;k++){ctx.moveTo(cx-11,cy-11+k*11);ctx.lineTo(cx+12,cy-11+k*11);}ctx.stroke();}
+   ctx.font='20px "Microsoft YaHei", "PingFang SC", sans-serif';ctx.fillText(labels[j],cx,y+196);
+ }
+ ctx.font='20px sans-serif';ctx.fillText('→',327,y+145);ctx.fillText('→',441,y+145);
+ const tex=new T.CanvasTexture(cn);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=2;
+ // Use a single material and the original box. Only its inward-facing -Z UVs retain the atlas.
+ const uv=panel.geometry.getAttribute('uv'),normal=panel.geometry.getAttribute('normal');
+ for(let j=0;j<uv.count;j++)if(normal.getZ(j)>-.9)uv.setXY(j,.012,.012);
+ uv.needsUpdate=true;
+ panel.material=wall.clone();panel.material.map=tex;panel.material.needsUpdate=true;
+}
+
 box(room,0,7.38,.95,3.00,1.44,.14,wall);
 for(let s of [-1,1]){box(room,s*1.53,5.44,.96,.075,1.8,.16,edge);box(room,s*6.25,4.65,-2.83,.09,.28,6.85,edge)}
 // Soft-window wall with actual depth and warm panes; interior lighting motifs are artistic, not measured external windows.
