@@ -9,7 +9,7 @@ for(let f of d.features){let p=f.p;if(f.k==='boundary'){area(p,-.08,M(0xb9c7a3))
 let h=9.8+(f.id%4)*2.8,a=area(p,.05,wallpalette[f.id%4],h);wing.push(a);area(p,h+.06,roof,.25);
 for(let j=0;j<p.length-1;j++){let a=p[j],b=p[j+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<9)continue;const theta=Math.atan2(-dz,dx);let n=Math.floor(l/5.5);for(let k=0;k<n;k++)for(let f=0;f<Math.floor(h/3.5);f++){let u=(k+.5)/n;win.push([a[0]+dx*u,2.3+3.5*f,a[1]+dz*u,theta])}}}
 const dum=new T.Object3D(),wi=new T.InstancedMesh(new T.BoxGeometry(2,1.55,.23),wm,win.length);for(let [j,v]of win.entries()){dum.position.set(...v.slice(0,3));dum.rotation.set(0,v[3],0);dum.scale.set(1,1,1);dum.updateMatrix();wi.setMatrixAt(j,dum.matrix)}scene.add(wi);
-const geoCenter=d.scienceCenter;const PA=[geoCenter[0],0,geoCenter[1]],lyaw=d.libraryYaw,syaw=Math.atan2(d.scienceEntry[0]-PA[0],d.scienceEntry[1]-PA[2]);const hero=new T.Group();scene.add(hero);let detail=window.addWenquanDetails(T,hero,{library:{position:[0,0,0],rotationY:lyaw},science:{position:PA,rotationY:syaw}});const L=detail.library,A=detail.science;const wp=(obj,x,y,z)=>obj.localToWorld(V(x,y,z));const scienceTarget=V(...detail.world.scienceWindow),door=V(...detail.world.libraryEntrance);
+const geoCenter=d.scienceCenter;const PA=[geoCenter[0],0,geoCenter[1]],lyaw=d.libraryYaw,syaw=Math.atan2(d.scienceEntry[0]-PA[0],d.scienceEntry[1]-PA[2]);const hero=new T.Group();scene.add(hero);let detail=window.addWenquanDetails(T,hero,{library:{position:[0,0,0],rotationY:lyaw},science:{position:PA,rotationY:syaw}});const L=detail.library,A=detail.science;const wp=(obj,x,y,z)=>obj.localToWorld(V(x,y,z));const scienceTarget=V(...detail.world.scienceWindow),door=V(...detail.world.libraryEntrance);const scienceDoor263=wp(A,.05,1.70,14.15);
 ribbon(d.ownerTrace.slice(1,-1),7.5,.16,asphalt);ribbon([d.court,d.stairs,[0,0]],17,.15,stone);
 const grove=[];function tree(x,z,sz=1){grove.push([x,z,sz*(.8+rnd()*.44),rnd()])}
 for(let s of [-1,1])for(let i=0;i<13;i++){let c=wp(L,s*17,.2,29+i*6.7);tree(c.x,c.z,.78)}
@@ -331,12 +331,12 @@ function exitEpilogue(finish=false){if(!epsOpen)return false;const o=epRemote15;
 function finishEpilogue237(){const preview=!!epRemote15;if(!exitEpilogue(true))return;if(!preview)window.v16End?.()}
 window.previewProof237=()=>({remote:!!epRemote15,archive:!!archivePreview237,board:!!window.boardHold16,site:remoteSite203,field:field15?.id||null,anchor:anchorFlight18?.id||null,stick:stickOn});
 
-const target=V(),SS=['温泉校区','黄文弼图书馆','馆内书页','科技楼 A','窗里的实验台'];const names=['先看看，再落下。','进馆，在书架间停一下。','这句话，从哪里来？','顺着那条路，找到一扇窗。','看见，然后理解。'];const copy=['拖动看看馆塔、台阶和周围教学楼。点馆塔，才会飞向图书馆。','穿过中央门廊进入阅览室。点桌上的书，核对这条记载。','1927 年，黄文弼加入西北科学考察团。出处：新疆师范大学黄文弼中心《黄文弼简介》。','刚才从馆后向西，来到 A 楼一侧。点亮着的窗，镜头会从同一扇窗进去。','从显微镜的观察与记录出发，读两代科研团队研究新疆北鲵的接力故事。'];const ctas=['飞向图书馆','查阅书页','沿路去科技楼','从窗边观察','进入目镜'];const labs=['图书馆 · 进入','书页 · 查阅','科技楼 A · 前往','明窗 · 进入','目镜 · 观察'];const pins=[wp(L,0,40,-8),bookW.clone(),wp(A,0,22,0),scienceTarget.clone(),null];
+const target=V(),SS=['温泉校区','黄文弼图书馆','馆内书页','科技楼 A','窗里的实验台'];const names=['先看看，再落下。','进馆，在书架间停一下。','这句话，从哪里来？','从正门，走进北鲵馆。','看见，然后理解。'];const copy=['拖动看看馆塔、台阶和周围教学楼。点馆塔，才会飞向图书馆。','穿过中央门廊进入阅览室。点桌上的书，核对这条记载。','1927 年，黄文弼加入西北科学考察团。出处：新疆师范大学黄文弼中心《黄文弼简介》。','点一楼敞开的大门，进馆看北鲵。馆内的楼梯通往二楼实验室。','从显微镜的观察与记录出发，读两代科研团队研究新疆北鲵的接力故事。'];const ctas=['飞向图书馆','查阅书页','沿路去科技楼','走进北鲵馆','进入目镜'];const labs=['图书馆 · 进入','书页 · 查阅','科技楼 A · 前往','一楼门厅 · 进入','目镜 · 观察'];const pins=[wp(L,0,40,-8),bookW.clone(),wp(A,0,22,0),scienceDoor263.clone(),null];
 const plus=(p,x,y,z)=>p.clone().add(V(x,y,z));const states=[
 {at:V(-55,9,-20),pos:V(185,175,266),lo:125,hi:540,ym:2.5},
 {at:room.bookAim,pos:room.inside,lo:1.0,hi:4.2,ym:5.05},
 {at:room.bookAim,pos:room.bookEye,lo:.48,hi:2.8,ym:4.98},
-{at:wp(A,2,9,7),pos:wp(A,-10,12,52),lo:22,hi:98,ym:4.2},
+{at:scienceDoor263.clone(),pos:wp(A,-10,12,52),lo:22,hi:98,ym:4.2},
 {at:optic.deskAim,pos:optic.deskEye,lo:.58,hi:3.1,ym:Math.min(optic.deskEye.y,optic.deskAim.y)-.34},{at:kOverviewAt,pos:kOverviewPos,lo:60,hi:570,ym:3},{at:kInsideAt,pos:kInsidePos,lo:.6,hi:14,ym:Math.min(kInsidePos.y,kInsideAt.y)-.45}];
 SS.push('昆仑校区','文史楼');names.push('从主楼前，往文史楼去。','在昆仑，听一次讨论。');copy.push('沿着主楼向西，看文史楼面向主楼的弧形入口。也可从起飞点直接越城。','文史楼智慧议课厅曾举办人工智能专题讲座。走出会场，去温泉查一条资料。');ctas.push('进入文史楼','从这里飞往温泉');labs.push('文史楼 · 进入','起飞 · 前往温泉');pins[1]=room.bookAim;pins[4]=optic.eyepiece;pins.push(kDoor.clone().add(V(0,4,0)),null);let state=5,flight=null,orbit={theta:0,phi:1,r:90,baseAngle:0},dirty=true,atPanel=false,flag=true,observing=true,lastCell=-3,stageClock=0,nDraw=0,dragCount=0;const brief=el('sr');function vangle(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b))}
 function sphere(pos,at){let q=pos.clone().sub(at),r=Math.max(.1,q.length());return{r,theta:Math.atan2(q.x,q.z),phi:Math.acos(clamp(-1,q.y/r,1))}}
@@ -404,7 +404,15 @@ const ray=new T.Raycaster();let pts=new Map(),press=null,pinch=0,mid=null,sessio
 function tilt(dx,dy){if(indoor16.isIndoor(state)){indoor16.turn(state,dx,dy);return;}let range=(state===0||state===5)?Math.PI:state===2?.90:state===4?.40:state===1?.85:1.17;orbit.theta-=dx*.006;let ba=sphere(...CP(state)).theta;if(state!==0&&state!==5)orbit.theta=ba+clamp(-range,vangle(orbit.theta,ba),range);orbit.phi=clamp(state===2?.36:.33,orbit.phi-dy*.004,state===4?1.64:1.54);cameraOrbit()}
 function zoom(f){if(indoor16.isIndoor(state)){indoor16.zoom(state,f);return;}let st=states[state];orbit.r=clamp(st.lo,orbit.r*f,st.hi*(mini?1.25:1));cameraOrbit()}
 function pan(dx,dy){if(indoor16.isIndoor(state)){indoor16.pan(state);return;}if(![0,3,5].includes(state))return;const sp=orbit.r*.0015,side=V(Math.cos(orbit.theta),0,-Math.sin(orbit.theta)),fore=V(Math.sin(orbit.theta),0,Math.cos(orbit.theta));let off=target.clone().addScaledVector(side,-dx*sp).addScaledVector(fore,-dy*sp).sub(states[state].at),lim=(state===0||state===5)?75:state===1?16:12;if(off.length()>lim)off.setLength(lim);target.copy(states[state].at).add(off);cameraOrbit()}
-function geometryTap(ev){if(flight||atPanel||optic.active()||epsOpen||transit)return;if(transportHit(ev)||window.v15Hit?.(ev))return;if(state===4&&scienceNotebook235.hit(ev))return;let rect=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-rect.left)/rect.width*2-1,1-(ev.clientY-rect.top)/rect.height*2),C);let obj=state===0?L:state===1?room.book:state===4?optic.scope:state===5?kShape:state===2||state===3?A:null;if(!obj)return;let hits=ray.intersectObject(obj,true);if(!hits.length)return;let actual=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.distance>.15);if(actual&&actual.distance<hits[0].distance-.42)return;if(state===3&&hits[0].point.distanceTo(scienceTarget)>7)return;if(state===4){startOptical();return}act()}
+// An open doorway has no front-facing mesh. Pick its actual clear aperture, not a nearby upstairs window.
+function scienceDoorHit263(cast){
+ const o=A.worldToLocal(cast.ray.origin.clone()),v=A.worldToLocal(cast.ray.origin.clone().add(cast.ray.direction)).sub(o);
+ if(o.z<=14.15||v.z>=-1e-6)return false;const t=(14.15-o.z)/v.z,x=o.x+v.x*t,y=o.y+v.y*t;
+ if(Math.abs(x-.05)>1.59||y<.22||y>3.36)return false;
+ const world=wp(A,x,y,14.15),end=cast.ray.origin.distanceTo(world);
+ const blocked=cast.intersectObjects(scene.children,true).some(h=>{if(h.distance<=.15||h.distance>=end-.12)return false;let a=h.object;while(a){if(!a.visible)return false;a=a.parent}const m=Array.isArray(h.object.material)?h.object.material[h.face?.materialIndex||0]:h.object.material;return m&&m.visible!==false&&m.colorWrite!==false&&m.opacity>.24});return !blocked;
+}
+function geometryTap(ev){if(flight||atPanel||optic.active()||epsOpen||transit)return;if(transportHit(ev)||window.v15Hit?.(ev))return;if(state===4&&scienceNotebook235.hit(ev))return;let rect=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-rect.left)/rect.width*2-1,1-(ev.clientY-rect.top)/rect.height*2),C);if(state===3){if(scienceDoorHit263(ray))act();return}let obj=state===0?L:state===1?room.book:state===4?optic.scope:state===5?kShape:state===2?A:null;if(!obj)return;let hits=ray.intersectObject(obj,true);if(!hits.length)return;let actual=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.distance>.15);if(actual&&actual.distance<hits[0].distance-.42)return;if(state===4){startOptical();return}act()}
 cvs.addEventListener('pointerdown',e=>{if(window.v15Busy?.()||stickOn||transit||epsOpen||optic.active()||hist||atPanel||flight)return;cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){press={x:e.clientX,y:e.clientY};sessionMoved=false}if(pts.size===2){let [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);mid=[(a.x+b.x)/2,(a.y+b.y)/2];sessionMoved=true}});
 cvs.addEventListener('pointermove',e=>{let last=pts.get(e.pointerId);if(!last||flight||atPanel)return;let dx=e.clientX-last.x,dy=e.clientY-last.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>4)sessionMoved=true;
 if(pts.size===2){let [a,b]=[...pts.values()],len=Math.hypot(a.x-b.x,a.y-b.y),m=[(a.x+b.x)/2,(a.y+b.y)/2];if(len>2&&pinch>2)zoom(pinch/len);if(mid)pan(m[0]-mid[0],m[1]-mid[1]);pinch=len;mid=m;dragCount++}else if(sessionMoved){if(e.shiftKey)pan(dx,dy);else if(indoor16.isIndoor(state))tilt(-grabAngle244(dx)/.0045,grabAngle244(dy)/.0038);else tilt(dx,dy);dragCount++}});
@@ -441,7 +449,7 @@ cvs.addEventListener('webglcontextrestored',()=>{
   el('still').hidden=state252.still;el('retry').hidden=state252.retry;
   lastStick=performance.now();dirty=true;recover252=null;
  });
-});size();paintCell(.2);setOrb(...CP(5));setText(5,false);window.V13READY=true;requestAnimationFrame(frame);window.spatialProof=()=>({state,flight:flight?.next??null,camera:C.position.toArray(),target:target.toArray(),orbit:{...orbit},frames:nDraw,drags:dragCount,drawCalls:R.info.render.calls,triangles:R.info.render.triangles,history:hist?.phase??null,oldPhoto:historyPhoto,actualTarget:(()=>{const pw=[wp(L,8,25,2),room.bookAim,wp(A,0,13,2),scienceTarget,optic.eyepiece,kDoor.clone().add(V(0,3.2,0)),kDoor][state].clone().project(C);return [(pw.x+.999999)*innerWidth/2,(1-pw.y)*innerHeight/2]})(),renderer:R.getContext().getParameter(R.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||R.getContext().RENDERER),error:R.getContext().getError()});
+});size();paintCell(.2);setOrb(...CP(5));setText(5,false);window.V13READY=true;requestAnimationFrame(frame);window.spatialProof=()=>({state,flight:flight?.next??null,camera:C.position.toArray(),target:target.toArray(),orbit:{...orbit},frames:nDraw,drags:dragCount,drawCalls:R.info.render.calls,triangles:R.info.render.triangles,history:hist?.phase??null,oldPhoto:historyPhoto,actualTarget:(()=>{const pw=[wp(L,8,25,2),room.bookAim,wp(A,0,13,2),scienceDoor263,optic.eyepiece,kDoor.clone().add(V(0,3.2,0)),kDoor][state].clone().project(C);return [(pw.x+.999999)*innerWidth/2,(1-pw.y)*innerHeight/2]})(),renderer:R.getContext().getParameter(R.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||R.getContext().RENDERER),error:R.getContext().getError()});
 
 
 let hist=null;const histBtn=el('archiveAction'),histBar=el('histBar'),histImg=el('histPic'),histTurn=el('histTurn'),histBack=el('histBack'),histCap=el('histCap'),histOutline=el('histOutline');let historyPhoto=false;
@@ -1935,7 +1943,7 @@ function exitHall20(){if(!hallActive20()||hallPhase20!=='inside'||window.approac
 window.aud20={enter:enterHall20,seat:seatHall20,cap:()=>seatHall20('cap'),exit:exitHall20,returnSeat:()=>seatHall20(hallPrevious20),active:()=>hallActive20(),inside:()=>hallActive20()&&hallPhase20==='inside',phase:()=>hallActive20()?hallPhase20:'outside',proof:()=>({phase:hallActive20()?hallPhase20:'outside',busy:!!handoff20State||!!window.approach19Active?.(),active:hallActive20(),seatIndex:hallSeat20,camera:C.position.toArray(),target:target.toArray(),...ar20.proof(C),error:R.getContext().getError()})};
 window.aud20Proof=window.aud20.proof;
 
-const land18=[...Object.values(sites15).map(q=>({id:q.id,label:q.name?.replace('（bì）',''),campus:q.reg,position:(q.guidePos||q.focus).toArray(),radius:q.id==='wq_library_archive'?44:29})),{id:'kl_wenshi_ai',label:'文史楼议课厅',campus:'K',position:kDoor.clone().add(V(7,5,0)).toArray(),radius:34},{id:'wq_science_a',label:'科技楼实验室',campus:'W',position:scienceTarget.clone().add(V(3,1,3)).toArray(),radius:36},{id:'departK',label:'温泉航线',campus:'K',position:kPad.clone().add(V(0,5,0)).toArray(),radius:26},{id:'departW',label:'昆仑航线',campus:'W',position:wPad.clone().add(V(0,5,0)).toArray(),radius:26}];stick.setLandmarks(land18);
+const land18=[...Object.values(sites15).map(q=>({id:q.id,label:q.name?.replace('（bì）',''),campus:q.reg,position:(q.guidePos||q.focus).toArray(),radius:q.id==='wq_library_archive'?44:29})),{id:'kl_wenshi_ai',label:'文史楼议课厅',campus:'K',position:kDoor.clone().add(V(7,5,0)).toArray(),radius:34},{id:'wq_science_a',label:'科技楼 · 北鲵馆入口',campus:'W',position:scienceDoor263.toArray(),radius:36},{id:'departK',label:'温泉航线',campus:'K',position:kPad.clone().add(V(0,5,0)).toArray(),radius:26},{id:'departW',label:'昆仑航线',campus:'W',position:wPad.clone().add(V(0,5,0)).toArray(),radius:26}];stick.setLandmarks(land18);
 
 const ap19=window.makeApproach19(T),flightMotion19={job:null,last:null},activeApproach19=()=>!!flightMotion19.job;
 window.approach19Active=activeApproach19;
@@ -2025,17 +2033,41 @@ function dockEvent22(ctx,stage,extra={}){const e={id:ctx?.id,mode:ctx?.mode,stag
 window.docking22Trace=()=>dockEvents22.slice();
 window.docking22Proof=()=>{const d=dockContext22,job=flightMotion19.job,progress=job?Math.max(0,Math.min(1,(job.glide202?.elapsed||0)/job.dur)):null;if(!d&&(['wq_dorm','kl_dorm231'].includes(field15?.id)||['wq_dorm','kl_dorm231'].includes(anchorFlight18?.id))){const w=window.dormDock22Proof?.();if(w?.valid){const r=w.roomPhase,p=cam16.leg?clamp(0,(performance.now()-cam16.leg.start)/cam16.leg.dur,1):progress;return {id:w.id,mode:anchorFlight18?'free':'guide',phase:r==='entering'?'entering':r==='exiting'?'returning':r==='inside'?'interact':job?'approaching':'interact',stage:r,physical:true,ground:w.pad,hover:w.land,approach:w.outsideApproach,position:C.position.toArray(),progress:p,lastPath:w.lastPath,last:dockLast22,traceCount:dockEvents22.length}}}return {id:d?.id||null,mode:d?.mode||null,phase:d?.phase||'idle',stage:d?.stage||null,physical:!!d?.pad||!!(d?.automatic225&&['wq_dorm','kl_dorm231'].includes(d.id)&&window.dormDock22Proof?.()?.valid),ground:d?.pad?.ground||null,hover:d?.pad?.hover||null,approach:d?.pad?.approach||null,position:C.position.toArray(),progress,returnPose:d?.returnPose||null,last:dockLast22,traceCount:dockEvents22.length}};
 window.docking22CanRecord=()=>dockContext22?.mode==='free'&&['approaching','docked'].includes(dockContext22.phase)&&!!flightMotion19.job;
-function dockDownQ22(pad){const g=V(...pad.ground),a=V(...pad.aim),d=a.sub(g);return new T.Quaternion().setFromEuler(new T.Euler(-82*Math.PI/180,Math.atan2(d.x,d.z)+Math.PI,0,'YXZ')).normalize()}
+// The H mark defines a camera *position*, not its subject. Resolve the actual rendered
+// opening (or authored outdoor exhibit) from the same model used by the interaction.
+function subject263(id,windowExit=false){
+ const site=sites15[id],face=site?.site16?.face;
+ if(id==='wq_science_a')return windowExit?scienceTarget.clone():scienceDoor263.clone(); // actual traversed foyer jamb
+ if(id==='wq_library_archive')return room.entry.clone();
+ if(id==='kl_wenshi_ai')return hall.hallRoute[1].clone();
+ if(id==='wq_auditorium')return ar20.names.doorMid.clone();
+ if(id==='wq_stadium')return site.focus.clone(); // open-air seat, no invented door
+ if(face)return (site.site16.room?.dock22?.window||face.doorMid).clone();
+ return site?.look?.clone()||null; // exterior plaques & dining-table exhibits
+}
+function gaze263(p,subject,level=false,fallback=C.quaternion){
+ const d=subject?.clone().sub(p),h=d?Math.hypot(d.x,d.z):0;if(h<.04)return autoHoriz225(fallback);
+ const pitch=level?0:Math.max(-18*Math.PI/180,Math.min(16*Math.PI/180,Math.atan2(d.y,h)));
+ return new T.Quaternion().setFromEuler(new T.Euler(pitch,Math.atan2(d.x,d.z)+Math.PI,0,'YXZ')).normalize();
+}
+function blendGaze263(a,b,u){const x=new T.Euler().setFromQuaternion(a,'YXZ'),y=new T.Euler().setFromQuaternion(b,'YXZ');return new T.Quaternion().setFromEuler(new T.Euler(x.x+(y.x-x.x)*u,x.y+Math.atan2(Math.sin(y.y-x.y),Math.cos(y.y-x.y))*u,0,'YXZ')).normalize()}
+function holdSubject263(tr,subject,startQ,level=false,endQ=null){
+ if(!tr||!subject)return;
+ const first=startQ.clone(),last=endQ?.clone(),safeYaw=gaze263(tr.points.at(-1),subject,true,first);
+ tr.levelQ233=(p,u)=>{let q=gaze263(p,subject,level,safeYaw);q=blendGaze263(first,q,sstep(0,.42,u));return last?blendGaze263(q,last,sstep(.67,1,u)):q};
+ tr.quats[0]=first;tr.quats[tr.quats.length-1]=last||gaze263(tr.points.at(-1),subject,level,safeYaw);
+}
 function dockSteadyGaze22(tr){const from=new T.Euler().setFromQuaternion(tr.quats[0],'YXZ'),to=new T.Euler().setFromQuaternion(tr.quats.at(-1),'YXZ'),dy=Math.atan2(Math.sin(to.y-from.y),Math.cos(to.y-from.y)),dp=to.x-from.x,N=180;let samples=Array.from({length:N+1},(_,i)=>{let u=i/N,e=u*u*(3-2*u);return [from.y+dy*e,from.x+dp*e]});tr.gaze202={samples,duration:Math.max(tr.timing202?.duration||0,Math.abs(dy)*1.5/(Math.PI/2),Math.abs(dp)*1.5/(Math.PI/4),.72)};}
 function dockExterior22(id,from,heading,to,look,style='move',strict=false,downQ=null,steady=false){return planGuide202(()=>{const S=localSafety19(id,region(state)==='K');if(strict&&!S.safe.segment(from,to))return null;let tr=ap19.plan({startP:from,startQ:heading,external:to,destP:to,destAim:look,bounds:S.bounds,boxes:S.boxes});if(!tr?.exteriorSafe)return null;if(downQ&&tr.quats.length>1)tr.quats[tr.quats.length-1]=downQ.clone();guideView201(tr);if(downQ&&steady)dockSteadyGaze22(tr);const nominal=style==='land'?Math.max(.92,tr.total/7+.38):style==='local'?Math.max(.85,Math.min(3.6,tr.total/17+.36)):Math.max(1.18,Math.min(5.4,tr.total/31+.4));tr.duration=guideDuration202(tr,nominal);return tr})}
 function dockHold22(ctx,done){const tr={points:[C.position.clone()],quats:[C.quaternion.clone()],cum:[0],total:0,duration:(ctx.automatic225||ctx.guided229) ? .20 : .72};ctx.phase='docked';ctx.stage='hold';dockEvent22(ctx,'pad-contact',{hoverError:C.position.distanceTo(V(...ctx.pad.hover))});startMotion19(tr,false,done)}
-function dockStep22(ctx,phase,stage,track,reverse,done){ctx.phase=phase;ctx.stage=stage;let e=dockEvent22(ctx,stage+'-start',{reverse,safe:track.exteriorSafe!==false,startExpected:(reverse?track.points.at(-1):track.points[0]).toArray()});e.startError=C.position.distanceTo(V(...e.startExpected));let actual=reverse?ap19.reverse(track,C.position,C.quaternion):track;startMotion19(actual,reverse,()=>{let end=reverse?track.points[0]:track.points.at(-1);dockEvent22(ctx,stage+'-end',{reverse,endError:C.position.distanceTo(end)});done()})}
+function dockStep22(ctx,phase,stage,track,reverse,done){ctx.phase=phase;ctx.stage=stage;let e=dockEvent22(ctx,stage+'-start',{reverse,safe:track.exteriorSafe!==false,startExpected:(reverse?track.points.at(-1):track.points[0]).toArray()});e.startError=C.position.distanceTo(V(...e.startExpected));let actual=reverse?ap19.reverse(track,C.position,C.quaternion):track;
+ if(reverse&&phase==='returning'&&ctx.pad){const subj=ctx.exitSubject263||subject263(ctx.id),p=V(...ctx.pad.hover),padQ=gaze263(p,subj),start=C.quaternion.clone(),direction=p.clone().sub(subj);direction.y=0;direction.normalize();actual.levelQ233=(eye,u)=>{const delta=eye.clone().sub(subj),out=delta.dot(direction),q=out>.35?gaze263(eye,subj,false,padQ):padQ;return blendGaze263(start,q,sstep(0,.40,u))}}
+ startMotion19(actual,reverse,()=>{let end=reverse?track.points[0]:track.points.at(-1);dockEvent22(ctx,stage+'-end',{reverse,endError:C.position.distanceTo(end)});done()})}
 /* Virtual H5 camera autopilot lifecycle: land, stationary level, enter; return, rise nearby, release.
    Manual near-point and guided itineraries keep their previous return semantics. */
 let autoLocal225Last=null;const autoLocal225Events=[];
 function autoLog225(id,stage,extra={}){const e={id,stage,t:performance.now(),p:C.position.toArray(),q:C.quaternion.toArray(),...extra};autoLocal225Events.push(e);if(autoLocal225Events.length>120)autoLocal225Events.shift();return e}
 function autoHoriz225(q){let d=V(0,0,-1).applyQuaternion(q);d.y=0;if(d.lengthSq()<.0001)d.set(0,0,-1);d.normalize();return new T.Quaternion().setFromEuler(new T.Euler(0,Math.atan2(d.x,d.z)+Math.PI,0,'YXZ')).normalize()}
-function autoPadLevel225(pad){const origin=V(...pad.hover),a=V(...(pad.doorOut||pad.aim)).sub(origin);a.y=0;if(a.lengthSq()<.01){a.copy(V(...pad.aim)).sub(origin);a.y=0}if(a.lengthSq()<.01)a.set(0,0,-1);return new T.Quaternion().setFromEuler(new T.Euler(0,Math.atan2(a.x,a.z)+Math.PI,0,'YXZ')).normalize()}
 function autoTurnTrack225(p,from,to){const angle=from.angleTo(to),dur=Math.max(.52,Math.min(1.18,angle/2.15+.18));return {points:[p.clone(),p.clone()],quats:[from.clone(),to.clone()],cum:[0,1],total:1,duration:dur,exteriorSafe:true,stationary225:true}}
 function autoTrack225(points,q) {const cum=[0];let len=0;for(let i=1;i<points.length;i++){len+=points[i].distanceTo(points[i-1]);cum.push(len)}let track={points:points.map(p=>p.clone()),quats:points.map(()=>q.clone()),cum,total:len,exteriorSafe:true,duration:Math.max(1.10,len/15+.42),gazeFixed225:true};return track}
 function autoRoof225(S,origin,id){let highest=0,count=0;const st=SITE_FIX_ID19[id],radius=38;function pointDistance(a,b){let dx=Math.max(a[0]-origin.x,0,origin.x-b[0]),dz=Math.max(a[2]-origin.z,0,origin.z-b[2]);return Math.hypot(dx,dz)}
@@ -2043,7 +2075,7 @@ function autoRoof225(S,origin,id){let highest=0,count=0;const st=SITE_FIX_ID19[i
  for(let b of S.boxes||[]){let a=b.min?.toArray?.()||b.min,z=b.max?.toArray?.()||b.max;if(!a||!z||!Number.isFinite(z[1]))continue;if(pointDistance(a,z)<=radius){highest=Math.max(highest,z[1]);count++}}
  return {highest,count,radius}}
 function autoTakeoffPlan225(f,origin){const p=origin.clone(),k=f.state===5,S=planGuide202(()=>localSafety19(f.id,k)),limits=stick.manualLimits225?.();if(!limits||!S.safe(p))return null;const roof=autoRoof225(S,p,f.id),wanted=Math.max(p.y+13,limits.minY+5,roof.highest+6),max=limits.maxY-1.5;if(wanted>max)return null;
- const q=f.dock22?.pad?autoPadLevel225(f.dock22.pad):autoHoriz225(f.route19.quats.at(-1));const safeEnd=e=>e.y>=wanted-.01&&e.y<=max&&stick.fitsLocal225?.(e)&&S.safe(e);let points=null,end=null;
+ const subject=f.dock22?.exitSubject263||subject263(f.id),q=gaze263(p,subject,true,f.route19.quats.at(-1));const safeEnd=e=>e.y>=wanted-.01&&e.y<=max&&stick.fitsLocal225?.(e)&&S.safe(e);let points=null,end=null;
  // Use the real pad's vertical column first; do not return along the arrival path.
  for(let dy=0;dy<=16;dy+=2){let y=Math.min(max,wanted+dy),e=p.clone().setY(y);if(safeEnd(e)&&S.safe.segment(p,e)){points=[p.clone(),e];end=e;break}}
  if(!points){ // A genuine overhead obstruction may require a short local clearance move.
@@ -2061,44 +2093,41 @@ function autoTakeoffPlan225(f,origin){const p=origin.clone(),k=f.state===5,S=pla
   }
  }
  if(!points||!end||!safeEnd(end)||!points.every((v,j)=>S.safe(v)&&(!j||S.safe.segment(points[j-1],v))))return null;
- const finalRoof=autoRoof225(S,end,f.id),roofTop=Math.max(roof.highest,finalRoof.highest);if(end.y<roofTop+5.99)return null;const track=autoTrack225(points,q),info={origin:p.toArray(),goal:end.toArray(),roof:roofTop,roofMargin:end.y-roofTop,radius:roof.radius,obstacles:Math.max(roof.count,finalRoof.count),localOffset:Math.hypot(end.x-p.x,end.z-p.z),distance:track.total,safe:true,manualSafe:true,points:points.map(v=>v.toArray())};return {track,q,info}}
-function autoAlignArrival225(ctx,done){const from=C.quaternion.clone(),q=ctx.level225||autoPadLevel225(ctx.pad),p=C.position.clone();autoLog225(ctx.id,'landed-align-start',{pad:ctx.pad.hover.slice(),pitch:new T.Euler().setFromQuaternion(from,'YXZ').x});dockStep22(ctx,'docked','level',autoTurnTrack225(p,from,q),false,()=>{autoLog225(ctx.id,'landed-align-end',{positionError:C.position.distanceTo(p),angleError:C.quaternion.angleTo(q),pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x});done()})}
+ const finalRoof=autoRoof225(S,end,f.id),roofTop=Math.max(roof.highest,finalRoof.highest);if(end.y<roofTop+5.99)return null;const track=autoTrack225(points,q),info={origin:p.toArray(),goal:end.toArray(),roof:roofTop,roofMargin:end.y-roofTop,radius:roof.radius,obstacles:Math.max(roof.count,finalRoof.count),localOffset:Math.hypot(end.x-p.x,end.z-p.z),distance:track.total,safe:true,manualSafe:true,points:points.map(v=>v.toArray())};if(subject){track.levelQ233=eye=>gaze263(eye,subject,true,q);track.quats=track.points.map(eye=>track.levelQ233(eye))}return {track,q,endQ:track.quats.at(-1).clone(),info}}
 function autoDockReturn225(f,plan,onEnd){const d=f.dock22,ctx=dockContext22={...(d||{}),id:f.id,mode:'free',automatic225:true,phase:'returning',stage:'scene-exit',source:f.snapshot.position.slice()};autoLog225(f.id,'return-plan',plan.info);
- const launch=()=>{const p=C.position.clone();autoLog225(f.id,'takeoff-align-start',{positionError:p.distanceTo(plan.track.points[0])});dockStep22(ctx,'docked','takeoff-level',autoTurnTrack225(p,C.quaternion.clone(),plan.q),false,()=>{autoLog225(f.id,'takeoff-align-end',{positionError:C.position.distanceTo(p),pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x});dockStep22(ctx,'departing','local-takeoff',plan.track,false,()=>{let resume=autoSnapshot222(f.snapshot,C.position,plan.q),end=autoLog225(f.id,'local-handoff',{...plan.info,original:f.snapshot.position.slice(),returnToOriginalError:C.position.distanceTo(V(...f.snapshot.position)),goalError:C.position.distanceTo(V(...plan.info.goal)),handoff:resume.position.slice()});autoLocal225Last=end;dockLast22={id:f.id,mode:'free',stage:'departed',position:C.position.toArray(),local:true,goal:plan.info.goal};dockContext22=null;onEnd(resume)})})};
- if(!d){launch();return}
+ const launch=()=>{const p=C.position.clone();autoLog225(f.id,'takeoff-align-start',{positionError:p.distanceTo(plan.track.points[0])});dockStep22(ctx,'docked','takeoff-level',autoTurnTrack225(p,C.quaternion.clone(),plan.q),false,()=>{autoLog225(f.id,'takeoff-align-end',{positionError:C.position.distanceTo(p),pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x});dockStep22(ctx,'departing','local-takeoff',plan.track,false,()=>{let resume=autoSnapshot222(f.snapshot,C.position,plan.endQ||plan.q),end=autoLog225(f.id,'local-handoff',{...plan.info,original:f.snapshot.position.slice(),returnToOriginalError:C.position.distanceTo(V(...f.snapshot.position)),goalError:C.position.distanceTo(V(...plan.info.goal)),handoff:resume.position.slice()});autoLocal225Last=end;dockLast22={id:f.id,mode:'free',stage:'departed',position:C.position.toArray(),local:true,goal:plan.info.goal};dockContext22=null;onEnd(resume)})})};
+ if(!d||(f.id==='wq_science_a'&&d.exitSubject263&&C.position.distanceTo(V(...d.pad.hover))<.08)){launch();return}
  const parts=(d.entryParts||[d.entry]).slice().reverse(),back=(i=0)=>dockStep22(ctx,'returning',i?'scene-link-exit':'scene-exit',parts[i],true,()=>i+1<parts.length?back(i+1):dockHold22(ctx,launch));back()
 }
 window.autoNav225Proof=()=>({version:225,last:autoLocal225Last,events:autoLocal225Events.slice(),active:dockContext22?.automatic225===true,stage:dockContext22?.stage||null,position:C.position.toArray(),manual:stick.isActive()});
 
 function dockPlanEntry22(id,snapshot){const pad=dockPad22(id);if(!pad)return externalApproach19(id,snapshot);if(pad.campus!==region(state))return null;
- const src=C.position.clone(),srcQ=C.quaternion.clone(),up=V(...pad.approach),low=V(...pad.hover),base=V(...pad.ground),aim=V(...pad.aim),front=aim.clone().sub(base);front.y=0;if(front.lengthSq()<.01)front.set(0,0,1);front.normalize();const look=base.clone().addScaledVector(front,1.8),downQ=dockDownQ22(pad);
+ const src=C.position.clone(),srcQ=C.quaternion.clone(),up=V(...pad.approach),low=V(...pad.hover),aim=subject263(id)||V(...pad.aim),look=aim,upperQ=gaze263(up,aim),landingPose=gaze263(low,aim);
  const S=planGuide202(()=>localSafety19(id,pad.campus==='K'));if(!S.safe(up)||!S.safe(low)||!S.safe.segment(up,low))return null;
  let air=null,landingFrom=src,landingQ=srcQ;
  // Already above the pad? Do not rise just to descend again.
  const direct=Math.hypot(src.x-low.x,src.z-low.z)<2.5&&src.y>=low.y&&src.y<=up.y+.2&&S.safe.segment(src,low);
- if(!direct){air=dockExterior22(id,src,srcQ,up,look,'move',false,downQ);if(!air)return null;landingFrom=air.points.at(-1);landingQ=air.quats.at(-1)}
- let land=dockExterior22(id,landingFrom,landingQ,low,aim,'land',true,downQ,true);if(!land)return null;
- const automatic225=snapshot?.autoPilot225===true,guided229=snapshot?.guideCamera229===true,level225=(automatic225||guided229)?autoPadLevel225(pad):null;let pose={p:land.points.at(-1),q:level225||land.quats.at(-1)},prefix=null;if(pad.viaApproach==='approach'){prefix=dockExterior22(id,pose.p,pose.q,up,aim,'local',true);if(!prefix)return null;pose={p:prefix.points.at(-1),q:prefix.quats.at(-1)}}
- let inside;if(id==='wq_science_a'){const a=wp(A,.05,low.y,14),dq=autoPadLevel225({...pad,doorOut:a.toArray()}),tr=autoTurnTrack225(pose.p,pose.q,dq);tr.destAim=a;tr.exteriorLength=0;inside={route:tr,dest:pose.p.clone(),aim:a,slot:3};}else inside=planGuide202(()=>externalApproach19(id,snapshot,pose));if(!inside?.route?.exteriorSafe)return null;
+ if(!direct){air=dockExterior22(id,src,srcQ,up,look,'move',false,upperQ);if(!air)return null;landingFrom=air.points.at(-1);landingQ=air.quats.at(-1)}
+ let land=dockExterior22(id,landingFrom,landingQ,low,aim,'land',true,landingPose);if(!land)return null;holdSubject263(land,aim,landingQ);
+ const automatic225=snapshot?.autoPilot225===true,guided229=snapshot?.guideCamera229===true,level225=landingPose;let pose={p:land.points.at(-1),q:level225||land.quats.at(-1)},prefix=null;if(pad.viaApproach==='approach'){prefix=dockExterior22(id,pose.p,pose.q,up,aim,'local',true);if(!prefix)return null;pose={p:prefix.points.at(-1),q:prefix.quats.at(-1)}}
+ let inside;if(id==='wq_science_a'){const a=aim.clone(),dq=gaze263(pose.p,a),tr=autoTurnTrack225(pose.p,pose.q,dq);tr.destAim=a;tr.exteriorLength=0;inside={route:tr,dest:pose.p.clone(),aim:a,slot:3};}else inside=planGuide202(()=>externalApproach19(id,snapshot,pose));if(!inside?.route?.exteriorSafe)return null;
  guideView201(inside.route);inside.route.duration=guideDuration202(inside.route,Math.min(4.6,Math.max(.92,inside.route.total/24+.35)));
  inside.dock22={id,pad,air,land,automatic225,guided229,level225,entry:inside.route,entryParts:[prefix,inside.route].filter(Boolean),returnPose:snapshot?.position?{position:snapshot.position.slice(),yaw:snapshot.yaw,pitch:snapshot.pitch}:null,source:src.toArray()};return inside
 }
-function dockStartArrival22(id,q,mode,onEnd){const p=q.dock22;if(!p){dockContext22=null;startMotion19(q.route,false,()=>{if(q.postAlign229){guideCameraLog229('arrival-align',{id,stationary:true});startMotion19(q.postAlign229,false,onEnd)}else onEnd()});return}const ctx=dockContext22={...p,mode,phase:'approaching',stage:'air'};const parts=p.entryParts||[p.entry],enter=(i=0)=>dockStep22(ctx,'entering',i===parts.length-1?'scene-entry':'scene-link',parts[i],false,()=>{if(i+1<parts.length)return enter(i+1);const arrived=()=>{ctx.phase='interact';ctx.stage='at';dockEvent22(ctx,'scene-arrived');onEnd()};if(q.postAlign229)dockStep22(ctx,'entering','scene-align',q.postAlign229,false,arrived);else arrived()});const land=()=>dockStep22(ctx,'approaching','lower',p.land,false,()=>dockHold22(ctx,()=>ctx.automatic225?autoAlignArrival225(ctx,enter):ctx.guided229?guidePadAlign229(ctx,enter):enter()));if(p.air)dockStep22(ctx,'approaching','approach',p.air,false,land);else land()}
+function dockStartArrival22(id,q,mode,onEnd){const p=q.dock22;if(!p){dockContext22=null;startMotion19(q.route,false,()=>{if(q.postAlign229){guideCameraLog229('arrival-align',{id,stationary:true});startMotion19(q.postAlign229,false,onEnd)}else onEnd()});return}const ctx=dockContext22={...p,mode,phase:'approaching',stage:'air'};const parts=p.entryParts||[p.entry],enter=(i=0)=>dockStep22(ctx,'entering',i===parts.length-1?'scene-entry':'scene-link',parts[i],false,()=>{if(i+1<parts.length)return enter(i+1);const arrived=()=>{ctx.phase='interact';ctx.stage='at';dockEvent22(ctx,'scene-arrived');onEnd()};if(q.postAlign229)dockStep22(ctx,'entering','scene-align',q.postAlign229,false,arrived);else arrived()});const land=()=>dockStep22(ctx,'approaching','lower',p.land,false,()=>dockHold22(ctx,()=>enter()));if(p.air)dockStep22(ctx,'approaching','approach',p.air,false,land);else land()}
 function dockGuideRecord22(id,q,tr){let z=guide20_1Record(id,tr,'approach');let d=q.dock22;if(d){let list=[d.air,d.land,...(d.entryParts||[tr])].filter(Boolean);z.start=list[0].points[0].toArray();z.points=list.flatMap((t,i)=>t.points.slice(i?1:0).map(v=>v.toArray()));z.length=list.reduce((a,t)=>a+t.total,0);z.external=list.reduce((a,t)=>a+(t.exteriorLength||0),0);z.externalSafe=list.every(t=>t.exteriorSafe);z.pad=d.pad.hover}return z}
 function dockFreeReturn22(f,onEnd){if(f.auto225&&f.takeoffPlan225){autoDockReturn225(f,f.takeoffPlan225,onEnd);return}const d=f.dock22;if(!d){startMotion19(ap19.reverse(f.route19,C.position,C.quaternion),true,onEnd);return}const ctx=dockContext22={...d,mode:'free',phase:'returning',stage:'scene-exit'};const done=()=>{dockEvent22(ctx,'original-pose',{positionError:C.position.distanceTo(V(...d.source))});dockLast22={id:ctx.id,mode:'free',stage:'departed',position:C.position.toArray(),source:d.source};dockContext22=null;onEnd()};const air=()=>d.air?dockStep22(ctx,'departing','return-flight',d.air,true,done):done();const launch=()=>dockStep22(ctx,'departing','lift',d.land,true,air);const parts=(d.entryParts||[d.entry]).slice().reverse();const back=(i=0)=>dockStep22(ctx,'returning',i?'scene-link-exit':'scene-exit',parts[i],true,()=>i+1<parts.length?back(i+1):dockHold22(ctx,launch));back()}
 function dockRetreat22(s,expected=null){const ctx=dockContext22;if(!ctx||expected&&ctx.id!==expected)return null;if(ctx.phase==='departed'){dockLast22={id:ctx.id,mode:ctx.mode,stage:'departed',position:C.position.toArray(),pad:ctx.pad.hover};dockContext22=null;return 'left'}if(ctx.phase!=='interact')return 'moving';
  if(s.field){const q=storyLeaveField20(s);if(q!=='left')return q}else if([1,2,4,6].includes(s.state)){return guideExitSlot20_1()?'moving':false}
  if(ctx.id==='wq_science_a'&&s.state===3&&C.position.distanceTo(V(...ctx.pad.hover))<.14){
  const p=C.position.clone(),S=localSafety19(ctx.id,false),roof=autoRoof225(S,p,ctx.id),top=p.clone().setY(Math.max(p.y+13,roof.highest+6));
- if(S.safe(top)&&S.safe.segment(p,top)){const q=autoHoriz225(C.quaternion),tr=autoTrack225([p,top],q);ctx.phase='docked';ctx.stage='takeoff-level';dockStep22(ctx,'docked','science-level',autoTurnTrack225(p,C.quaternion,q),false,()=>dockStep22(ctx,'departing','science-vertical-rise',tr,false,()=>{ctx.phase='departed';ctx.stage='departed';dockEvent22(ctx,'departed',{roof:roof.highest,vertical:true,pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x});dirty=true}));return 'moving'}
+ if(S.safe(top)&&S.safe.segment(p,top)){const q=gaze263(p,ctx.exitSubject263||subject263(ctx.id),true,C.quaternion),tr=autoTrack225([p,top],q);ctx.phase='docked';ctx.stage='takeoff-level';dockStep22(ctx,'docked','science-level',autoTurnTrack225(p,C.quaternion,q),false,()=>dockStep22(ctx,'departing','science-vertical-rise',tr,false,()=>{ctx.phase='departed';ctx.stage='departed';dockEvent22(ctx,'departed',{roof:roof.highest,vertical:true,pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x});dirty=true}));return 'moving'}
  }
- const pad=ctx.pad,hover=V(...pad.hover),up=V(...pad.approach),aim=V(...pad.aim),from=C.position.clone(),fromQ=C.quaternion.clone(),downQ=['wq_library_archive','kl_wenshi_ai'].includes(ctx.id)?autoHoriz225(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(hover,ctx.id==='kl_wenshi_ai'?hall.hallRoute[1]:room.entry,V(0,1,0)))):guideDepartLevel229(from,hover,fromQ);
+ const pad=ctx.pad,hover=V(...pad.hover),up=V(...pad.approach),aim=V(...pad.aim),from=C.position.clone(),fromQ=C.quaternion.clone(),subject=ctx.exitSubject263||subject263(ctx.id),downQ=gaze263(hover,subject,true,fromQ);
  let prefix=null,fromPad=from,fromPadQ=fromQ;if(pad.viaApproach==='approach'){prefix=dockExterior22(ctx.id,from,fromQ,up,aim,'local',false,downQ);if(!prefix)return false;fromPad=prefix.points.at(-1);fromPadQ=prefix.quats.at(-1)}let back=dockExterior22(ctx.id,fromPad,fromPadQ,hover,aim,'local',!!prefix,downQ,!!prefix);if(!back)return false;if(ctx.mode==='guide'){if(prefix)guideDirectional229(prefix,{});guideDirectional229(back,{})}
- // At a reverse-window exit, keep looking at the venue while retreating to its pad; the short connector's tangent points away from it.
- if(ctx.mode==='guide'&&(ctx.id==='wq_library_archive'||ctx.id==='kl_wenshi_ai')){
-  const faceVenue=(track,start)=>{const a=start.clone(),b=downQ.clone();track.levelQ233=(_p,u)=>a.clone().slerp(b,u);};
-  if(prefix)faceVenue(prefix,fromQ);faceVenue(back,prefix?downQ:fromQ);
- }
+ // Back away without swinging the camera along the outward travel vector.
+ if(prefix)holdSubject263(prefix,subject,fromQ);
+ holdSubject263(back,subject,prefix?prefix.quats.at(-1):fromQ,false,downQ);
  const lift=dockExterior22(ctx.id,back.points.at(-1),back.quats.at(-1),up,up.clone().addScaledVector(V(0,0,-1).applyQuaternion(downQ),12),'land',true,downQ,true);if(!lift)return false;lift.levelQ233=()=>downQ.clone();
  storyReleaseExterior201();storyRebase201();hideTransportInfo();
  const launch=()=>{const go=()=>dockStep22(ctx,'departing','lift',lift,false,()=>{ctx.phase='departed';ctx.stage='departed';dockEvent22(ctx,'departed');dirty=true});if(C.quaternion.angleTo(downQ)>.0001)dockStep22(ctx,'docked','takeoff-level',autoTurnTrack225(C.position.clone(),C.quaternion.clone(),downQ),false,go);else go()};
@@ -2138,13 +2167,21 @@ function restore18(){
  if(state===4&&window.northGallery238?.hasStairsLink())return window.northGallery238.exitLabWindow242(()=>restore18());
  let f=anchorFlight18;if(!f||activeApproach19()||window.boardHold16||journal18.isOpen()||lib18.isOpen()||scr18.open||optic.active()||epsOpen)return;
  if(!f.route19){backFly18.hidden=true;noticeFix19('没有保存的入场路径，请回到导览。');return}
+ // The street-facing casement sits on the manual flight envelope's boundary.
+ // Return by the same model-validated street column as guided visits, never rewind to the incoming pilot pose.
+ if(f.id==='kl_dorm231'&&field15?.id===f.id){
+  if(cam16.leg)return;if(phase16()==='inside'){doTravel16(false);return}
+  const ready=streetDormGuideLift234(null,()=>{const snap=autoSnapshot222(f.snapshot,C.position,autoHoriz225(C.quaternion));anchorFlight18=null;backFly18.hidden=true;setText(f.state,false);
+   if(!autoResume222(snap)){stick.close();setOrb(V(...snap.position),V(...snap.target));noticeFix19('已停在开阔起飞点，请点击自由航拍。')}lastStick=performance.now();dirty=true},true);
+  if(!ready)noticeFix19('请先回到宿舍窗外的开阔处再起飞。');return
+ }
  const end=f.route19.points.at(-1),endAim=f.route19.destAim,dist=C.position.distanceTo(end);let connector=null;
  if(dist>.08&&sites15[f.id]){
    const safe=localSafety19(f.id,f.state===5);
    connector=ap19.plan({startP:C.position.clone(),startQ:C.quaternion.clone(),external:end,destP:end,destAim:endAim,bounds:safe.bounds,boxes:safe.boxes});
    if(!connector&&dist>1){noticeFix19('请先沿房间入口退出到现场，再返回飞行。');return;}
  }else if(dist>6){noticeFix19('请先退出当前室内体验，再返回飞行。');return}
- if(f.auto225||f.id!=='kl_dorm231'){const origin=f.dock22?.pad?V(...f.dock22.pad.hover):connector?end.clone():C.position.clone();const plan=autoTakeoffPlan225(f,origin);if(!plan){noticeFix19('附近没有可安全接管的起飞位置，请先回到开阔的入口。');return}f.takeoffPlan225=plan;f.auto225=true;}
+ {const origin=f.dock22?.pad?V(...f.dock22.pad.hover):connector?end.clone():C.position.clone();const plan=autoTakeoffPlan225(f,origin);if(!plan){noticeFix19('附近没有可安全接管的起飞位置，请先回到开阔的入口。');return}f.takeoffPlan225=plan;f.auto225=true;}
  clearResume();queue15=null;field15=null;ui15(false);clear16();flight=null;indoor16.exit();
  function reverseNow(){
   el('copy').textContent=f.auto225?'回到起飞位置，升过附近楼顶…':f.dock22?'沿停机坪起飞，返回原航拍位置…':'沿刚才的入场路径返回…';dockFreeReturn22(f,(resumeSnapshot225=null)=>{
@@ -2326,7 +2363,6 @@ function guideDirectional229(tr,options={}){if(!tr||tr.points.length<2||tr.total
  const radius=Math.max(2,Math.min(18,Math.round(.22/Tm*N))),smoothed=raw.map((a,i)=>{let z=0,y=0,p=0;for(let j=-radius;j<=radius;j++){let v=raw[Math.max(0,Math.min(N,i+j))],w=radius+1-Math.abs(j);z+=w;y+=v[0]*w;p+=v[1]*w}return [y/z,p/z]});
  const endYaw=unwrap229(smoothed[N][0],B.y),endAngle=Math.max(Math.abs(endYaw-smoothed[N][0]),Math.abs(B.x-smoothed[N][1])),beginAngle=Math.max(Math.abs(smoothed[0][0]-A.y),Math.abs(smoothed[0][1]-A.x));const begin=Math.min(.36,Math.max(.065,(.25+beginAngle/2.1)/Tm)),end=Math.min(options.pad ? .38 : .30,Math.max(options.pad ? .14 : .09,(.28+endAngle/1.9)/Tm));let samples=smoothed.map((v,i)=>{let u=i/N,b=sstep(0,begin,u),f=sstep(1-end,1,u),y=A.y+(v[0]-A.y)*b,p=A.x+(v[1]-A.x)*b;return[y+(endYaw-y)*f,p+(B.x-p)*f]});samples[0]=[A.y,A.x];samples[N]=[endYaw,B.x];
  let maxRate=0;for(let i=1;i<samples.length;i++){maxRate=Math.max(maxRate,Math.abs(samples[i][0]-samples[i-1][0])*N/(Tm*2.1),Math.abs(samples[i][1]-samples[i-1][1])*N/(Tm*1.7))}const duration=Tm*Math.min(1.35,Math.max(1,maxRate));tr.gaze202={samples,duration};tr.duration=Math.max(tr.duration||0,duration);tr.camera229=true;return pre}
-function guidePadAlign229(ctx,done){let p=C.position.clone(),q=ctx.level225||autoPadLevel225(ctx.pad),t=autoTurnTrack225(p,C.quaternion.clone(),q);dockStep22(ctx,'docked','guide-level',t,false,()=>{guideCameraLog229('pad-level',{id:ctx.id,pitch:new T.Euler().setFromQuaternion(C.quaternion,'YXZ').x,stationary:C.position.distanceTo(p)});done()})}
 function guideStationaryTurn239(t){if(!t?.stationary225)return t;const angle=t.quats[0].angleTo(t.quats.at(-1));t.duration=Math.max(t.duration,1.5*angle/(100*cameraRad229));return t}
 function guideFinishTurn229(tr,localDock=false){
  if(!tr||tr.total<.8||(!localDock&&(tr.total<25||tr.exteriorLength/tr.total<.84)))return null;
@@ -2335,20 +2371,20 @@ function guideFinishTurn229(tr,localDock=false){
  if(localDock){const p=tr.points.at(-1);let prev=null;for(let i=tr.points.length-2;i>=0;i--){const a=tr.points[i],dx=p.x-a.x,dz=p.z-a.z;if(Math.hypot(dx,dz)>=.75){prev=a;break}if(p.distanceTo(a)>4)break}if(!prev||Math.hypot(p.x-prev.x,p.z-prev.z)<Math.abs(p.y-prev.y)*.45)return null;}
  const final=tr.quats.at(-1).clone(),travel=tangentQ229(tr,tr.total,final);if(travel.angleTo(final)<35*cameraRad229)return null;tr.quats[tr.quats.length-1]=travel.clone();const turn=autoTurnTrack225(tr.points.at(-1),travel,final);return localDock?guideStationaryTurn239(turn):turn
 }
-function guidePrepare229(q){const d=q.dock22;if(!d){q.postAlign229=guideFinishTurn229(q.route,q.slot==null&&q.route.exteriorSafe===true);q.preAlign229=guideDirectional229(q.route,{prealign:true});return}
- // Keep the approach looking along the flight direction; the lower leg alone looks at H.
- if(d.air){
-  const air=d.air,tail=air.quats.at(-1),travel=autoHoriz225(tangentQ229(air,air.total,tail));air.quats[air.quats.length-1]=travel.clone();
-  q.preAlign229=guideDirectional229(air,{prealign:true,pad:true});
-  d.land.quats[0]=travel.clone();dockSteadyGaze22(d.land);
-  d.land.duration=Math.max(d.land.duration||0,d.land.gaze202.duration||0);
+function guidePrepare229(q){const d=q.dock22;if(!d){q.preAlign229=guideDirectional229(q.route,{prealign:true,pad:true});return}
+ const subject=subject263(d.id),finalLand=gaze263(d.land.points.at(-1),subject);
+ // Keep a travel heading on long legs. The final approach acquires its subject before
+ // descent, instead of looking down at H then turning on touchdown.
+ if(d.air){const air=d.air,upper=gaze263(air.points.at(-1),subject);air.quats[air.quats.length-1]=upper.clone();q.preAlign229=guideDirectional229(air,{prealign:true,pad:true});holdSubject263(d.land,subject,upper);}
+ d.level225=finalLand;if(!d.automatic225)d.guided229=true;
+ const parts=d.entryParts||[d.entry];
+ for(let i=0;i<parts.length;i++){const t=parts[i],start=i?parts[i-1].quats.at(-1):finalLand;
+   if(t.stationary225){t.quats[0]=start.clone();continue}
+   if(!t.stadiumPhysicalTail&&d.id!=='kl_wenshi_ai'){holdSubject263(t,subject,start,false,t.quats.at(-1));}
+   else guideDirectional229(t,{startQ:start});
  }
- if(!d.automatic225)d.guided229=true;
- // The physical pad approach stops before rotating. Face the *actual* subsequent safe route, including its exterior connector, not a stale destination look-at vector.
- const parts=d.entryParts||[d.entry],visible=parts.find(t=>t.exteriorLength>.9&&routeDirection229(t,0))||parts[0],level=tangentQ229(visible,0,d.level225||autoPadLevel225(d.pad));let e=new T.Euler().setFromQuaternion(level,'YXZ');d.level225=new T.Quaternion().setFromEuler(new T.Euler(0,e.y,0,'YXZ')).normalize();
- q.postAlign229=guideFinishTurn229(parts.at(-1),true);for(let i=0;i<parts.length;i++){const t=parts[i];if(i===0)guideDirectional229(t,{startQ:d.level225});else if(t.exteriorLength/t.total>.84)guideDirectional229(t,{})}
+
 }
-function guideDepartLevel229(from,hover,original){let d=hover.clone().sub(from);d.y=0;if(d.lengthSq()<.12)return autoHoriz225(original);return new T.Quaternion().setFromEuler(new T.Euler(0,Math.atan2(d.x,d.z)+Math.PI,0,'YXZ')).normalize()}
 /* The original cross-city curve reached legacy aerial-overview coordinates and drove laterally at roof height.
  * Use the same verified named gateway for arrival and departure, with a fully checked vertical column.
  * Horizontal movement is confined to the high city leg; both local transitions stay on the portal column. */
@@ -2429,12 +2465,14 @@ function guideExitSlot20_1(){
  else{id='wq_library_archive';route=[room.pass.clone(),room.entry.clone(),room.outside.clone()];dir=room.outside.clone().sub(room.entry);}
  dir.y=0;dir.normalize();const S=localSafety19(id,slot===5),base=route.at(-1),ext=[0,2,4,6,10,16,22].map(d=>base.clone().addScaledVector(dir,d)).find(v=>S.safe(v));if(!ext){noticeFix19('当前门外暂无安全落点。');return false}
  // Known built aperture/aisle only. Beyond its outer threshold all checks apply again.
- const reverseDoor244=['wq_library_archive','kl_wenshi_ai'].includes(id),aim=ext.clone().addScaledVector(dir,reverseDoor244?-12:12),tr=planGuide202(()=>ap19.plan({startP:p,startQ:q,external:p,inside:route,destP:ext,destAim:aim}));if(!tr)return false;
+ const reverseDoor244=['wq_library_archive','kl_wenshi_ai','wq_science_a'].includes(id),opening=id==='wq_science_a'?subject263(id,true):null,aim=opening?opening.clone().setY(ext.y):ext.clone().addScaledVector(dir,reverseDoor244?-12:12),tr=planGuide202(()=>ap19.plan({startP:p,startQ:q,external:p,inside:route,destP:ext,destAim:aim}));if(!tr)return false;
  guideView201(tr);let z=guide20_1Record(id,tr,'known-door-exit');tr.duration=guideDuration202(tr,Math.min(3.4,Math.max(1.2,tr.total/18+.48)));
  // Keep the physical aisle/door route; reverse the gaze only. Reserve a real stationary turn before movement.
  const backLook244=reverseDoor244?autoHoriz225(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(ext,aim,V(0,1,0)))):null;
  if(backLook244){tr.quats=tr.quats.map(()=>backLook244.clone());tr.levelQ233=()=>backLook244.clone()}
- const pre=backLook244&&q.angleTo(backLook244)>.001?guideStationaryTurn239(autoTurnTrack225(p,q,backLook244)):null;
+ if(opening){const roomLook=CP(4)[1];tr.levelQ233=eye=>{const depth=eye.clone().sub(opening).dot(dir);if(depth<-.8)return blendGaze263(gaze263(eye,roomLook,true,backLook244),backLook244,sstep(-3,-.8,depth));if(depth<=.35)return backLook244;return blendGaze263(backLook244,gaze263(eye,opening,true,backLook244),sstep(.35,1.6,depth))};const start=tr.levelQ233(p);tr.levelQ233=(inner=>((eye,u)=>blendGaze263(start,inner(eye),sstep(0,.22,u))))(tr.levelQ233);tr.quats[0]=start;tr.quats[tr.quats.length-1]=tr.levelQ233(ext,1);if(dockContext22?.id===id)dockContext22.exitSubject263=opening.clone();if(anchorFlight18?.id===id&&anchorFlight18.dock22)anchorFlight18.dock22.exitSubject263=opening.clone()}
+
+ const pre=backLook244&&q.angleTo(tr.quats[0])>.001?guideStationaryTurn239(autoTurnTrack225(p,q,tr.quats[0])):null;
  const depart=()=>{indoor16.exit();hideTransportInfo();startMotion19(tr,false,()=>{z.completed=true;z.arrival=C.position.toArray();state=slot;setOrb(ext,aim);setText(slot,false);refresh();dirty=true;})};
  if(pre){guideView201(pre);guideCameraLog229('door-exit-align',{id,stationary:true,angle:pre.quats[0].angleTo(pre.quats.at(-1))/cameraRad229});startMotion19(pre,false,()=>{guideCameraLog229('door-exit-aligned',{id,stationary:true});depart()})}else depart();return true;
 }
@@ -2465,7 +2503,7 @@ function storyRebase201(){
  // a guide first rises in the exact clear exterior column and crosses above the true
  // roof to an inland launch position. The next normal route starts there, not at a
  // canned overview; no outside-campus points or collision tolerances are changed.
-function streetDormGuideLift234(nextId=null,done=null){
+function streetDormGuideLift234(nextId=null,done=null,manualHandoff=false){
  if(field15?.id!=='kl_dorm231'||phase16()!=='outside'||flightMotion19.job)return false;
  const site=sites15.kl_dorm231?.site16,f=site?.face,d=site?.room?.dock22;if(!f?.dock22?.street||!d?.valid)return false;
  const p=C.position.clone(),canonicalDistance=p.distanceTo(d.outside),focusError=field15.focus?.distanceTo(p),outward=p.clone().sub(d.window).dot(d.normal);
@@ -2473,21 +2511,22 @@ function streetDormGuideLift234(nextId=null,done=null){
  // Accept that authored field focus, not an arbitrary camera pose or a looser obstacle margin.
  if(canonicalDistance>.10&&(!Number.isFinite(focusError)||focusError>.10||outward<=0))return false;
  const S=planGuide202(()=>localSafety19('kl_dorm231',true)),roof=new T.Box3().setFromObject(f.group).max.y,up=p.clone().setY(roof+4.5),inward=d.normal.clone().negate();
- let inland=up.clone().addScaledVector(inward,24);const casement=d.window.clone(),lookWindow=v=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(v,casement,V(0,1,0))).normalize(),q=lookWindow(up);
+ let inland=up.clone().addScaledVector(inward,24);const casement=d.window.clone(),lookWindow=v=>gaze263(v,casement,true),q=lookWindow(up);
  if(!S.safe(p)||!S.safe(up)||!S.safe.segment(p,up))return false;
  // Do not add the inland connector if a complete collision-checked gate route is already available from above the roof.
  const directGate=nextId==='kl_gate2008'&&historyDestination231(nextId).some(({p:a,a:b,site})=>!!dockExterior22(site,up,q,a,b,'move')?.exteriorSafe);
  if(!directGate&&(!S.safe(inland)||!S.safe.segment(up,inland)))return false;
+ if(manualHandoff&&!stick.fitsLocal225?.(directGate?up:inland))return false;
  const lift=dockExterior22('kl_dorm231',p,C.quaternion.clone(),up,casement,'land',true,q,true),
   across=directGate?null:dockExterior22('kl_dorm231',up,q,inland,inland.clone().addScaledVector(inland.clone().sub(up).normalize(),12),'local',true);
  if(!lift?.exteriorSafe||(!directGate&&!across?.exteriorSafe))return false;
  // An actual position-derived view keeps the casement in frame throughout the vertical climb.
- const original=C.quaternion.clone();lift.levelQ233=(v,u)=>original.clone().slerp(lookWindow(v),sstep(0,.15,u));
+ const original=C.quaternion.clone(),startQ=lookWindow(p),pre=original.angleTo(startQ)>.001?autoTurnTrack225(p,original,startQ):null;lift.levelQ233=v=>lookWindow(v);
  const align=across?guideDirectional229(across,{prealign:true}):null;
  window.streetDormLift234Proof={start:p.toArray(),canonicalDistance,focusError,outward,originKind:canonicalDistance>.10?"planned-alternate":"canonical",up:up.toArray(),inland:(directGate?up:inland).toArray(),roof,safe:true,complete:false,directGate,connectorDistance:directGate?0:up.distanceTo(inland),window:casement.toArray()};
  storyReleaseExterior201();storyRebase201();hideTransportInfo();
  const complete=()=>{window.streetDormLift234Proof.complete=true;dirty=true;done?.()};
- startMotion19(lift,false,()=>{if(!across)return complete();const go=()=>startMotion19(across,false,complete);if(align)startMotion19(align,false,go);else go()});
+ const rise=()=>startMotion19(lift,false,()=>{if(!across)return complete();const go=()=>startMotion19(across,false,complete);if(align)startMotion19(align,false,go);else go()});if(pre)startMotion19(pre,false,rise);else rise();
  return true;
 }
 function storyPhysicalExit201(s,nextId=null){
@@ -2517,7 +2556,7 @@ function guideHistoryArrival231(st,s){
  for(const {p,a,site} of candidates){
   const tr=dockExterior22(site,origin,heading,p,a,'move');
   if(!tr?.exteriorSafe)continue;
-  const tail=guideFinishTurn229(tr),head=guideDirectional229(tr,{prealign:true}),rec={id:st.id,from:origin.toArray(),to:p.toArray(),aim:a.toArray(),length:tr.exteriorLength,safe:tr.exteriorSafe,points:tr.points.map(x=>x.toArray()),completed:false};historyTravel231Log.push(rec);if(historyTravel231Log.length>48)historyTravel231Log.shift();
+  const tail=null,head=guideDirectional229(tr,{prealign:true,pad:true}),rec={id:st.id,from:origin.toArray(),to:p.toArray(),aim:a.toArray(),length:tr.exteriorLength,safe:tr.exteriorSafe,points:tr.points.map(x=>x.toArray()),completed:false};historyTravel231Log.push(rec);if(historyTravel231Log.length>48)historyTravel231Log.shift();
   const arrived=()=>{setOrb(p,a);rec.arrival=C.position.toArray();rec.completed=true;dirty=true;};
   const run=()=>startMotion19(tr,false,()=>tail?startMotion19(tail,false,arrived):arrived());
   if(head)startMotion19(head,false,run);else run();return 'moving';
@@ -2591,7 +2630,7 @@ function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(p
  }else if(t.phase==='launch'){
    // Do not let the legacy joystick's nearest-point search silently displace the camera.
    storyReleaseExterior201();storyRebase201();
-   const level=autoHoriz225(C.quaternion);
+   const level=t.id==='wq_science_a'||t.id==='kl_dorm231'?autoHoriz225(C.quaternion):gaze263(C.position,subject263(t.id),true,C.quaternion);
    if(!t.launchLevel225){t.launchLevel225=true;if(C.quaternion.angleTo(level)>.0001){startMotion19(autoTurnTrack225(C.position.clone(),C.quaternion.clone(),level),false,()=>{dirty=true});return}}
    // A collision-free spot beside a building is not a completed takeoff. Retain the
    // science-pad and Kunlun street-window departures, which own their whole climb.
@@ -2964,7 +3003,7 @@ function autoClick222(m,button){
  }else{
   let route=m.kind==='history'?info.tr:info;
   const start=C.position.clone();setOrb(start,start.clone().addScaledVector(C.getWorldDirection(V()),12));hideTransportInfo();
-  const postAlign=guideFinishTurn229(route),preAlign=guideDirectional229(route,{prealign:true});
+  const postAlign=m.kind==='history'?null:guideFinishTurn229(route),preAlign=guideDirectional229(route,{prealign:true,pad:m.kind==='history'});
   const arrived=()=>{
    if(m.kind==='history'){
     const restored=autoResume222(autoSnapshot222(snap));autoFinish222('archive-arrived',{restored});if(restored&&!startDiscovery204(info.loc))noticeFix19('已飞抵旧影附近，选择往日旧影查看。');
@@ -3838,7 +3877,7 @@ window.northGallery238=(()=>{
  function prepEntry(){const start=C.position.clone(),head=C.quaternion.clone(),S=localSafety19('wq_science_a',false),boxes=S.boxes.filter(b=>b!==wBlock.at(-1)),safe=ap19.safety(S.bounds,boxes),goal=W(.05,1.82,17.4);let route=null,actual=goal;
  for(let z of [17.4,19.0,21.0,23.0,25.0]){let target=W(.05,1.82,z);if(!safe(target))continue;let tr=planGuide202(()=>ap19.plan({startP:start,startQ:head,external:target,destP:target,destAim:W(.05,1.6,13.4),bounds:S.bounds,boxes}));if(tr?.exteriorSafe){route=tr;actual=target;break}}
  if(!route){const via=[W(.05,2.17,35.14),W(.05,2.17,25),W(.05,1.82,17.4)],ps=[start,...via];if(ps.every((v,i)=>safe(v)&&(!i||safe.segment(ps[i-1],v)))){route={points:ps};actual=via.at(-1)}else return null;}
- return {outside:route.points.slice(1).map(x=>x.clone()),inside:[W(.05,1.72,15.45),W(.05,1.70,14.15),W(.05,1.65,13.15),foyerP()],external:actual};
+ return {outside:route.points.slice(1).map(x=>x.clone()),inside:[W(.05,1.72,15.45),subject263('wq_science_a'),W(.05,1.65,13.15),foyerP()],external:actual};
  }
  function open(){if(!canOpen())return false;const plan=prepEntry();if(!plan){noticeFix19('主门入口附近暂无安全航线，请保持当前停泊点。');return false}
  origin=previewOrigin237();link={origin,plan};saved=window.lightTrail235?.snapshot().some(x=>x.id==='wq_science_a:bei_ni');selected=null;answer=false;card.hidden=true;attach();showPhase('entering');setDoor(0);
@@ -3874,7 +3913,7 @@ window.northGallery238=(()=>{
     softWalk245([...p,park],parkAim,()=>{
      // Keep the exact saved positional/route anchor; replace only the camera's look
      // before restoring it, so the final frame cannot snap back to the incoming view.
-     link.origin.a=parkAim.clone();link.origin.q=Q(park,parkAim);finalizeOrigin(callback)
+     link.origin.a=parkAim.clone();link.origin.q=Q(park,parkAim);if(dockContext22?.id==='wq_science_a')dockContext22.exitSubject263=null;if(anchorFlight18?.id==='wq_science_a'&&anchorFlight18.dock22)anchorFlight18.dock22.exitSubject263=null;finalizeOrigin(callback)
     },6);
   },2.7);
   if(C.quaternion.angleTo(facing)>.01)softWalk245([C.position.clone()],startLook,depart,1);else depart();
@@ -3897,7 +3936,7 @@ window.northGallery238=(()=>{
    walk([p],look(p),()=>{
      walk([inside,lip,ext],look(ext),()=>{
        walk(out.points.slice(1),look(pad),()=>{
-         origin=null;link=null;phase='idle';setDoor(0);detach();settle(3,pad,look(pad));window.scienceWindowExit242Proof.complete=true;log('window-exit-restored-pad');if(after)after();
+         origin=null;link=null;phase='idle';setDoor(0);detach();settle(3,pad,look(pad));if(dockContext22?.id==='wq_science_a')dockContext22.exitSubject263=wall.clone();if(anchorFlight18?.id==='wq_science_a'&&anchorFlight18.dock22)anchorFlight18.dock22.exitSubject263=wall.clone();window.scienceWindowExit242Proof.complete=true;log('window-exit-restored-pad');if(after)after();
        },7);setGaze();
      },2.5);setGaze();
    },1);
