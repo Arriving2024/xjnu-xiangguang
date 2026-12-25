@@ -90,7 +90,7 @@ function ramp(target,seconds){
 function failPlay(id){if(id!==ticket)return;pending=false;wanted=false;fail="轻点播放背景音乐";paint()}
 function playNativeGesture(id){
  backend="media";pending=false;if(!makeNative())return;
- try{media.volume=0;if(offset&&media.readyState>=1)media.currentTime=offset;const p=media.play();started++;ramp(VOL225,.65);paint();Promise.resolve(p).catch(()=>failPlay(id))}catch(e){failPlay(id)}
+ try{if(media.error){const retry=new URL(mp3URL225);retry.searchParams.set('retry',String(id));media.src=retry.href;media.load()}media.volume=0;if(offset&&media.readyState>=1)media.currentTime=offset;const p=media.play();started++;ramp(VOL225,.65);paint();Promise.resolve(p).catch(()=>failPlay(id))}catch(e){failPlay(id)}
 }
 function startSource(id){
  if(id!==ticket||!wanted||!enabled||!buffer||ctx.state!=="running")return;
