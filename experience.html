@@ -1193,13 +1193,13 @@ function close(notify=true){if(!opened)return;opened=false;root.hidden=true;conf
 function keys(ev){if(window.boardHold16||!opened)return;if(ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();if(!confirm.hidden){confirm.hidden=true;$('.nb-erase').focus();}else close();return;}if(!confirm.hidden){if(ev.key==='Tab'){ev.preventDefault();ev.stopImmediatePropagation();const b=confirm.querySelectorAll('button');(document.activeElement===b[0]?b[1]:b[0]).focus();}return;}if(ev.key==='Tab'){let els=[...root.querySelectorAll('button:not([disabled]),a[href],summary,textarea,select:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length&&!n.closest('[hidden]'));if(!els.length)return;let i=els.indexOf(document.activeElement);if((ev.shiftKey&&i<=0)||(!ev.shiftKey&&(i<0||i===els.length-1))){ev.preventDefault();ev.stopImmediatePropagation();(ev.shiftKey?els.at(-1):els[0]).focus();}}
 if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown',' '].includes(ev.key)){ev.stopImmediatePropagation();if(document.activeElement?.closest('[data-v]')&&[' ','Enter'].includes(ev.key)){ev.preventDefault();select(document.activeElement.closest('[data-v]').dataset.v,{scroll:true});}}else if(ev.key==='Enter'&&document.activeElement?.closest('[data-v]')){ev.preventDefault();ev.stopImmediatePropagation();select(document.activeElement.closest('[data-v]').dataset.v,{scroll:true});}}
 function open(key,opts={}){msg();if(!opened){lastFocus=document.activeElement;opened=true;root.hidden=false;document.addEventListener('keydown',keys,true);}confirm.hidden=true;at=opts.atSite&&by.has(key)?key:null;action=null;secured=false;wide=false;if(by.has(key)){region=by.get(key)._group;current=key;}else if(opts.campus){region=reg(opts.campus);current=null;}render();root.focus({preventScroll:true});main.scrollTop=0;if(!matchMedia('(max-width:680px), (max-height:500px)').matches){if(key)detail.scrollIntoView({block:'nearest',behavior:'auto'});if(at)requestAnimationFrame(()=>$('.nb-workhost')?.scrollIntoView({block:'nearest',behavior:'auto'}));}}
-// The departure button and cockpit notebook can occupy the same screen pixels.
+// A departure control may reveal any underlying action on the same screen pixels.
 let departureTap252=null;
 function rememberDeparture252(ev){
  departureTap252=ev.isTrusted&&ev.detail>0?{t:ev.timeStamp,x:ev.clientX,y:ev.clientY}:null;
 }
 document.addEventListener('click',ev=>{
- const last=departureTap252;if(!last||!ev.isTrusted||ev.detail===0||opened||!ev.target.closest?.('#note19'))return;
+ const last=departureTap252;if(!last||!ev.isTrusted||ev.detail===0||opened||root.contains(ev.target))return;
  const dt=ev.timeStamp-last.t;
  if(dt>=0&&dt<175&&Math.hypot(ev.clientX-last.x,ev.clientY-last.y)<=14){ev.preventDefault();ev.stopImmediatePropagation()}
  else departureTap252=null;
