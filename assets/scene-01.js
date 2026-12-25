@@ -35,11 +35,12 @@ window.makeHall20=function(T,assetImages={}){
  for(let j=0;j<10;j++){let z=-8-j*2.42;rect(27.9,.06+(fY(z)),2.46,carpet,0,(fY(z))*.5,z);rect(2.9,.028,2.46,matFloor(),0,fY(z)+.055,z)}
  function matFloor(){return floor}
  rect(27.8,.06,4.4,carpet,0,.03,-31.3);
+ const hallSideSigns=[];
  for(let side of [-1,1]){
   rect(.26,11.1,41.35,panel,side*14.30,5.55,-20.85);
   for(let z=-2;z>-40;z-=4.35){rect(.45,9.9,.48,wood,side*14.01,4.95,z);rect(.46,1.3,.52,trim,side*14.02,.65,z);rect(.51,.15,.58,brass,side*13.98,6.9,z);rect(.15,2.64,.065,lightMat,side*13.74,7.5,z);}
   // Side lit documentary room screens; not falsely presenting a second live camera.
-  let small=sign('2026',{bg:'#84372e',fg:'#f8ddaa',sub:'毕业典礼',w:480,h:256});
+  let small=sign('2026',{bg:'#84372e',fg:'#f8ddaa',sub:'毕业典礼',w:480,h:256});hallSideSigns.push(small);
   for(let z of [-12,-24,-34]){let p=mesh(new T.PlaneGeometry(3.0,1.6),small.mat,side*13.94,4.65,z);p.rotation.y=-side*Math.PI/2;rect(.20,1.91,3.3,trim,side*14.02,4.65,z)}
  }
  // Curved white ceiling strips (real event visual anchor: broad shallow arches with a lit ribbon).
@@ -85,11 +86,20 @@ window.makeHall20=function(T,assetImages={}){
  function setTassel(t){t=Math.max(0,Math.min(1,Number(t)||0));if(Math.abs(t-tasselValue)<.002)return;tasselValue=t;let a=Math.PI*t,x=-.43*Math.cos(a),z=.065+.11*Math.sin(a),height=.30+.12*Math.sin(a);const pts=[V(0,.239,0),V(x*.37,height+.04,z*.5),V(x*.80,height,z),V(x,.11+.12*Math.sin(a),z)];if(rope){generated.delete(rope.geometry);rope.geometry.dispose();tasselGroup.remove(rope)}rope=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),12,.009,6,false),brass,0,0,0,tasselGroup);knot.position.copy(pts[3]);tuft.position.copy(pts[3]).add(V(0,-.10,0));}
  // A few directional stage wash sources cost little; avoid realtime shadows.
  const ambient=new T.HemisphereLight(0xfff0cf,0x907665,.45);group.add(ambient);let wash=new T.DirectionalLight(0xffe5bd,.72);wash.position.set(-2,8,-30);wash.target.position.set(0,2,-38);group.add(wash,wash.target);
- function setStage(s){let i=typeof s==='number'?s:({arrival:0,enter:0,seat:0,warm:1,warmup:1,speech:1,ceremony:1,ready:1,tassel:2,degree:2,note:3,wish:3,complete:3,graduation:3}[s]??1);lightMat.emissiveIntensity=[.48,.65,.50,.70][Math.min(3,Math.max(0,i))];wash.intensity=i===0?.45:i===2?.74:.62;const c=mainSign.canvas,g=mainSign.ctx,w=c.width,h=c.height;g.fillStyle=i===0?'#6e332a':'#8b332a';g.fillRect(0,0,w,h);g.strokeStyle='#e4c28d';g.lineWidth=3;g.strokeRect(w*.035,h*.08,w*.93,h*.84);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f7e8bf';g.font='600 131px "Microsoft YaHei",sans-serif';g.fillText(i===3?'青春启程':'2026 届',w/2,h*.42);g.font='42px "Microsoft YaHei",sans-serif';g.fillText(i===3?'新的来路　·　新的风景':'毕业典礼　·　新疆师范大学',w/2,h*.72);mainSign.tex.needsUpdate=true;}
+ let hallMoment='graduation';
+ const signage={opening:['2025级新生开学典礼','国际文化交流学院','2025','新生开学典礼','#2c5049'],redflow:['红　流','原创校史话剧 · 首演回望','2024','校史话剧','#6a3831']};
+ function setMoment(moment){
+  if(!['graduation','opening','redflow'].includes(moment)||moment===hallMoment)return;
+  hallMoment=moment;capRoot.visible=moment==='graduation';
+  const v=signage[moment]||['','','2026','毕业典礼','#84372e'];
+  for(const x of hallSideSigns){const c=x.canvas,g=x.ctx;g.fillStyle=v[4];g.fillRect(0,0,c.width,c.height);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f8ddaa';g.font='600 88px "Microsoft YaHei",sans-serif';g.fillText(v[2],240,100);g.font='35px "Microsoft YaHei",sans-serif';g.fillText(v[3],240,183,430);x.tex.needsUpdate=true}
+  setStage('seat');
+ }
+ function setStage(s){let i=typeof s==='number'?s:({arrival:0,enter:0,seat:0,warm:1,warmup:1,speech:1,ceremony:1,ready:1,tassel:2,degree:2,note:3,wish:3,complete:3,graduation:3}[s]??1);lightMat.emissiveIntensity=[.48,.65,.50,.70][Math.min(3,Math.max(0,i))];wash.intensity=i===0?.45:i===2?.74:.62;const c=mainSign.canvas,g=mainSign.ctx,w=c.width,h=c.height;const alt=signage[hallMoment];g.fillStyle=alt?alt[4]:i===0?'#6e332a':'#8b332a';g.fillRect(0,0,w,h);g.strokeStyle='#e4c28d';g.lineWidth=3;g.strokeRect(w*.035,h*.08,w*.93,h*.84);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f7e8bf';g.font='600 131px "Microsoft YaHei",sans-serif';g.fillText(alt?alt[0]:i===3?'青春启程':'2026 届',w/2,h*.42,w*.87);g.font='42px "Microsoft YaHei",sans-serif';g.fillText(alt?alt[1]:i===3?'新的来路　·　新的风景':'毕业典礼　·　新疆师范大学',w/2,h*.72);mainSign.tex.needsUpdate=true;}
  batchNow();setTassel(0);setStage(0);
  const anchors={doorOut:V(0,1.7,8),doorMid:V(0,1.7,0),doorIn:V(0,1.7,-3),aisle:V(0,1.8,-9),hallView:V(0,2.4,-14),stageLook:V(0,2.5,-36),exit:V(0,1.8,1.5),cap:cap.eye,capLook:cap.look};
  function dispose(){group.removeFromParent();generated.forEach(x=>x.dispose());mats.forEach(x=>x.dispose());textures.forEach(x=>x.dispose())}
- return {group,anchors,seats,cap,setStage,setTassel,dispose,dimensions:{width:30,depth:42,doorWidth:6,doorHeight:5,up:'Y',inside:'-Z'},source:'https://www.xjnu.edu.cn/info/1081/71732.htm'};
+ return {group,anchors,seats,cap,setMoment,setStage,setTassel,dispose,dimensions:{width:30,depth:42,doorWidth:6,doorHeight:5,up:'Y',inside:'-Z'},source:'https://www.xjnu.edu.cn/info/1081/71732.htm'};
 };
 })();
 

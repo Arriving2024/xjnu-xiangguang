@@ -521,9 +521,9 @@ let pp=d<14?[p,p.clone().lerp(dest,.5).add(V(0,.45,0)),dest]:returning?[p,p.clon
 let aa=d<14?[a,aim]:[a,a.clone().lerp(aim,.72),aim];field15={id,mode:returning?'back':'going',save,focus:dest.clone(),look:aim.clone(),started:performance.now(),ms:Math.min(4200,Math.max(1350,1700+d*7))*(reduce?.32:1),p:smoothCurve(pp),a:smoothCurve(aa),facade:!!m};let q16=fieldPath16(o,p,a,dest,aim,returning,door15,m);field15.p=q16.cp;field15.a=q16.ca;field15.started=performance.now();
  if(id==='wq_auditorium'&&!returning&&window.aud20&&anchorFlight18?.id!==id){const tr=hallGuideTrack20(p,C.quaternion.clone(),aim);if(!tr){field15=null;el('sr').textContent='当前位置难以安全抵达讲堂，请先返回校园开阔处。';return;}field15.p={getPoint:u=>ap20.sample(tr,u).p};field15.a={getPoint:u=>{let v=ap20.sample(tr,u);return v.p.clone().add(V(0,0,-1).applyQuaternion(v.q).multiplyScalar(12))}};field15.ms=Math.max(1200,tr.duration*1000*(reduce?.45:1));}
  ui15(true);el('sceneCard15').hidden=true;el('fieldLeave15').textContent='回到校园视角';}
-function display15(){let f=field15;if(!f)return;el('scUse16').disabled=false;el('scAct15').hidden=false;const id=f.id,o=sites15[id];el('scEyebrow15').textContent=o.reg==='K'?'昆仑校区　/　现场手记':'温泉校区　/　现场手记';el('scTitle15').textContent=f.facade?'近看门廊':o.name;el('scDesc15').textContent=f.facade?'沿着柱廊和窗线，再看一眼这栋楼。':labels15[id];el('scAct15').textContent=id==='wq_library_archive'?'查看考察目录':'翻开现场手记';el('scNext15').textContent=id==='wq_auditorium'?'进入昆仑讲堂':id==='wq_library_archive'?'进入阅览室 →':'回到校园视角';el('sceneCard15').hidden=false;let m=el('facade15');m.hidden=!o.facade;m.textContent=f.facade?'回到现场展签':'细看门廊';window.v16Display?.();if(id==='wq_stadium'){if(!f.stadiumEntered){f.stadiumEntered=true;stadium211.arrived()}stadium211.show()}}
+function display15(){let f=field15;if(!f)return;el('scUse16').disabled=false;el('scAct15').hidden=false;const id=f.id,o=sites15[id];el('scEyebrow15').textContent=o.reg==='K'?'昆仑校区　/　现场手记':'温泉校区　/　现场手记';el('scTitle15').textContent=f.facade?'近看门廊':o.name;el('scDesc15').textContent=f.facade?'沿着柱廊和窗线，再看一眼这栋楼。':labels15[id];el('scAct15').textContent=id==='wq_library_archive'?'查看考察目录':'翻开现场手记';el('scNext15').textContent=id==='wq_auditorium'?'选择讲堂场次':id==='wq_library_archive'?'进入阅览室 →':'回到校园视角';el('sceneCard15').hidden=false;let m=el('facade15');m.hidden=!o.facade;m.textContent=f.facade?'回到现场展签':'细看门廊';window.v16Display?.();if(id==='wq_stadium'){if(!f.stadiumEntered){f.stadiumEntered=true;stadium211.arrived()}stadium211.show()}}
 function leave15(){if(!field15)return;if(field15.mode==='back'){let f=field15;field15=null;ui15(false);setOrb(...f.save);setText(state,false);return}plan15(field15.id,true)}
-el('fieldLeave15').onclick=leave15;el('scNext15').onclick=()=>{if(!field15)return;if(field15.id==='wq_stadium')return stadium211.turnView();if(field15.id==='wq_auditorium'&&window.aud20){window.aud20.enter()}else if(field15.id==='wq_library_archive'){field15=null;ui15(false);window.v15DoorApproach=true;go(1)}else leave15()};el('scAct15').onclick=()=>{if(field15?.id==='wq_stadium')return stadium211.photo();if(field15)note15(field15.id,true)};el('facade15').onclick=()=>{if(field15)plan15(field15.id,false,!field15.facade)};
+el('fieldLeave15').onclick=leave15;el('scNext15').onclick=()=>{if(!field15)return;if(field15.id==='wq_stadium')return stadium211.turnView();if(field15.id==='wq_auditorium'&&window.aud20){(story20?.guided203?.()?window.aud20.enter():hallEvents271.pick())}else if(field15.id==='wq_library_archive'){field15=null;ui15(false);window.v15DoorApproach=true;go(1)}else leave15()};el('scAct15').onclick=()=>{if(field15?.id==='wq_stadium')return stadium211.photo();if(field15)note15(field15.id,true)};el('facade15').onclick=()=>{if(field15)plan15(field15.id,false,!field15.facade)};
 window.v15Doorway=()=>{if(state!==0||field15)return false;plan15('wq_library_archive');return true};
 window.v15Busy=()=>!!field15||!!nb15?.isOpen||!el('archive15').hidden;
 function haltStick15(){if(!stickOn)return;let p=C.position.clone(),a=p.clone().add(C.getWorldDirection(V()).multiplyScalar(12));stick.close();setOrb(p,a);dirty=true}
@@ -1912,7 +1912,7 @@ if(!auditoriumSite20)throw Error('V20 auditorium site missing');
 auditoriumSite20.group.visible=false;const oldHit20=auditoriumSite20.hit;if(oldHit20)oldHit20.visible=false;
 const gateHit20=new T.Mesh(new T.BoxGeometry(6,4.6,.25),new T.MeshBasicMaterial({opacity:0,transparent:true,depthWrite:false,colorWrite:false}));gateHit20.name='V20 昆仑讲堂实体门';gateHit20.position.set(0,2.35,.12);hall20Group.add(gateHit20);
 auditoriumSite20.hit=gateHit20;auditoriumSite20.focus=ar20.names.doorOut.clone();auditoriumSite20.guidePos=ar20.names.doorOut.clone();auditoriumSite20.look=ar20.names.doorMid.clone();auditoriumSite20.label=ar20.names.doorMid.clone().add(V(0,9,0));auditoriumSite20.dd=ar20.names.doorOut.clone().sub(ar20.names.doorMid).setY(0).normalize();auditoriumSite20.group=hall20Group;
-let hallPhase20='outside',hallSeat20=1,hallPrevious20=1,handoff20State=null,approachPending20=false,enteredToken20=null;
+let hallPhase20='outside',hallSeat20=1,hallPrevious20=1,handoff20State=null,approachPending20=false;
 function hallActive20(){return field15?.id==='wq_auditorium'}
 function boxHall20(){return localSafety19('wq_auditorium',false).boxes;}
 function hallGuideTrack20(p,q,aim){let S=localSafety19('wq_auditorium',false),bounds=S.bounds,boxes=S.boxes,ext=ar20.names.doorOut;
@@ -1931,7 +1931,7 @@ addEventListener('resize',()=>requestAnimationFrame(()=>{if(hallActive20()&&hall
 function startInside20(index='select'){if(!hallActive20())return false;const s=index==='select'?ar20.select:ar20.seats[index]||ar20.seats[1],tr=ar20.enter(C.position,C.quaternion,s.index);if(!tr)return false;hallPhase20='entering';if(index==='select')hallSelectLens20(true);startMotion19(tr,false,()=>{hallSeat20=s.index;if(typeof s.index==='number')hallPrevious20=s.index;hallPhase20='inside';settleHall20(s.p,s.a);hallSelectLens20(s.index==='select');notifyHall20('host20Enter')});return true}
 function enterHall20(){if(!hallActive20()||hallPhase20!=='outside'||window.approach19Active?.()||field15.mode!=='at')return false;
  function atDoor(){hallPhase20='outside';settleHall20(ar20.names.doorOut,ar20.names.doorMid);let snapshot=anchorFlight18?.snapshot,alreadyDocked=dockContext22?.id==='wq_auditorium'&&dockContext22?.mode==='guide'&&dockContext22?.phase==='interact',far=!alreadyDocked&&(!snapshot||snapshot.position[1]>9||V(...snapshot.position).distanceTo(ar20.names.doorOut)>20);
-  if(far&&typeof window.onHandoff20==='function'){const tr=ar20.approachHandoff(C.position,C.quaternion);if(tr){tr.duration=.65;hallPhase20='entering';startMotion19(tr,false,()=>{settleHall20(ar20.hand.p,ar20.hand.a);handoff20State={t:performance.now(),duration:reduce?180:850};window.onHandoff20?.(0)});return true}}
+  if(far&&(story20?.guided203?.()||hallEvents271.selected()==='graduation')&&typeof window.onHandoff20==='function'){const tr=ar20.approachHandoff(C.position,C.quaternion);if(tr){tr.duration=.65;hallPhase20='entering';startMotion19(tr,false,()=>{settleHall20(ar20.hand.p,ar20.hand.a);handoff20State={t:performance.now(),duration:reduce?180:850};window.onHandoff20?.(0)});return true}}
   return startInside20('select');
  }
  if(C.position.distanceTo(ar20.names.doorOut)>.08){let tr=hallGuideTrack20(C.position.clone(),C.quaternion.clone(),ar20.names.doorMid);if(!tr){noticeFix19('请先从讲堂外侧靠近入口。');return false;}hallPhase20='entering';startMotion19(tr,false,atDoor);return true;}return atDoor();
@@ -2201,7 +2201,7 @@ const oldApproachFrame20=window.approach19Frame,oldApproachActive20=window.appro
 window.approach19Active=()=>!!handoff20State||oldApproachActive20();
 window.approach19Frame=(now)=>{
  if(handoff20State){let q=handoff20State,u=Math.max(0,Math.min(1,glideTime202(q,now,q.t)/q.duration));window.onHandoff20?.(u);R.render(scene,C);if(u>=1){handoff20State=null;startInside20('select')}return true}
- if(hallActive20()&&field15.mode==='at'&&hallPhase20==='outside'&&anchorFlight18?.id==='wq_auditorium'&&enteredToken20!==anchorFlight18&&!oldApproachActive20()){enteredToken20=anchorFlight18;enterHall20()}
+ // The hall program owns event selection after landing; do not enter a default ceremony here.
  if(!hallActive20()&&!oldApproachActive20())hallPhase20='outside';return oldApproachFrame20(now);
 };
 const oldBusy20=window.v15Busy;window.v15Busy=()=>hallActive20()||window.approach19Active()||oldBusy20?.();
@@ -2261,7 +2261,7 @@ function dockStatusFrameUI22(){
 window.dockUI22Proof=()=>({...dockStatusLast22,actualVisible:!!(dockStatusUI22&&!dockStatusUI22.hidden&&dockStatusUI22.getClientRects().length),nativeAction:getAction19()?.id||null,nativeLabel:getAction19()?.label||null});
 
 function getAction19(){
- if(document.getElementById('gymGradNote236')?.open)return null;
+ if(document.getElementById('gymGradNote236')?.open||document.getElementById('hallBill271')?.open)return null;
  if(window.northGallery238?.isOpen())return null;
  if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return null;
  if(window.storySwitchBusy20?.())return null;
@@ -2625,7 +2625,7 @@ function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(p
    r=storyPhysicalExit201(s);if(r==='left'){t.phase=t.phase==='exit'?'travel':'launch';t.next=0;return}
  }else if(t.phase==='travel'){
    if(s.campus!==t.campus){storyReleaseExterior201();storyRebase201();r=startTransit()===false?false:'moving'}
-   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.postcard205?.mark(t.id);dirty=true;note15(t.id,true);return}
+   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.postcard205?.mark(t.id);dirty=true;if(t.id!=='wq_auditorium')note15(t.id,true);return}
    else {r=guideApproach20_1(t.id,true);if(r)t.reached=true;}
  }else if(t.phase==='launch'){
    // Do not let the legacy joystick's nearest-point search silently displace the camera.
@@ -3019,7 +3019,7 @@ function autoClick222(m,button){
 function autoArrived222(id){if(auto222?.id!==id||auto222.kind!=='site')return;
  autoFinish222('site-arrived');
  // When there is a genuine doorway, continue the original room entrance, not a new scene cut.
- if(field15?.id===id&&active16()&&phase16()==='outside')doTravel16(true)
+ if(id!=='kl_gym'&&field15?.id===id&&active16()&&phase16()==='outside')doTravel16(true)
 }
 function markerButton222(title,m){
  title.type='button';title.setAttribute('aria-label',(m.kind==='cross'?'飞往另一校区：':m.kind==='history'?'查看：':'自动飞往：')+m.label);
@@ -3142,9 +3142,60 @@ const grad20=window.makeCeremony20({
 const sourceGrad20=document.createElement('details');sourceGrad20.className='c20-sources';sourceGrad20.innerHTML='<summary>资料与出处</summary><p>2026年6月10日，温泉校区昆仑讲堂。资料照片来自校方现场报道；空间、观众视角及拨穗动作为作品三维艺术化表达。</p><p><a target="_blank" rel="noreferrer" href="https://www.xjnu.edu.cn/info/1081/71732.htm">新疆师范大学｜2026届毕业典礼暨学位授予仪式</a></p>';gradArc20.element.append(sourceGrad20);
 const btnArc20=document.createElement('button');btnArc20.id='program20';btnArc20.textContent='翻当日节目单与照片';btnArc20.type='button';grad20.element.append(btnArc20);btnArc20.onclick=()=>gradArc20.open(grad20.state().phase);
 const btnHistory23=document.createElement('button');btnHistory23.id='hallHistory23';btnHistory23.type='button';btnHistory23.textContent='回望校史话剧《红流》';grad20.element.append(btnHistory23);btnHistory23.onclick=()=>window.history23?.open('wq_redflow23');
-const inHallUi20=()=>!!window.aud20?.inside?.()&&!gradArc20.isOpen()&&!window.boardHold16&&!journal18.isOpen()&&!nb15.isOpen;
-window.host20Enter=()=>{gradProp20.group.visible=false;if(!grad20.isOpen())grad20.open({campus:'W',name:'温泉校区昆仑讲堂'});dirty=true};
-window.host20Exit=()=>{gradArc20.close();if(grad20.isOpen())grad20.close();gradProp20.group.visible=false;dirty=true};
+// The location stays the same; the independently chosen event has no authority over a guided route.
+const hallEvents271=(()=>{
+ const data={
+  opening:{date:'2025.09.14',title:'新生开学典礼',line:'国际文化交流学院 · 2025级',body:'这天，本科生和研究生新生坐进同一间讲堂。班主任代表谈起如何适应大学生活，三位新生代表也走上讲台。',url:'https://gjjl.xjnu.edu.cn/info/1029/3973.htm'},
+  redflow:{date:'2024.10.20',title:'校史话剧《红流》',line:'首演回望 · 从舞台走进校史',body:'从舞台回到迪化师范的课堂。翻开剧页，看看先辈怎样教书、编教材，又怎样把教室建起来。',url:'https://www.xjnu.edu.cn/info/1086/36201.htm'},
+  graduation:{date:'2026.06.10',title:'毕业典礼',line:'学位授予 · 在这里向母校告别',url:'https://www.xjnu.edu.cn/info/1081/71732.htm'}
+ };
+ const d=document.createElement('dialog');d.id='hallBill271';d.setAttribute('aria-labelledby','hallBillTitle271');
+ d.innerHTML='<small>温泉校区 · 昆仑讲堂</small><h2 id="hallBillTitle271">想看哪一场？</h2><div class="hb-list"></div><button type="button" class="hb-skip">暂不选择</button>';
+ const card=document.createElement('section');card.id='hallRecord271';card.hidden=true;card.setAttribute('aria-labelledby','hallRecordTitle271');card.innerHTML='<small></small><h2 id="hallRecordTitle271"></h2><p></p><div class="hb-actions"><button type="button" data-read></button><button type="button" data-switch>换一场</button></div><details><summary>资料与出处</summary><a target="_blank" rel="noopener noreferrer"></a></details>';
+ document.body.append(d,card);const css=document.createElement('style');css.textContent=`
+ #hallBill271,#hallRecord271{font:15px/1.5 system-ui,sans-serif;background:#faf4e5;color:#303c34;border:1px solid #ad9671;border-radius:8px;box-shadow:0 8px 32px #291e1633;padding:clamp(14px,3vw,22px);box-sizing:border-box;text-align:left}
+ #hallBill271{width:min(404px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto}#hallBill271::backdrop{background:#28312b55}
+ #hallBill271 small,#hallRecord271 small{font-size:12px;color:#6f634e;letter-spacing:.04em}#hallBill271 h2,#hallRecord271 h2{font:600 clamp(18px,3vw,24px)/1.25 Georgia,"Songti SC",serif;margin:4px 0 12px}
+ #hallBill271 button,#hallRecord271 button{font:inherit;line-height:1.3;color:inherit;cursor:pointer;min-height:44px;border-radius:5px;border:1px solid #c2b293;background:#fffbef;padding:7px 11px;touch-action:manipulation}#hallBill271 .hb-list{display:grid;gap:6px}
+ #hallBill271 .hb-list button{text-align:left;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:baseline}#hallBill271 .hb-list span{grid-column:1/-1;color:#655e50;font-size:12px}#hallBill271 time{font:12px/1.4 system-ui;color:#5c675c}#hallBill271 button:focus-visible,#hallRecord271 button:focus-visible{outline:3px solid #35654e;outline-offset:1px}#hallBill271 .hb-skip{margin-top:8px;border:0;background:none;color:#505d50}
+ #hallRecord271{position:fixed;z-index:591;bottom:calc(max(env(safe-area-inset-bottom),8px) + 66px);left:max(env(safe-area-inset-left),12px);width:min(330px,calc(100vw - 24px));max-height:48dvh;overflow:auto}#hallRecord271[hidden],#hallRecord271[hidden] *{display:none!important}#hallRecord271 p{font-size:14px;margin:0 0 10px}
+ #hallRecord271 details{font-size:12px;margin-top:8px}#hallRecord271 a{color:#345d49}#hallRecord271 .hb-actions{display:flex;gap:8px;flex-wrap:wrap}
+ body:is(.history23On,.noting15,.holdingBoard16,.hall20Busy) #hallRecord271,body:has(dialog[open]) #hallRecord271{visibility:hidden}
+ @media(max-height:460px) and (min-width:580px){#hallRecord271{max-width:40vw;max-height:65dvh;bottom:52px}}@media(max-height:400px){#hallBill271{padding:10px 14px}#hallBill271 h2{margin-bottom:6px}}
+ `;document.head.append(css);
+ let selected=null,seenField=null,firstInside=false,cardWanted=false,reading=0;
+ const more=document.createElement('button');more.type='button';more.id='hallMore271';more.textContent='换一场';more.hidden=true;grad20.element.append(more);more.onclick=()=>pick();
+ const isGuided=()=>!!story20?.guided203?.(),settled=()=>hallActive20()&&field15.mode==='at'&&!window.approach19Active?.()&&!cam16.leg&&!flight&&!transit;
+ function pick(){
+  if(isGuided()||!settled()||!['inside','outside'].includes(hallPhase20)||document.querySelector('dialog[open]')||window.history23?.isOpen()||nb15?.isOpen)return false;
+  seenField=field15;d.querySelector('.hb-skip').textContent=hallPhase20==='inside'?'返回本场':'暂不入场';d.showModal();return true;
+ }
+ for(const [key,v] of Object.entries(data)){
+  const b=document.createElement('button');b.type='button';b.dataset.event=key;b.innerHTML='<strong></strong><time></time><span></span>';b.firstElementChild.textContent=v.title;b.querySelector('time').textContent=v.date;b.lastElementChild.textContent=v.line;d.querySelector('.hb-list').append(b);b.onclick=()=>{if(!d.open||isGuided()||!settled())return;d.close();const outside=hallPhase20==='outside';selected=key;firstInside=false;reading=0;if(grad20.isOpen())grad20.close();gradArc20.close();capWanted20=capArrived20=false;card.hidden=true;hall20Model.setMoment(key);gradAudience20.group.visible=key==='graduation';dirty=true;
+    if(outside){if(!enterHall20()){resetMoment();pick()}}else if(hallSeat20!=='select'){if(!aud20.seat('select'))window.host20Enter()}else window.host20Enter()
+  };
+ }
+ d.querySelector('.hb-skip').onclick=()=>d.close();card.querySelector('[data-switch]').onclick=()=>pick();
+ const read=card.querySelector('[data-read]');read.onclick=()=>{if(isGuided()||!settled()||hallPhase20!=='inside')return;if(selected==='redflow'){window.history23?.open('wq_redflow23');return}if(selected!=='opening')return;reading=(reading+1)%3;const copy=['这天，本科生和研究生新生坐进同一间讲堂。班主任代表谈起如何适应大学生活，三位新生代表也走上讲台。','班主任代表史淑珍向新生讲起大学生活。她提醒同学们留意日常行为规范，慢慢适应新的学习和生活节奏。','来自汉语国际教育、语言学及应用语言学的三位新生代表说起对校园生活的期待。典礼最后，师生一起唱起校歌。'];card.querySelector('p').textContent=copy[reading];read.textContent=['翻看班主任寄语','翻看新生发言','回看开学现场'][reading];if(reading===1&&hallSeat20==='select')aud20.seat(1);dirty=true;};
+ function inside(){
+   if(!selected||selected==='graduation'||isGuided())return;
+   if(firstInside)return;firstInside=true;const v=data[selected];card.querySelector('small').textContent=v.date+' · 温泉昆仑讲堂';card.querySelector('h2').textContent=v.title;card.querySelector('p').textContent=v.body;
+   card.querySelector('details').open=false;const link=card.querySelector('a');link.href=v.url;link.textContent=selected==='opening'?'学院报道：2025级新生开学典礼 ↗':'学校报道：《红流》首演 ↗';
+   read.textContent=selected==='opening'?'翻看班主任寄语':'翻开校史剧页';card.hidden=false;cardWanted=true;if(selected==='redflow')window.history23?.open('wq_redflow23');dirty=true;
+ }
+ function resetMoment(){if(d.open)d.close();card.hidden=true;cardWanted=false;firstInside=false;selected=null;hall20Model.setMoment('graduation');gradAudience20.group.visible=true;dirty=true;}
+ function tick(active,phase,moving){
+  if(!active||isGuided()){if(seenField||selected||d.open){resetMoment();seenField=null}more.hidden=true;return}
+  more.hidden=!grad20.isOpen()||phase!=='inside'||moving;
+  if(!moving&&phase==='outside'&&seenField!==field15&&settled()&&!stickOn&&!menuUp&&!window.boardHold16&&!window.freeNotesMoving203?.()&&!document.body.classList.contains('noting15')&&!window.paper18Active?.()&&!d.open)pick();
+  if(cardWanted){const hidden=phase!=='inside'||!!moving;if(card.hidden!==hidden)card.hidden=hidden}
+ }
+ return {pick,inside,tick,resetMoment,selected:()=>selected,alternate:()=>!!selected&&selected!=='graduation',proof:()=>({choice:selected,picker:d.open,activity:!card.hidden,phase:hallPhase20})};
+})();
+window.hallEvents271Proof=hallEvents271.proof;
+const inHallUi20=()=>grad20.isOpen()&&!!window.aud20?.inside?.()&&!gradArc20.isOpen()&&!window.boardHold16&&!journal18.isOpen()&&!nb15.isOpen;
+window.host20Enter=()=>{gradProp20.group.visible=false;if(!story20?.guided203?.()&&hallEvents271.alternate())return hallEvents271.inside();if(!grad20.isOpen())grad20.open({campus:'W',name:'温泉校区昆仑讲堂'});dirty=true};
+window.host20Exit=()=>{gradArc20.close();if(grad20.isOpen())grad20.close();hallEvents271.resetMoment();gradProp20.group.visible=false;dirty=true};
 function getGradAccess20(){if(window.boardHold16||menuUp||shell19?.menuOpen?.()||nb15?.isOpen||journal18.isOpen()||!window.aud20?.active?.())return null;
  if(gradArc20.isOpen())return actionSpec19('grad20:album',sigKey19('合上节目单'),null);
  if(window.approach19Active?.()||field15?.mode!=='at')return null;
@@ -3156,7 +3207,7 @@ cvs.addEventListener('pointerdown',e=>{if(!inHallUi20()||aud20.proof().busy)retu
 cvs.addEventListener('pointermove',e=>{let d=dragGrad20;if(!d||d.id!==e.pointerId)return;e.preventDefault();e.stopImmediatePropagation();if(d.mode==='tassel'){d.progress=Math.min(1,Math.max(0,d.t+Math.abs(e.clientX-d.x)/Math.min(140,innerWidth*.22)));grad20.setTassel(d.progress)}},true);
 function releaseGrad20(e,cancel=false){let d=dragGrad20;if(!d||d.id!==e.pointerId)return;e.preventDefault();e.stopImmediatePropagation();dragGrad20=null;if(cvs.hasPointerCapture?.(e.pointerId))cvs.releasePointerCapture(e.pointerId);if(cancel)return;if(d.mode==='seat'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<24){let seat=hall20Model.seats.find(s=>s.mesh===d.ob);if(seat)grad20.selectSeat(seat.id)}else if(d.mode==='tassel'&&d.progress>=.995)grad20.finishTassel()}
 cvs.addEventListener('pointerup',e=>releaseGrad20(e),true);cvs.addEventListener('pointercancel',e=>releaseGrad20(e,true),true);
-let oldGradClock20=window.host19Clock;window.host19Clock=()=>{let active=window.aud20?.active?.(),post=window.aud20?.phase?.(),moving=active&&window.approach19Active?.(),inside=post==='inside';document.body.classList.toggle('hall20On',!!(inside&&active));document.body.classList.toggle('hall20Busy',!!moving);if(!active&&grad20.isOpen())window.host20Exit();if(inside&&!moving&&capWanted20){capWanted20=false;capArrived20=aud20.cap()}if(inside&&!grad20.isOpen()&&!moving)window.host20Enter();if(inside){const x=grad20.state(),hide=!!story20?.guided203?.()&&x.phase==='note'&&!window.history23?.proof()?.visited?.wq_redflow23;if(btnHistory23.hidden!==hide)btnHistory23.hidden=hide;}else if(btnHistory23.hidden)btnHistory23.hidden=false;oldGradClock20?.()};
+let oldGradClock20=window.host19Clock;window.host19Clock=()=>{let active=window.aud20?.active?.(),post=window.aud20?.phase?.(),moving=active&&window.approach19Active?.(),inside=post==='inside';document.body.classList.toggle('hall20On',!!(inside&&active));document.body.classList.toggle('hall20Busy',!!moving);if(!active&&grad20.isOpen())window.host20Exit();if(inside&&!moving&&capWanted20){capWanted20=false;capArrived20=aud20.cap()}hallEvents271.tick(active,post,moving);if(inside&&!grad20.isOpen()&&!moving&&!hallEvents271.alternate())window.host20Enter();if(inside){const x=grad20.state(),hide=!!story20?.guided203?.()&&x.phase==='note'&&!window.history23?.proof()?.visited?.wq_redflow23;if(btnHistory23.hidden!==hide)btnHistory23.hidden=hide;}else if(btnHistory23.hidden)btnHistory23.hidden=false;oldGradClock20?.()};
 window.gradStageBusy233=()=>!!(grad20.isOpen()&&grad20.state().phase==='tassel'&&aud20.inside()&&(capWanted20||hallSeat20!=='cap'));window.gradStage233=()=>grad20.state();window.graduation20Proof=()=>({stage:grad20.state(),route:aud20.proof(),archive:gradArc20.isOpen(),index:gradArc20.index(),saved:lastAward20?.kind});
 
 // The viewer leaves the hall via its doorway before the notebook is carried into the sky.
