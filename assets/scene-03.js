@@ -488,7 +488,8 @@ let sideLight=new T.PointLight(0xffe3bd,8,6,2);sideLight.position.set(1.8,6.5,-4
 // Shelves with vertical uprights, genuine row depth, and varied volumes. No invented historical archival labels.
 let seed=784;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 const bk=[0x7a6b4e,0x9a7a55,0x5e7163,0xb4a080,0x65727b,0x7d5146].map(c=>m(c));let books=[];
-for(let sign of [-1,1])for(let dz of [-1.1,-3.95]){let X=sign*5.85,Z=dz;box(room,X,5.76,Z,.6,2.5,2.1,wood);for(let i=0;i<4;i++)box(room,X-sign*.21,4.66+i*.58,Z,.69,.075,2.1,woodlight);for(let row=0;row<4;row++){let z=Z-.94;while(z<Z+.83){let w=.075+rnd()*.11,h=.32+rnd()*.16;books.push([X-sign*.38,4.72+row*.58+h/2,z+w/2,.23,h,w,Math.floor(rnd()*bk.length)]);z+=w+.025}}}
+const shelfY=i=>4.66+i*.58, shelfThickness=.075;
+for(let sign of [-1,1])for(let dz of [-1.1,-3.95]){let X=sign*5.85,Z=dz;box(room,X,5.76,Z,.6,2.5,2.1,wood);for(let i=0;i<4;i++)box(room,X-sign*.21,shelfY(i),Z,.69,shelfThickness,2.1,woodlight);for(let row=0;row<4;row++){let z=Z-.94;while(z<Z+.83){let w=.075+rnd()*.11,h=.32+rnd()*.16;books.push([X-sign*.38,shelfY(row)+(shelfThickness+h)/2,z+w/2,.23,h,w,Math.floor(rnd()*bk.length)]);z+=w+.025}}}
 const dummy=new T.Object3D();for(let k=0;k<bk.length;k++){let q=books.filter(a=>a[6]===k),im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),bk[k],q.length);q.forEach((a,j)=>{dummy.position.set(a[0],a[1],a[2]);dummy.scale.set(a[3],a[4],a[5]);dummy.rotation.set(0,0,0);dummy.updateMatrix();im.setMatrixAt(j,dummy.matrix)});room.add(im)}
 function table(x,z,w=2.4,d=1.05){box(room,x,5.26,z,w,.10,d,woodlight);for(let s of [-1,1])for(let t of [-1,1])box(room,x+s*(w/2-.15),4.87,z+t*(d/2-.12),.080,.74,.080,wood);return [x,5.31,z]}
 function chair(x,z,sg){box(room,x,4.99,z,.57,.075,.53,woodlight);for(let a of [-1,1])for(let d of [-1,1])box(room,x+a*.21,4.75,z+d*.20,.045,.42,.045,dark);box(room,x,5.28,z+sg*.24,.53,.28,.07,wood);}

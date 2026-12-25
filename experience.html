@@ -2848,14 +2848,18 @@ window.makeKLRoom20=function(T,parent,f,key){
   for(let j=0;j<6;j++){let z=-3-j*4.2;box(W-.4,.18,.15,steel,0,H-.6,z);for(let k=0;k<8;k++){let o=mesh(new T.BoxGeometry(W/8-.15,.065,1.6),cream,-W/2+(k+.5)*W/8,H-1.05,z);o.rotation.z=Math.sin(k*.7)*.12;}box(W*.84,.085,.09,light,0,H-1.35,z+.85)}
   box(W*.53,.60,3.5,stage,0,.31,-D+2.1);box(W*.56,3.8,.30,red,0,2.8,-D+.45);
   let sc=sign(1600,Math.round(1600*3.6/(W*.54)),'2026 年开学典礼','昆仑校区','#bd4235','#f8e9d1'),grad=sign(1600,Math.round(1600*3.6/(W*.54)),'2024 届毕业典礼','昆仑体育馆 · 6月5日','#963e38','#f8e9d1'),screen=mesh(new T.PlaneGeometry(W*.54,3.6),sc.mat,0,2.8,-D+.65);
-  box(W*.38,.85,.82,dark,0,1.02,-D+1.72);box(W*.39,.10,.91,oak,0,1.48,-D+1.72);
+  box(W*.38,.85,.82,dark,0,1.02,-D+1.72);const podiumY=1.48,podiumH=.10,podiumTop=podiumY+podiumH/2;box(W*.39,podiumH,.91,oak,0,podiumY,-D+1.72);
    // Same gym and entrance, different historically documented event. The cap and degree scroll are symbolic staging.
-   const capM=m(0x263b41),capGroup=new T.Group();G.add(capGroup);capGroup.position.set(0,1.59,-D+1.94);
+   const capM=m(0x263b41),capGroup=new T.Group();G.add(capGroup);capGroup.position.set(0,podiumTop-(.10-.19/2),-D+1.845);
    const base=new T.Mesh(new T.CylinderGeometry(.26,.32,.19,24),capM),top=new T.Mesh(new T.BoxGeometry(.78,.075,.78),capM);base.position.y=.10;top.position.y=.24;top.rotation.y=Math.PI/4;capGroup.add(base,top);
-   const tassel=new T.Group(),cord=new T.Mesh(new T.CylinderGeometry(.019,.019,.37,12),gold),tip=new T.Mesh(new T.CylinderGeometry(.058,.038,.18,12),gold);cord.position.y=-.18;tip.position.y=-.42;tassel.position.set(.42,.27,.02);tassel.add(cord,tip);capGroup.add(tassel);top.userData={v16Room:key,action:'gradTassel'};cord.userData=tip.userData=top.userData;gradCap=top;
-   const scroll=new T.Mesh(new T.CylinderGeometry(.065,.065,.56,20),paper);scroll.rotation.z=Math.PI/2;scroll.position.set(.93,1.58,-D+1.85);G.add(scroll);const gradArt=[capGroup,scroll];gradArt.forEach(a=>a.visible=false);
+   const tassel=new T.Group(),cord=new T.Mesh(new T.CylinderGeometry(.019,.019,.37,12),gold),tip=new T.Mesh(new T.CylinderGeometry(.058,.038,.18,12),gold);cord.position.y=-.18;tip.position.y=-.42;tassel.add(cord,tip);capGroup.add(tassel);
+   // The tassel drapes across the mortarboard and drops outside the front lip in both states.
+   const tieX=.166,tieZ=.414,tieY=.29,tieLen=Math.hypot(tieX,tieZ),topTie=new T.Mesh(new T.CylinderGeometry(.013,.013,tieLen,10),gold);capGroup.add(topTie);
+   function setTasselSide(side){const x=side*tieX;tassel.position.set(x,tieY,tieZ);topTie.position.set(x/2,tieY,tieZ/2);topTie.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(x,0,tieZ).normalize())}
+   setTasselSide(1);top.userData={v16Room:key,action:'gradTassel'};topTie.userData=cord.userData=tip.userData=top.userData;gradCap=top;
+   const scroll=new T.Mesh(new T.CylinderGeometry(.065,.065,.56,20),paper);scroll.rotation.z=Math.PI/2;scroll.position.set(.93,podiumTop+.065,-D+1.85);G.add(scroll);const gradArt=[capGroup,scroll];gradArt.forEach(a=>a.visible=false);
    state.moment='opening';state.gradTassel=false;state.gradNote=false;state.gradReady=false;gradPose={eye:V(0,2.35,-D+5.9),look:V(0,1.92,-D+1.94),aisle:V(0,2.35,-D+6.0)};
-   changeMoment=moment=>{moment=moment==='graduation'?'graduation':'opening';if(state.moment===moment)return true;state.moment=moment;state.gradReady=state.gradTassel=state.gradNote=false;tassel.position.x=.42;const isGrad=moment==='graduation';screen.material=isGrad?grad.mat:sc.mat;gradArt.forEach(a=>a.visible=isGrad);if(isGrad)targets.push(top,cord,tip);else for(const q of [top,cord,tip]){let i=targets.indexOf(q);if(i>=0)targets.splice(i,1)}return true};
+   changeMoment=moment=>{moment=moment==='graduation'?'graduation':'opening';if(state.moment===moment)return true;state.moment=moment;state.gradReady=state.gradTassel=state.gradNote=false;setTasselSide(1);const isGrad=moment==='graduation';screen.material=isGrad?grad.mat:sc.mat;gradArt.forEach(a=>a.visible=isGrad);if(isGrad)targets.push(top,cord,tip,topTie);else for(const q of [top,cord,tip,topTie]){let i=targets.indexOf(q);if(i>=0)targets.splice(i,1)}return true};
   // Three actual clickable blue plastic stool groups, backed by a small material stripe instead of giant hotspots.
   const seatDefs=[{id:'rear',label:'后排',x:-3.0,z:-7.3},{id:'middle',label:'中段',x:3.0,z:-12.4},{id:'near',label:'前排',x:-3.0,z:-15.8}];
   function stool(x,z,hero=null){const col=hero?m(0x478c9d):blue;
@@ -2865,7 +2869,7 @@ window.makeKLRoom20=function(T,parent,f,key){
     for(let a of[-1,1])for(let b of[-1,1])box(.065,.43,.065,col,x+a*.22,.225,z+b*.22);
   }
   for(let z of[-6,-7.3,-9.1,-10.6,-12.4,-14.0,-15.8,-17.5,-19.1])for(let s of[-1,1])for(let j=0;j<5;j++){let x=s*(3+j*1.20),q=seatDefs.find(q=>q.x===x&&q.z===z);stool(x,z,q)}
-  let n=-1;interact=h=>{let a=h?.object?.userData;if(state.moment==='graduation'){if(a?.action!=='gradTassel')return false;state.gradTassel=true;tassel.position.x=-.42;return {gradTassel:true}}if(!a?.seat)return false;let i=seats.findIndex(s=>s.id===a.seat);if(i<0)return false;n=i;seats.forEach((p,j)=>p.mat.color.setHex(j===n?0xd9b467:0x478c9d));state.seat=seats[n].label;state.selected=n;return {seat:true,pose:seats[n],seatLabel:state.seat}};
+  let n=-1;interact=h=>{let a=h?.object?.userData;if(state.moment==='graduation'){if(a?.action!=='gradTassel')return false;state.gradTassel=true;setTasselSide(-1);return {gradTassel:true}}if(!a?.seat)return false;let i=seats.findIndex(s=>s.id===a.seat);if(i<0)return false;n=i;seats.forEach((p,j)=>p.mat.color.setHex(j===n?0xd9b467:0x478c9d));state.seat=seats[n].label;state.selected=n;return {seat:true,pose:seats[n],seatLabel:state.seat}};
   state.selected=-1;state.seatConfirmed=null;
   focus=V(0,2.15,-4.65);look=V(0,2.3,-D+.5);
  }else{
