@@ -1442,7 +1442,13 @@ window.makeV16Rooms=function(T,parent,facade,key){
     let undo=box(-W*.28+.80,1.18,-D*.72+.40,.27,.11,.25,matMetal);undo.userData={v16Room:id,action:'reset'};targets.push(undo);
     let undoCard=textCard('清除','重置拓扑连线','写字台');let u=plane(.60,.30,undoCard,-W*.28+.81,1.22,-D*.72+.32);u.rotation.x=-PI/2;
     // Sparse fixed teaching seats to frame approach, not a claim of the room's actual furnishing.
-    for(let row=0;row<2;row++)for(let s of [-1,1]){let x=s*W*.30,zr=-D*(.22+row*.20);box(x,.77,zr,1.58,.11,.65,matWood);for(let k of [-1,1])box(x+k*.67,.39,zr,.08,.72,.46,matDark);box(x,.47,zr+.64,.73,.08,.51,matPaper);box(x,.75,zr+.91,.76,.47,.09,matPaper)}
+    const seatY=.47,seatH=.08,chairGap=.64,seatBottom=seatY-seatH/2,chairFloor=.075+.045/2;
+    for(let row=0;row<2;row++)for(let s of [-1,1]){
+      let x=s*W*.30,zr=-D*(.22+row*.20),cz=zr+chairGap;
+      box(x,.77,zr,1.58,.11,.65,matWood);for(let k of [-1,1])box(x+k*.67,.39,zr,.08,.72,.46,matDark);
+      box(x,seatY,cz,.73,seatH,.51,matPaper);box(x,seatY+seatH/2+.47/2-.01,cz+.27,.76,.47,.09,matPaper);
+      for(let a of [-1,1])for(let b of [-1,1])box(x+a*.285,(chairFloor+seatBottom)/2,cz+b*.19,.055,seatBottom-chairFloor,.055,matDark);
+    }
     let strokes=[],current=null,dirty=0;const cvs=[c1,c2,c3],obj=[a,b,front];
     let syncStart20=0,syncFrame20=0,syncProgress20=1;
  const rail20=new T.CatmullRomCurve3([new V(-boardX,y-screenH*.58,z+.11),new V(-boardX*.6,y-screenH*.73,z+.10),new V(0,y-screenH*.73,z+.10),new V(boardX*.6,y-screenH*.73,z+.10),new V(boardX,y-screenH*.58,z+.11)]);
@@ -2877,9 +2883,21 @@ window.makeKLRoom20=function(T,parent,f,key){
   for(let x=-X+.4;x<X-.2;x+=.72)box(.62,H-.30,.035,oak,x,H*.50,-D+.22);
   for(let z=-1;z>-D+1;z-=2.25){box(W*.82,.10,.18,light,0,H-.16,z);for(let s of[-1,1])box(.08,H-.2,.08,dark,s*(X-.22),H*.50,z)}
   box(W*.48,2.3,.18,dark,0,2.72,-D+.37);let screen=sign(1200,Math.round(1200*2.11/(W*.45)),'开班典礼','青年教师能力提升培训 · 2023','#385d91','#f2eee1');mesh(new T.PlaneGeometry(W*.45,2.11),screen.mat,0,2.72,-D+.48);
-  box(W*.61,.94,1.16,oak,0,.48,-D+1.8);box(W*.62,.10,1.22,dark,0,1.00,-D+1.8);
+  box(W*.61,.94,1.16,oak,0,.48,-D+1.8);const deskY=1.00,deskH=.10,deskTop=deskY+deskH/2;box(W*.62,deskH,1.22,dark,0,deskY,-D+1.8);
   for(let z of[-3.8,-5.3,-6.8,-8.3])for(let s of[-1,1])for(let i=0;i<3;i++){let x=s*(2.0+i*.94);box(.77,.12,.75,red,x,.49,z);box(.77,.76,.16,red,x,.92,z+.32);box(.60,.52,.10,red,x,.91,z+.42);for(let a of[-1,1])box(.06,.45,.65,dark,x+a*.33,.25,z);}
-  const bookX=.18,bookY=1.31,bookZ=-D+1.93,bookTilt=-1.04,bookW=1.72,bookH=.94;let book=text(1100,616,(g,w,h)=>{}),pg=mesh(new T.PlaneGeometry(bookW,bookH),book.mat,bookX,bookY,bookZ);pg.rotation.x=bookTilt;pg.userData={v16Room:key,action:'page'};pg.name='研修手记';targets.push(pg);let cover=mesh(new T.BoxGeometry(bookW+.12,bookH+.10,.11),oak,bookX,bookY-.067,bookZ-.04);cover.rotation.x=bookTilt;let edge=mesh(new T.BoxGeometry(bookW+.06,bookH+.04,.025),gold,bookX,bookY-.028,bookZ-.014);edge.rotation.x=bookTilt;let rim=mesh(new T.BoxGeometry(bookW*.80,.13,.38),oak,bookX,1.105,bookZ-.25);rim.raycast=()=>{};let ribbon=mesh(new T.PlaneGeometry(.085,.30),gold,bookX+.52,bookY-.105,bookZ+.32);ribbon.rotation.x=bookTilt;ribbon.raycast=()=>{};
+  const bookX=.18,bookZ=-D+1.89,bookTilt=-1.04,bookW=1.72,bookH=.94,coverH=bookH+.10,coverD=.11,leafD=.025;
+  // Assemble the tilted book in its own frame: cover rests at the desk, page sits on its leaf block.
+  const bookG=new T.Group(),bookY=deskTop+coverH/2*Math.cos(bookTilt)+coverD/2*Math.abs(Math.sin(bookTilt));
+  bookG.name='研修手记 · 书体';bookG.position.set(bookX,bookY,bookZ);bookG.rotation.x=bookTilt;G.add(bookG);
+  function bookMesh(geo,mat,x,y,z){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);bookG.add(o);return o}
+  const cover=bookMesh(new T.BoxGeometry(bookW+.12,coverH,coverD),oak,0,0,0);
+  const edge=bookMesh(new T.BoxGeometry(bookW+.06,bookH+.04,leafD),gold,0,0,coverD/2+leafD/2);
+  const book=text(1100,616,(g,w,h)=>{}),pg=bookMesh(new T.PlaneGeometry(bookW,bookH),book.mat,0,0,coverD/2+leafD+.001);pg.userData={v16Room:key,action:'page'};pg.name='研修手记';targets.push(pg);
+  let ribbon=bookMesh(new T.PlaneGeometry(.085,.30),gold,.52,-.34,coverD/2+leafD+.002);ribbon.raycast=()=>{};
+  // The sloping stand's top matches the cover underside, not the page; its base sits flush on the desk.
+  const under=a=>V(0,a,-coverD/2).applyAxisAngle(V(1,0,0),bookTilt).add(V(0,bookY-deskTop,0));
+  const low=under(-.37),high=under(.37),shape=new T.Shape();shape.moveTo(-low.z,0);shape.lineTo(-high.z,0);shape.lineTo(-high.z,high.y);shape.lineTo(-low.z,low.y);shape.closePath();
+  const supportW=bookW*.80,rim=mesh(new T.ExtrudeGeometry(shape,{depth:supportW,bevelEnabled:false}),oak,bookX-supportW/2,deskTop,bookZ);rim.rotation.y=Math.PI/2;rim.name='研修手记 · 斜托';rim.raycast=()=>{};
   // 509: four original editorial spreads of two separate verified school reports; no recreated archival documents.
   const mentor509Spreads=[
    {heads:['研修手记','从教室开始'],a:['2023 年 6 月 29 日','昆仑 · 教学主楼509','青年教师培训开班','水磨沟区新任教师'],b:['重新做一次学习者','带着课堂问题来','把学习所得带回实践'],credit:'继续教育学院 · 2023.06.29'},
@@ -2892,7 +2910,7 @@ window.makeKLRoom20=function(T,parent,f,key){
    const col=(head,lines,x)=>{fit(head,x,76,mid-64,44,700,'#3a5147');g.strokeStyle='#a88c60';g.lineWidth=2;g.beginPath();g.moveTo(x,99);g.lineTo(x+mid-70,99);g.stroke();if(pg.flow){lines.forEach((t,i)=>{g.fillStyle=i%2?'#e7dcc0':'#dedec3';g.fillRect(x,124+i*98,mid-70,58);fit(t,x+16,165+i*98,mid-102,40,600,'#3a5147');if(i<lines.length-1)fit('↓',x+mid*.35,210+i*98,90,28,700,'#a88c60')})}else lines.forEach((t,i)=>fit(t,x,152+i*70,mid-68,41,400,'#4a5146'));};
    col(pg.heads[0],pg.a,P);col(pg.heads[1],pg.b,mid+P);
    fit(pg.credit,P,h-36,mid-68,23,400,'#776954');fit(String(state.page+1).padStart(2,'0')+' / '+String(mentor509Spreads.length).padStart(2,'0'),mid+P,h-36,130,27,600,'#776954');fit('翻页 ›',w-140,h-36,108,27,600,'#8b6e41');book.t.needsUpdate=true;};bookDraw();
-  interact=()=>{state.page=(state.page+1)%mentor509Spreads.length;state.readOnce=true;bookDraw();return {page:state.page,pose:{eye:world(V(.18,2.38,-D+4.02)),look:world(V(.18,1.31,-D+1.93)),aisle:world(V(0,2.38,-D+4.02))}}};
+  interact=()=>{state.page=(state.page+1)%mentor509Spreads.length;state.readOnce=true;bookDraw();return {page:state.page,pose:{eye:world(V(.18,2.38,-D+4.02)),look:pg.getWorldPosition(V()),aisle:world(V(0,2.38,-D+4.02))}}};
   focus=V(0,1.88,-2.65);look=V(.12,1.77,-D+.5);
  }
  // Paper-cut human figures, drawn as a single instanced accent per hall. Keep the central aisle and all selectable seats unoccupied.
