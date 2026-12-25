@@ -38,14 +38,19 @@ for(let q of [-.045,-1.09]) B(leaf,q,0,0,.095,2.57,.1,black);for(let q of [-1.25
 let pane=M(0xc1d9de,{transparent:true,opacity:.15,depthWrite:false,roughness:.2,metalness:.03});B(leaf,-.56,0,0,1.05,2.42,.026,pane);B(leaf,-1.02,-.18,.08,.065,.25,.16,grey)}
 }}
 for(let j=0;j<=12;j++){const x=-23+j*3.9;if(j===6)B(sci,x,(h+3.64)/2,front-.04,1.20,h-3.64,.42,pale);else B(sci,x,h/2,front-.04,j===0||j===12?1.12:1.20,h,.42,pale)}
-const mainDoor226=new T.Group();mainDoor226.name='Science central door · user-corrected';sci.add(mainDoor226);B(mainDoor226,.05,1.82,front-.09,6.70,3.42,.20,opaque);B(mainDoor226,.05,3.57,front+.03,7.64,.29,.58,pale);for(let x of [-3.45,-1.75,.05,1.85,3.55])B(mainDoor226,x,1.72,front+.09,.115,3.40,.24,dark);for(let x of [-2.60,-.85,.95,2.70]){B(mainDoor226,x,1.71,front+.046,1.62,3.13,.055,gl);B(mainDoor226,x,1.02,front+.115,1.58,.105,.10,dark)}for(let x of [-.16,.26])B(mainDoor226,x,1.27,front+.20,.065,.48,.10,grey);B(mainDoor226,.05,.12,front+.51,7.7,.16,1.7,cream);B(mainDoor226,.05,.055,front+1.39,8.0,.11,1.0,cream);
+const mainDoor226=new T.Group();mainDoor226.name='Science central door · user-corrected';sci.add(mainDoor226);
+B(mainDoor226,-2.48,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,2.58,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,.05,3.57,front+.03,7.64,.29,.58,pale);
+for(let x of [-3.45,-1.75,1.85,3.55])B(mainDoor226,x,1.72,front+.09,.115,3.40,.24,dark);
+for(let x of [-2.60,2.70]){B(mainDoor226,x,1.71,front+.046,1.62,3.13,.055,gl);B(mainDoor226,x,1.02,front+.115,1.58,.105,.10,dark)}
+for(const sign of [-1,1]){let leaf=new T.Group();leaf.name=sign<0?'Science sliding door · left':'Science sliding door · right';leaf.position.set(.05+sign*.88,0,front+.13);mainDoor226.add(leaf);B(leaf,0,1.71,0,1.68,3.13,.075,gl);B(leaf,0,1.02,.07,1.65,.105,.10,dark);for(const side of [-1,1])B(leaf,side*.82,1.71,.06,.07,3.25,.12,dark);B(leaf,-sign*.70,1.27,.14,.065,.48,.10,grey)}
+B(mainDoor226,.05,.12,front+.51,7.7,.16,1.7,cream);B(mainDoor226,.05,.055,front+1.39,8.0,.11,1.0,cream);
 B(sci,22.7,h/2,front-.04,.59,h,.43,pale);
 let side=[];for(let i=0;i<6;i++)for(let k=0;k<7;k++)for(let sg of [-1,1])side.push([sg*23.05,2.05+i*step,-11.8+k*3.8,PI/2]);
 for(let i=0;i<6;i++)for(let k=0;k<12;k++)side.push([centers[k],2.05+i*step,-14.04,0]);
 const sides=new T.InstancedMesh(new T.BoxGeometry(2.04,2.45,.12),gl,side.length),frames=new T.InstancedMesh(new T.BoxGeometry(2.2,2.61,.07),black,side.length);side.forEach((q,i)=>{dummy.position.set(q[0],q[1],q[2]);dummy.rotation.set(0,q[3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();sides.setMatrixAt(i,dummy.matrix);dummy.position.x-=Math.sign(q[0])*.015;dummy.position.z+=q[2]<-14?.03:0;dummy.updateMatrix();frames.setMatrixAt(i,dummy.matrix)});sci.add(frames,sides);
 // Front wall's live window opening leads to an actual demonstration room. No photo plane blocking the aperture.
 const floorY=wy-1.6;let room=new T.Group();room.name='Demonstration laboratory room';sci.add(room);B(room,wx,floorY-.06,front-4.0,7.3,.12,8,white);B(room,wx,floorY+3.25,front-4.0,7.3,.14,8,white);
-B(room,wx-3.57,floorY+1.6,front-4.0,.13,3.3,8,white);B(room,wx+3.57,floorY+1.6,front-4.0,.13,3.3,8,white);
+/* A conceptual upper-floor doorway centered at z=12.2 connects the new real stairwell. */ B(room,wx-3.57,floorY+1.6,8.67,.13,3.3,5.34,white);B(room,wx-3.57,floorY+1.6,13.57,.13,3.3,.86,white);B(room,wx-3.57,floorY+2.94,12.2,.16,.61,1.72,white);B(room,wx+3.57,floorY+1.6,front-4.0,.13,3.3,8,white);
 B(room,wx,floorY+1.6,front-8,7.3,3.3,.13,white);
 const tabletop=M(0x795947),steel=M(0x434b4e);for(let x of [wx-.8,wx+1.7]){B(room,x,floorY+.85,front-4.7,2.0,.12,1.1,tabletop);for(let s of [-1,1])for(let d of [-1,1])B(room,x+s*.87,floorY+.4,front-4.7+d*.46,.09,.8,.09,steel)}
 // Small true silhouette laboratory instrument, not asserting an actual equipment model.
