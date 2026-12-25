@@ -2089,7 +2089,7 @@ window.makeV17Interior=function(T,{hall=null,room=null,detail=null,interiors16=n
  if(hall?.kScene){const root=hall.kScene;decorate(root,'hall');let g=add(root,'V17 / hall tactile detail');let seams=[],pages=[],bookBases=[],pencils=[],shadows=[],deskEdges=[];
   for(let row=0;row<5;row++){let z=-2.1-row*2.12,fy=.16*(4-row);for(let s of [-1,1]){shadows.push([s*3.32,fy+.003,z,5.05,1.86,1,-PI/2]);deskEdges.push([s*3.32,fy+.695,z-.31,5.02,.018,.028]);for(let j=0;j<5;j++){let x=s*(1.38+j*.95),backZ=z+.37+.096;
   seams.push([x-.255,fy+.78,backZ,.018,.50,.012],[x+.255,fy+.78,backZ,.018,.50,.012],[x,fy+1.025,backZ,.52,.016,.012]);
-  if((row*9+j*2+(s>0?1:0))%4===0){let nz=z-.67,angle=(rand()-.5)*.22;bookBases.push([x,fy+.805,nz,.45,.045,.53,0,angle,0]);pages.push([x,fy+.830,nz,.414,.48,1,-PI/2,0,-angle]);pencils.push([x+.27,fy+.809,nz-.05,.027,.025,.38,0,angle+.16,0])}
+  if((row*9+j*2+(s>0?1:0))%4===0){let nz=z-.67,angle=(rand()-.5)*.22;bookBases.push([x,fy+.8175,nz,.45,.045,.53,0,angle,0]);pages.push([x,fy+.8425,nz,.414,.48,1,-PI/2,0,-angle]);pencils.push([x+.33,fy+.8075,nz-.05,.027,.025,.38,0,angle+.16,0])}
   }}}
   batch(g,boxGeo,seam,seams,'soft chair upholstery seams');batch(g,boxGeo,darkTrim,deskEdges,'desk edge seam');batch(g,boxGeo,bookMat,bookBases,'closed/open study books');batch(g,planeGeo,paperTop,pages,'observation notes');batch(g,boxGeo,pencil,pencils,'pencils');contact(g,shadows);
   for(let s of [-1,1]){box(g,s*5.86,.115,-8.65,.085,.22,16.65,darkTrim);box(g,s*5.86,4.53,-8.6,.07,.09,16.75,cream)}
