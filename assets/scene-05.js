@@ -2627,7 +2627,7 @@ function storyPerform20(id,st,s){
  if(id==='storyRedflow23')return window.history23?.open('wq_redflow23')??false;
  if(id==='storyPatron231')return window.history23?.open('kl_tjb_patron231')??false;
  if(id==='storySport231')return window.history23?.open('kl_gym_tradition231')??false;
- if(id==='detourNote203'){note15(st.id,true);return true}if(id==='storyGate203')return visit15('kl_gate2008');
+ if(id==='detourNote203'){note15(st.id,true);return true}if(id==='storyGate203'){const ok=visit15('kl_gate2008');if(ok)window.nameHeritage262?.openGate();return ok}
  if(id==='storyNorthGallery238')return window.northGallery238?.open()??false;
  if(id==='storyOptic'){if(state!==4)return false;startOptical();return optic.active()}
  if(id==='storyScienceRelay'){if(state!==4)return false;window.recordScience18?.();return scr18.open}
@@ -2713,7 +2713,7 @@ function historyTick204(now){if(now-historyLast204<130)return;historyLast204=now
 function renderDiscovery204(){if(!historyFree204)return;const q=historyFree204.loc,p=q.images[historyFree204.index],get=id=>el(id);get('historyContext204').textContent=q.context;get('historyTitle204').textContent=q.title;libOldNote2041.hidden=q.id!=='oldlibrary';get('historyImg204').src=p.src;get('historyImg204').alt=p.label;get('historyLabel204').textContent=p.label;get('historyDetail204').textContent=p.detail;get('historyDate204').textContent=p.date||'';get('historyImg204').closest('figure').classList.toggle('doc252',!!p.documentLinkOnly);const docLink252=get('historyDocLink252');docLink252.hidden=!p.documentLinkOnly;if(p.documentLinkOnly&&p.source)docLink252.href=p.source;else docLink252.removeAttribute('href');get('historyCredit204').textContent=p.credit||'';get('historyRights204').textContent=p.rights||'';if(p.license_url){let l=document.createElement('a');l.href=p.license_url;l.textContent='　开放许可 ↗';l.target='_blank';l.rel='noopener noreferrer';get('historyRights204').append(l)}let a=get('historySource204');a.hidden=!p.source;if(p.source)a.href=p.source;else a.removeAttribute('href');const fall252=get('historyFallback252');fall252.hidden=!p.fallbackSource;if(p.fallbackSource)fall252.href=p.fallbackSource;else fall252.removeAttribute('href');get('historyPage204').textContent=(historyFree204.index+1)+' / '+q.images.length;get('historyPrev204').disabled=historyFree204.index===0;get('historyNext204').disabled=historyFree204.index===q.images.length-1;compareRender205(q,p);showGateDiscovery235(q,historyFree204.index)}
 function startDiscovery204(loc){if(historyFree204||nearbyHistory204()!==loc)return false;const snap=stick.suspend204();if(!snap)return false;gateCaptureDiscovery235=loc.id==='oldgate'?captureGate235():null;
  historyFree204={loc,snap,index:0};window.postcard205?.history(loc.id);stickOn=false;historyHint204.hidden=true;historyOriginal204.hidden=true;historySheet204.hidden=false;historyRoot204.setAttribute('aria-label',loc.context);historyRoot204.hidden=false;historyProof204={id:loc.id,open:true,before:snap.position.slice(),heading:snap.quaternion.slice()};renderDiscovery204();el('historyTitle204').focus({preventScroll:true});dirty=true;return true}
-function closeDiscovery204(){if(!historyFree204)return false;const f=historyFree204;historyFree204=null;gateCaptureDiscovery235=null;gateDiscovery235.set(false,null);historySheet204.hidden=true;historyOriginal204.hidden=false;historyRoot204.setAttribute('aria-label','2008年的昆仑校门');historyRoot204.hidden=true;
+function closeDiscovery204(){if(!historyFree204)return false;const f=historyFree204;historyFree204=null;gateCaptureDiscovery235=null;gateDiscovery235.set(false,null);historySheet204.hidden=true;historyOriginal204.hidden=false;historyRoot204.setAttribute('aria-label','昆仑校门的校史手记');historyRoot204.hidden=true;
  const ok=window.__resumeV18Flight(f.snap);historyProof204={...historyProof204,open:false,resumed:ok,after:C.position.toArray(),headingAfter:C.quaternion.toArray()};if(!ok){stick.close();noticeFix19('已返回校园，请从开阔处继续航拍。')}dirty=true;return true}
 historyHint204.onclick=()=>{const p=nearbyHistory204();if(p)startDiscovery204(p)};
 el('historyClose204').onclick=closeDiscovery204;
@@ -4058,7 +4058,7 @@ const nameVisual262=(()=>{
   if(!q){setActive(null);lastProof=null;return}
   const xy=fitLabel(q,now);if(!xy){setActive(null);lastProof={kind:eligible,reason:'hud',point:q.point,b:q.b};return}
   setActive(eligible,q.obj);btn.hidden=false;btn.dataset.kind=eligible;
-  const label=eligible==='gate'?'校名的来历':'书页里的师承';if(btn.textContent!==label)btn.textContent=label;
+  const label=eligible==='gate'?'谁题写的校名？':'书页里的师承';if(btn.textContent!==label){btn.textContent=label;btn.setAttribute('aria-label',eligible==='gate'?'这几个字，是谁题写的？':'翻开书页里的师承')}
   btn.style.left=xy[0]+'px';btn.style.top=xy[1]+'px';
   lastProof={kind,point:q.point,b:q.b,world:q.world,label:xy,object:q.obj.name}
  }
