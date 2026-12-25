@@ -3381,6 +3381,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(prefers-reduced-motion:reduce){#archive15 .gateClue235,#history23 .histHotspot235,#history23 .press235 *{animation:none!important}}
 /* Keep the existing collection action in reach while zoomed evidence is visible. */
 #archive15:has(.gateEvidence235:not([hidden])) #gateCollect15{position:sticky;bottom:3px;z-index:4;margin-top:4px;min-height:36px;box-shadow:0 3px 9px #483a2638}
+/* With the person story expanded, keep both notebook actions in the scroll flow. */
+#archive15:has(#gateName262[open]) #gateCollect15{position:static;box-shadow:none}
 @media(max-height:500px),(max-width:680px){#archive15:has(.gateEvidence235:not([hidden])) #closeArchive15{margin-right:44px!important}#history23 header{padding-right:48px!important}}
 </style>
 <script id="history23-js">
