@@ -64,16 +64,16 @@ const openIndex=8,openFloor=1,wx=centers[openIndex],wy=2.05+step*openFloor,wz=fr
 for(let i=0;i<6;i++){let y=2.05+i*step;if(i===0){for(const s of [-1,1])B(sci,s*(w/4+1.91),y-1.52,front-.12,w/2-3.82,.45,.36,pale)}else B(sci,0,y-1.52,front-.12,w,.45,.36,pale);B(sci,0,y+1.52,front-.12,w,.45,.36,pale);if(i===5)B(sci,0,h-.48,front-.12,w,.96,.36,pale);
 for(let j=0;j<centers.length;j++){let x=centers[j],live=i===openFloor&&j===openIndex;if(i===0&&(j===5||j===6))continue;let frameWidth=2.40,frameHeight=2.72;B(sci,x-1.28,y,front,.15,frameHeight,.42,black);B(sci,x+1.28,y,front,.15,frameHeight,.42,black);B(sci,x,y+1.37,front,2.7,.14,.42,black);B(sci,x,y-1.37,front,2.7,.14,.42,black);B(sci,x,y-1.48,front+.12,2.86,.11,.65,grey);
 if(!live){B(sci,x,y,front-.14,frameWidth,frameHeight,.09,gl);B(sci,x,y,front+.025,.075,frameHeight,.1,black);B(sci,x,y+.12,front+.025,frameWidth,.075,.11,black);}
-else{let leaf=new T.Group();leaf.name='Science open casement / target';leaf.position.set(x+1.14,y,front+.07);leaf.rotation.y=-1.12;sci.add(leaf);
-for(let q of [-.045,-1.09]) B(leaf,q,0,0,.095,2.57,.1,black);for(let q of [-1.25,1.25])B(leaf,-.56,q,0,1.15,.09,.1,black);
-let pane=M(0xc1d9de,{transparent:true,opacity:.15,depthWrite:false,roughness:.2,metalness:.03});B(leaf,-.56,0,0,1.05,2.42,.026,pane);B(leaf,-1.02,-.18,.08,.065,.25,.16,grey)}
+else{for(const sign of [-1,1]){let leaf=new T.Group();leaf.name='Science open casement / target '+(sign<0?'left':'right');leaf.position.set(x+sign*1.14,y,front+.07);leaf.rotation.y=sign*Math.PI/2;sci.add(leaf);
+for(let q of [.045,1.09]) B(leaf,-sign*q,0,0,.095,2.57,.1,black);for(let q of [-1.25,1.25])B(leaf,-sign*.56,q,0,1.15,.09,.1,black);
+let pane=M(0xc1d9de,{transparent:true,opacity:.15,depthWrite:false,roughness:.2,metalness:.03});B(leaf,-sign*.56,0,0,1.05,2.42,.026,pane);B(leaf,-sign*1.02,-.18,.08,.065,.25,.16,grey)}}
 }}
 for(let j=0;j<=12;j++){const x=-23+j*3.9;if(j===6)B(sci,x,(h+3.64)/2,front-.04,1.20,h-3.64,.42,pale);else B(sci,x,h/2,front-.04,j===0||j===12?1.12:1.20,h,.42,pale)}
 const mainDoor226=new T.Group();mainDoor226.name='Science central door · user-corrected';sci.add(mainDoor226);
 B(mainDoor226,-2.48,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,2.58,1.82,front-.09,1.66,3.42,.20,opaque);B(mainDoor226,.05,3.57,front+.03,7.64,.29,.58,pale);
 for(let x of [-3.45,-1.75,1.85,3.55])B(mainDoor226,x,1.72,front+.09,.115,3.40,.24,dark);
 for(let x of [-2.60,2.70]){B(mainDoor226,x,1.71,front+.046,1.62,3.13,.055,gl);B(mainDoor226,x,1.02,front+.115,1.58,.105,.10,dark)}
-for(const sign of [-1,1]){let leaf=new T.Group();leaf.name=sign<0?'Science sliding door · left':'Science sliding door · right';leaf.position.set(.05+sign*.88,0,front+.13);mainDoor226.add(leaf);B(leaf,0,1.71,0,1.68,3.13,.075,gl);B(leaf,0,1.02,.07,1.65,.105,.10,dark);for(const side of [-1,1])B(leaf,side*.82,1.71,.06,.07,3.25,.12,dark);B(leaf,-sign*.70,1.27,.14,.065,.48,.10,grey)}
+for(const sign of [-1,1]){let leaf=new T.Group();leaf.name=sign<0?'Science sliding door · left':'Science sliding door · right';leaf.position.set(.05+sign*2.53,0,front+.13);mainDoor226.add(leaf);B(leaf,0,1.71,0,1.68,3.13,.075,gl);B(leaf,0,1.02,.07,1.65,.105,.10,dark);for(const side of [-1,1])B(leaf,side*.82,1.71,.06,.07,3.25,.12,dark);B(leaf,-sign*.70,1.27,.14,.065,.48,.10,grey)}
 B(mainDoor226,.05,.12,front+.51,7.7,.16,1.7,cream);B(mainDoor226,.05,.055,front+1.39,8.0,.11,1.0,cream);
 B(sci,22.7,h/2,front-.04,.59,h,.43,pale);
 let side=[];for(let i=0;i<6;i++)for(let k=0;k<7;k++)for(let sg of [-1,1])side.push([sg*23.05,2.05+i*step,-11.8+k*3.8,PI/2]);

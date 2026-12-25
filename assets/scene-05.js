@@ -1552,7 +1552,7 @@ function use16(hit=null){if(!usable16())return;if(field15.id==='kl_gym'&&q16('kl
  feedback16(field15.id==='wq_arts'?'纸雕与色样已换色':'拓扑演示已同步到议课厅');}
 function hitRoom16(e){if(!usable16())return null;let b=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),C);return ray.intersectObjects(q16(field15.id).room.targets,true)[0]||null}
 function pointer16(e,stage){if(!usable16())return;const r=q16(field15.id).room;if(stage==='down'){if(e.button>0||cam16.press)return;const h=hitRoom16(e),draw=h&&field15.id==='kl_tjb104'&&h.object.userData.action!=='reset';cam16.press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,h,draw,old:null,delta:0,phase:'start'};cvs.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();}
- else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h){cam16.panX=Math.min(.52,Math.max(-.52,cam16.panX-(touch?sx:(e.movementX||0))*.004));cam16.panY=Math.min(.22,Math.max(-.22,cam16.panY+(touch?-sy:(e.movementY||0))*.003));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
+ else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h||a.delta>=8){let mx=a.dragged?sx:dx,my=a.dragged?sy:dy;a.dragged=true;cam16.panX=Math.min(.52,Math.max(-.52,cam16.panX-mx*.004));cam16.panY=Math.min(.22,Math.max(-.22,cam16.panY+(touch?-my:my)*.003));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
 for(let [kind,phase]of Object.entries({pointerdown:'down',pointermove:'move',pointerup:'up',pointercancel:'cancel'}))cvs.addEventListener(kind,e=>pointer16(e,phase),true);
 el('scInto16').onclick=()=>doTravel16(true);el('scOut16').onclick=()=>doTravel16(false);el('scUse16').onclick=()=>use16();el('scReset16').onclick=()=>{if(!usable16())return;if(field15.id==='kl_gym'){if(q16('kl_gym').room.getState().moment==='graduation'){gymGradNote236();return}glowDone232('gym-wish');el('scReset16').classList.remove('glow232Button');document.body.classList.remove('glow232Wish');gymWish20?.open();return}q16(field15.id).room.reset();cam16.actions++;feedback16('两块屏均已擦净')};el('flightHint16').onclick=()=>{if(cam16.leg){cam16.leg.start-=cam16.leg.dur;dirty=true}};
 const leaveOrig16=el('fieldLeave15').onclick;el('fieldLeave15').onclick=()=>{if(usable16())doTravel16(false);else leaveOrig16()};
@@ -3617,6 +3617,46 @@ window.northGallery238=(()=>{
  for(let i=-6;i<7;i++)box(.03,.008,13,sage,[i,.007,0]);for(let i=-6;i<7;i++)box(14,.008,.03,sage,[0,.007,i]);
  const txt=(title,sub,w,h,pos,group=g)=>{const cv=document.createElement('canvas');cv.width=768;cv.height=384;const c=cv.getContext('2d');c.fillStyle='#e9e2cb';c.fillRect(0,0,768,384);c.strokeStyle='#ab976f';c.lineWidth=10;c.strokeRect(12,12,744,360);c.fillStyle='#40574e';c.font='bold 54px serif';c.textAlign='center';c.fillText(title,384,148);c.fillStyle='#6d7769';c.font='32px sans-serif';c.fillText(sub,384,226);const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;return mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),pos,group)};
  txt('新疆北鲵生态展区','从认识到守护生命',5.5,1.24,[0,2.63,-6.07]);
+ // Quiet wall-mounted interpretation panels: paintings are procedural, not photographs or specimens.
+ const wallPanel238=(num,title,sub,lines,kind,pos,angle,w=3.6,h=1.62)=>{
+  const cv=document.createElement('canvas');cv.width=720;cv.height=360;
+  const c=cv.getContext('2d'),ink='#40574e',accent='#b5946c',paper='#ede7d3',faint='#a4b1a2';
+  c.fillStyle=paper;c.fillRect(0,0,720,360);c.strokeStyle=accent;c.lineWidth=9;c.strokeRect(12,12,696,336);
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle=ink;c.font='bold 37px sans-serif';c.fillText(title,44,58);c.fillStyle='#687768';c.font='24px sans-serif';c.fillText(sub,46,105);
+  c.fillStyle=accent;c.font='bold 25px serif';c.textAlign='right';c.fillText(num,674,55);c.textAlign='left';c.fillStyle=faint;c.fillRect(42,131,636,2);
+  const stroke=(pts,color=ink,r=4)=>{c.beginPath();c.strokeStyle=color;c.lineWidth=r;c.lineCap='round';c.lineJoin='round';for(let i=0;i<pts.length;i++){const [x,y]=pts[i];i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()};
+  const ell=(x,y,rx,ry,color)=>{c.beginPath();c.fillStyle=color;c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()};
+  c.save();c.translate(32,142);
+  if(kind==='shape'){
+   ell(142,87,93,23,ink);ell(62,86,32,25,ink);ell(38,80,4,4,'#d9ceae');
+   c.beginPath();c.fillStyle=ink;c.moveTo(179,66);c.quadraticCurveTo(231,60,289,103);c.quadraticCurveTo(239,86,179,110);c.fill();
+   for(const x of [105,174])for(const s of [-1,1]){stroke([[x,87],[x-13,87+s*29],[x+4,87+s*47]],ink,10);for(let i=0;i<3;i++)stroke([[x+4,87+s*47],[x-4+i*8,87+s*54]],ink,3)}
+  }else if(kind==='water'){
+   c.fillStyle='#91aca9';c.fillRect(12,48,282,78);for(let i=0;i<3;i++)stroke([[26,63+i*20],[86,59+i*20],[130,66+i*20],[196,59+i*20],[273,63+i*20]],'#d9e4d4',3);
+   for(let i=0;i<6;i++){ell(36+i*47,135,29,21,i%2?'#9a9c86':'#798c80')}
+  }else if(kind==='notes'){
+   c.fillStyle=accent;c.fillRect(64,17,175,143);c.fillStyle='#f8f3e3';c.fillRect(76,27,151,122);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(76,27,151,122);c.fillStyle=ink;c.fillRect(118,10,67,11);
+   for(let i=0;i<4;i++){c.strokeStyle=ink;c.strokeRect(88,48+i*24,13,13);stroke([[108,54+i*24],[209,54+i*24]],faint,3)}
+  }else if(kind==='legacy'){
+   const labels=['调查','保护研究','繁育研究'];for(let i=0;i<3;i++){ell(41+i*106,76,19,19,i===0?accent:ink);if(i<2)stroke([[61+i*106,76],[126+i*106,76]],faint,5);c.fillStyle=ink;c.font='20px sans-serif';c.textAlign='center';c.fillText(labels[i],41+i*106,121)}c.textAlign='left';
+  }else if(kind==='care'){
+   for(let i=0;i<4;i++)stroke([[12,38+i*26],[58,30+i*26],[105,45+i*26],[147,31+i*26],[200,45+i*26],[270,34+i*26]],'#789e9a',6);
+   ell(257,112,23,23,ink);stroke([[245,112],[254,121],[271,102]],paper,5);
+  }else{
+   for(let i=0;i<3;i++){let x=42+106*i;ell(x,81,23,23,i===0?accent:ink);c.fillStyle=paper;c.font='bold 22px sans-serif';c.textAlign='center';c.fillText(String(i+1),x,82);if(i<2)stroke([[x+24,81],[x+79,81]],faint,4)}c.textAlign='left';
+  }
+  c.restore();
+  c.fillStyle=ink;c.font='30px sans-serif';lines.forEach((s,i)=>c.fillText(s,350,181+i*47,330));
+  const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;
+  const panel=mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),pos,g);panel.name='北鲵馆 · '+title;panel.rotation.y=angle;return panel;
+ };
+ wallPanel238('01','形态图谱','有尾两栖类 · 示意',['宽扁头部','四肢与长尾'],'shape',[-6.765,2.04,-2.2],Math.PI/2,3.72,1.7);
+ wallPanel238('02','溪流栖地','水体与岩缝',['适宜水体','岩石间隙'],'water',[-6.765,2.04,2.15],Math.PI/2,3.72,1.7);
+ wallPanel238('03','野外观察','记录可见证据',['观察环境','记录所见'],'notes',[6.765,2.04,2.15],-Math.PI/2,3.72,1.7);
+ wallPanel238('04','两代科研','从发现到守护',['野外调查','繁育保护研究'],'legacy',[6.765,2.04,-2.2],-Math.PI/2,3.72,1.7);
+ wallPanel238('05','守护水脉','保护栖息地',['保持水体清洁','减少人为打扰'],'care',[-4.25,2.02,6.335],Math.PI,3.5,1.58);
+ wallPanel238('06','科学观察','先观察，再求证',['辨识形态','联系环境'],'method',[4.25,2.02,6.335],Math.PI,3.5,1.58);
+
  const groups={},hit=[];
  const register=(id,p)=>{const f=new T.Group();f.position.set(...p);f.userData.key=id;groups[id]=f;g.add(f);hit.push(f);return f};
  const animal=register('animal',[0,0,0.25]);box(4.5,.61,3.0,oak,[0,.31,0],animal);box(4.38,.11,2.88,dark,[0,.64,0],animal);box(4.24,.065,2.74,material(0x8baaa0,{roughness:.55}),[0,.72,0],animal);
@@ -3658,15 +3698,15 @@ window.northGallery238=(()=>{
  bm(.25,.12,1.72,cream,6.12,4.0,stairZ);
  const stairsLabel=txt('科学实验室','二楼 · 沿楼梯继续',2.0,.65,[5.92,6.48,11.24],foyer);stairsLabel.rotation.y=-Math.PI/2;
  const inLabel=txt('北鲵生态展区','一楼 · 概念场景',2.42,.60,[0,2.84,10.81],foyer);
- const mainLeft=A.getObjectByName('Science sliding door · left'),mainRight=A.getObjectByName('Science sliding door · right'),doorInitial=[mainLeft?.position.x,mainRight?.position.x];
+ // Both entrance leaves remain fully open, parked over the fixed side glazing before static batching. The aperture is genuine and never animated after batching.
  const body=document.body,card=d.querySelector('article'),choices=d.querySelector('.choices'),result=d.querySelector('.answer'),save=d.querySelector('[data-save]'),nav=d.querySelector('nav'),enterBtn=d.querySelector('[data-enter]'),lobbyBtn=d.querySelector('[data-back-lobby]'),upBtn=d.querySelector('.ng-next');
- let origin=null,link=null,phase='idle',selected=null,answer=false,saved=false,job=null,prevFocus=null,last=0,doorOpen=0,doorTarget=0,trace=[];
+ let origin=null,link=null,phase='idle',selected=null,answer=false,saved=false,job=null,prevFocus=null,last=0,doorOpen=1,doorTarget=1,trace=[];
  const W=(x,y,z)=>wp(A,x,y,z),L=p=>A.worldToLocal(p.clone()),Q=(p,a)=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(p,a,V(0,1,0)));
  const foyerP=()=>W(-.72,1.72,13.52),foyerA=()=>W(1.25,1.68,10.8),galleryP=()=>W(0,2.18,9.75),galleryA=()=>W(0,.82,4.25),stairsBase=()=>W(.57,1.49,12.2),stairsTop=()=>W(6.20,5.54,12.2);
  const gPose={animal:[[0,2.32,8.1],[0,.65,4.25]],legacy:[[-3.7,2.4,5.3],[-4.55,1.1,1.1]],habitat:[[3.7,2.4,5.3],[4.55,1.1,1.1]]};
  function log(event){trace.push({event,phase,p:C.position.toArray(),local:L(C.position).toArray(),state});if(trace.length>120)trace.shift()}
  function showPhase(n){phase=n;const moving=!['foyer','gallery'].includes(n);d.querySelector('[data-skip]').hidden=moving||!window.story20?.guided203?.();d.dataset.phase=n;const showGallery=n==='gallery';nav.hidden=!showGallery;enterBtn.hidden=n!=='foyer';lobbyBtn.hidden=!showGallery;upBtn.hidden=moving;d.querySelector('[data-close]').disabled=moving;d.querySelector('header small').textContent=showGallery?'科技楼 · 1F / 虚拟展区':n==='foyer'?'科技楼 · 一楼门厅':'科技楼 · 空间漫游';d.querySelector('h2').textContent=showGallery?'溪流里的生命':n==='foyer'?'从这里走进科研':n==='stairs-up'||n==='stairs-down'?'沿楼梯穿行':'走进科技楼';d.querySelector('.ng-instruct').textContent=showGallery?'点击带金色轮廓的展品，发现溪流、科研与守护的故事。':n==='foyer'?'进入北鲵馆，或沿右侧楼梯上二楼。':'沿可见的门洞与路线平稳移动';if(!showGallery)card.hidden=true;log(n)}
- function setDoor(f){doorTarget=f;doorOpen=f;if(mainLeft)mainLeft.position.x=doorInitial[0]-1.65*f;if(mainRight)mainRight.position.x=doorInitial[1]+1.65*f}
+ function setDoor(){doorTarget=doorOpen=1}
  function canOpen(){return state===3&&!origin&&region(state)==='W'&&previewAllowed237()&&(!field15||field15.id==='wq_science_a')}
  function attach(){prevFocus=document.activeElement;d.hidden=false;body.classList.add('north-gallery238-open');d.querySelector('[data-close]').focus({preventScroll:true});last=0}
  function detach(){d.hidden=true;body.classList.remove('north-gallery238-open');last=0;dirty=true;prevFocus?.focus?.({preventScroll:true})}
@@ -3685,7 +3725,7 @@ window.northGallery238=(()=>{
  function foyerReturn(done){if(phase==='foyer'){done();return}showPhase('moving');walk(routeFront(),foyerA(),()=>{showPhase('foyer');done()},3.4)}
  function enterGallery(){if(phase!=='foyer')return;showPhase('moving');walk([W(0,1.78,10.7),galleryP()],galleryA(),()=>showPhase('gallery'),2)}
  function finalizeOrigin(callback){const o=origin||link?.origin;if(!o)return;origin=null;link=null;setDoor(0);phase='idle';detach();if(state!==o.n)settle(o.n,o.p,o.a);restorePreview237(o);log('restored');if(callback)callback()}
- function exitFromFoyer(callback){showPhase('exiting');const reverse=[...link.plan.inside.slice(0,-1).reverse(),link.plan.external];walk(reverse,link.plan.external.clone().add(V(0,0,4)),()=>{setDoor(0);const p=link.plan.outside.slice(0,-1).reverse();walk([...p,link.origin.p],link.origin.a,()=>finalizeOrigin(callback),6)},2.7)}
+ function exitFromFoyer(callback){showPhase('exiting');const reverse=[...link.plan.inside.slice(0,-1).reverse(),link.plan.external];walk(reverse,W(.05,1.72,L(link.plan.external).z+4),()=>{setDoor(0);const p=link.plan.outside.slice(0,-1).reverse();walk([...p,link.origin.p],link.origin.a,()=>finalizeOrigin(callback),6)},2.7)}
  function leave(callback){if(!origin||!['foyer','gallery'].includes(phase))return false;foyerReturn(()=>exitFromFoyer(callback));return true}
  function up(){if(!origin||!['foyer','gallery'].includes(phase))return false;foyerReturn(()=>{showPhase('stairs-up');const cp=CP(4);walk([stairsBase(),W(stairX+stairRun*.8,1.62,stairZ),W(stairX+stairRun*5,2.52,stairZ),W(stairX+stairRun*10,3.53,stairZ),W(stairX+stairRun*15,4.54,stairZ),stairsTop(),W(6.62,5.54,12.2),W(8.05,5.54,12.2),cp[0]],cp[1],()=>{origin=null;phase='lab';setDoor(0);detach();settle(4,cp[0],cp[1]);log('lab');},1.7)});return true}
  function downToFoyer(after){if(!link||state!==4||origin||activeApproach19()||optic.active()||nb15.isOpen||scr18.open)return false;origin=link.origin;attach();showPhase('stairs-down');let cp=CP(4);walk([cp[0],W(8.05,5.54,12.2),W(6.62,5.54,12.2),stairsTop(),W(stairX+stairRun*15,4.54,stairZ),W(stairX+stairRun*10,3.53,stairZ),W(stairX+stairRun*5,2.52,stairZ),W(stairX+stairRun*.8,1.62,stairZ),stairsBase(),foyerP()],foyerA(),()=>{state=3;setText(3,false);setDoor(1);showPhase('foyer');if(after)exitFromFoyer(after)},1.7);return true}
@@ -3696,8 +3736,18 @@ window.northGallery238=(()=>{
  for(const n of nav.querySelectorAll('[data-key]'))n.onclick=()=>choose(n.dataset.key);
  save.onclick=()=>{if(!origin||selected!=='habitat'||!answer||saved)return;window.lightTrail235?.mark({id:'wq_science_a:bei_ni',campus:'W',title:'新疆北鲵生态展区',action:'记录北鲵生态观察',detail:'选择保持溪流清洁与连通、减少人为打扰。'});saved=true;save.disabled=true;save.textContent='已写入探索手记'};
  document.addEventListener('keydown',e=>{if(!origin)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!job)leave();return}if(e.key==='Tab'){let a=[...d.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);if(a.length){let n=a.indexOf(document.activeElement);e.preventDefault();a[(n+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}if(!['Enter',' ','Tab'].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
- d.addEventListener('pointerdown',e=>{if(e.target!==d||phase!=='gallery'||job)return;const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),C);const hits=ray.intersectObjects(hit,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.key)o=o.parent;if(o)choose(o.userData.key)}});
- function frame(now){if(!origin)return false;const dt=last?Math.max(0,Math.min(55,now-last)):16;last=now; if(doorOpen!==doorTarget){doorOpen+=Math.sign(doorTarget-doorOpen)*Math.min(Math.abs(doorTarget-doorOpen),dt/570);if(mainLeft)mainLeft.position.x=doorInitial[0]-1.65*doorOpen;if(mainRight)mainRight.position.x=doorInitial[1]+1.65*doorOpen;} if(job){let j=job;j.elapsed+=dt;let u=Math.min(1,j.elapsed/j.duration),t=u*u*(3-2*u)*j.total,i=0;while(i<j.cum.length-2&&j.cum[i+1]<t)i++;const lt=(t-j.cum[i])/Math.max(.001,j.cum[i+1]-j.cum[i]);C.position.copy(j.p[i]).lerp(j.p[i+1],lt);C.quaternion.copy(j.qs[i]).slerp(j.qs[i+1],lt);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));if(u>=1){job=null;setCam(j.p.at(-1),j.aim);j.done()}}
+ // The gallery owns the full-screen surface. Defer exhibit activation until a real tap,
+ // and let a single-pointer drag manipulate the actual rendered camera, not a queued tour.
+ let lookGesture=null;
+ const canLook=()=>!!origin&&!job&&(phase==='foyer'||phase==='gallery');
+ function lookDelta(dx,dy){if(!dx&&!dy)return;const e=new T.Euler().setFromQuaternion(C.quaternion,'YXZ'),sp=C.fov*Math.PI/180/Math.max(1,innerHeight);e.y+=dx*sp;e.x=Math.max(-1.35,Math.min(1.35,e.x+dy*sp));e.z=0;C.quaternion.setFromEuler(e);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));dirty=true}
+ function galleryTap(e){if(phase!=='gallery'||!canLook())return;const r=d.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/Math.max(1,r.width)*2-1,1-(e.clientY-r.top)/Math.max(1,r.height)*2),C);const hits=ray.intersectObjects(hit,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.key)o=o.parent;if(o)choose(o.userData.key)}}
+ function lookMove(e){const g=lookGesture;if(!g||g.id!==e.pointerId)return;if(!canLook()){lookGesture=null;return}if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;g.moved=true;lookDelta(e.clientX-g.x,e.clientY-g.y);g.x=e.clientX;g.y=e.clientY;e.preventDefault();e.stopPropagation()}
+ d.addEventListener('pointerdown',e=>{if(lookGesture){if(e.pointerId!==lookGesture.id)lookGesture.moved=true;return}if(e.target!==d||!canLook()||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;lookGesture={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{d.setPointerCapture(e.pointerId)}catch{}e.preventDefault();e.stopPropagation()},{passive:false});
+ d.addEventListener('pointermove',lookMove,{passive:false});
+ function lookEnd(e){if(!lookGesture||lookGesture.id!==e.pointerId)return;const g=lookGesture;if(e.type==='pointerup'&&canLook()){lookMove(e);if(!g.moved)galleryTap(e)}lookGesture=null;try{if(d.hasPointerCapture(e.pointerId))d.releasePointerCapture(e.pointerId)}catch{}e.preventDefault();e.stopPropagation()}
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])d.addEventListener(type,lookEnd,{passive:false});
+ function frame(now){if(!origin)return false;const dt=last?Math.max(0,Math.min(55,now-last)):16;last=now; if(job){let j=job;j.elapsed+=dt;let u=Math.min(1,j.elapsed/j.duration),t=u*u*(3-2*u)*j.total,i=0;while(i<j.cum.length-2&&j.cum[i+1]<t)i++;const lt=(t-j.cum[i])/Math.max(.001,j.cum[i+1]-j.cum[i]);C.position.copy(j.p[i]).lerp(j.p[i+1],lt);C.quaternion.copy(j.qs[i]).slerp(j.qs[i+1],lt);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));if(u>=1){job=null;setCam(j.p.at(-1),j.aim);j.done()}}
  if(origin){R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);R.render(scene,C)}return true}
  return {available:canOpen,open,close:leave,frame,isOpen:()=>!!origin,downToFoyer,returnFromLab,hasStairsLink:()=>!!link&&state===4&&!origin,proof:()=>({open:!!origin,phase,selected,answer,saved,state,anchor:anchorFlight18?.id||null,origin:origin?.n||null,job:!!job,doorOpen,trace:trace.slice(),local:L(C.position).toArray()})};
 })();
