@@ -41,7 +41,7 @@ const wenNear=new T.Group();wenNear.name='温泉近景';for(const o of [...scene
 const ge=window.makeV14Geography(T,scene);const kg=ge.kunGroup,kOr=ge.kunOrigin.clone(),kDoor=ge.anchors.wenshiA.clone(),kShape=ge.wenshiGroup,kMid=ge.world(41,5,-75),kOverviewAt=ge.world(37,5,-49),kOverviewPos=ge.world(177,93,-188),kApproach=[ge.world(69,22,-119),ge.world(32,14,-96),ge.world(31,9,-43),ge.world(41,6,5),ge.world(29,3.8,6)];
 const room=window.makeV14ReadingRoom(T,L);const hall=window.augmentV14Hall(T,ge);window.V16HALL=window.makeV16Hall(T,hall);
 const kInsidePos=ge.kHallEye||ge.anchors.kHallEye||hall.kHallEye||ge.world(-1,3.8,6),kInsideAt=ge.kHallAim||ge.anchors.kHallAim||hall.kHallAim||ge.world(-8,3.0,8);
-const optic=window.makeV14Optics(T,A,detail,{onRecord:(q)=>window.recordScience18?.(q)??false,onExit:()=>{seenMic=true;document.body.classList.remove('optMode');setText(state,false);if(state===4)el('next').textContent='翻开科研观察册';dirty=true},onExplain:()=>{if(optic.active())optic.close();setTimeout(openEpilogue,2600)}});
+const optic=window.makeV14Optics(T,A,detail,{onRecord:(q)=>window.recordScience18?.(q)??false,onExit:()=>{seenMic=true;document.body.classList.remove('optMode');setText(state,false);if(state===4)el('next').textContent='翻开科研观察册';dirty=true},onExplain:()=>{if(optic.active())optic.close();dirty=true}});
 /* V23.5 physical observation notebook on the original microscope table. */
 const scienceNotebook235=(()=>{
  const g=new T.Group();g.name='科技楼 · 科研观察册';g.position.fromArray(detail.local.scienceDesk).add(V(.49,.018,.21));g.rotation.y=-.12;A.add(g);
@@ -303,7 +303,7 @@ function openEpilogue(scope203='all'){if(epsOpen||transit||optic.active()||hist|
 // Optional content is a reversible overlay, not navigation. Never settle an indoor
 // or parked-flight state at an unrelated overview merely to close an overlay.
 function previewOrigin237(){stick?.neutral?.();return {n:state,p:C.position.clone(),q:C.quaternion.clone(),a:target.clone(),field:field15,anchor:anchorFlight18,site:remoteSite203,stick:stickOn}}
-function previewAllowed237(){return !window.boardHold16&&!menuUp&&!transit&&!flight&&!optic.active()&&!hist&&!atPanel&&!epsOpen&&!archivePreview237&&!historyFree204&&!scr18?.open&&!lib18?.isOpen?.()&&!journal18?.isOpen?.()&&!dormBook234?.isOpen?.()&&!window.history23?.isOpen?.()&&!cam16.leg&&!activeApproach19()&&!remoteNav203&&!window.autopilot222Proof?.()?.active&&!window.storySwitchBusy20?.()&&(!field15||field15.mode==='at')}
+function previewAllowed237(){return !window.northGallery238?.isOpen()&&!window.boardHold16&&!menuUp&&!transit&&!flight&&!optic.active()&&!hist&&!atPanel&&!epsOpen&&!archivePreview237&&!historyFree204&&!scr18?.open&&!lib18?.isOpen?.()&&!journal18?.isOpen?.()&&!dormBook234?.isOpen?.()&&!window.history23?.isOpen?.()&&!cam16.leg&&!activeApproach19()&&!remoteNav203&&!window.autopilot222Proof?.()?.active&&!window.storySwitchBusy20?.()&&(!field15||field15.mode==='at')}
 function restorePreview237(o){if(!o)return false;stick?.neutral?.();lastStick=performance.now();
  // The modal does not change site, route, dock, anchor or free-flight mode. Restore the exact saved
  // pose without invoking settle/go/room reconstruction (which would invalidate return tickets).
@@ -401,7 +401,7 @@ let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud
  // Follow normal real time at 60/30/24fps. For a single delayed frame accept at most 50ms
  // of camera travel; the endpoint and safety-tested path are unchanged.
  function glideTime202(job,now,origin){let c=job.glide202;if(!c||c.origin!==origin)c=job.glide202={origin,last:origin,elapsed:0};let t=Math.max(c.last,now);c.elapsed+=Math.min(50,Math.max(0,t-c.last));c.last=t;return c.elapsed}
- function frame(now){requestAnimationFrame(frame);cap215Frame(now);if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
+ function frame(now){requestAnimationFrame(frame);if(window.northGallery238?.frame(now))return;cap215Frame(now);if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
 if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
 if(false&&state===4&&!flight&&observing&&now-lastCell>(reduce?1100:110)){paintCell((now-stageClock)/1000);lastCell=now;dirty=true}
 if(dirty){refresh();R.render(scene,C);nDraw++;dirty=false}}
@@ -437,7 +437,7 @@ el('freeFly').onclick=()=>{if(window.boardHold16||![0,5].includes(state)||transi
  const k=state===5,id=k?'kl_tjb104':'wq_arts',group=sites15[id]?.site16?.face?.group,ext=group?[new T.Box3().setFromObject(group)]:[];
  const ok=stick.open({exact203:exactFlight203,campus:k?'K':'W',center:k?kOverviewAt:V(-44,0,-32),radius:k?500:950,blockers:k?kBlock:wBlock,extraBlockers:ext,minY:4,maxY:k?205:245,speed:k?39:42,liftSpeed:19,clearance:2,roofClearance:1.9},()=>{stickOn=false;dirty=true;setRegionalUI(state);refresh()});
  stickOn=!!ok;lastStick=performance.now();if(!ok&&exactFlight203)return;if(!ok){dirty=true;el('copy').textContent='这里离楼太近了。点「回正视角」，从开阔处起飞。';return}};
-el('driveNotes').onclick=()=>openRemotePreview237();
+el('driveNotes').textContent='走进北鲵馆 · 一楼';el('driveNotes').onclick=()=>window.northGallery238?.open();
 ep=window.makeV14Epilogue?.({onExit:()=>exitEpilogue(false),onFinish:finishEpilogue237});
 el('transitAction').onclick=startTransit;el('stationPin').onclick=startTransit;el('jPause').onclick=pauseTrip;el('jCancel').onclick=cancelTrip;el('jSkip').onclick=()=>{if(transit)endTrip(transit,transit.reverse)};
 addEventListener('keydown',e=>{if(window.boardHold16)return;if(e.key==='Escape'&&transit){e.preventDefault();cancelTrip()}});
@@ -2117,6 +2117,7 @@ function dockStatusFrameUI22(){
 window.dockUI22Proof=()=>({...dockStatusLast22,actualVisible:!!(dockStatusUI22&&!dockStatusUI22.hidden&&dockStatusUI22.getClientRects().length),nativeAction:getAction19()?.id||null,nativeLabel:getAction19()?.label||null});
 
 function getAction19(){
+ if(window.northGallery238?.isOpen())return null;
  if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return null;
  if(window.storySwitchBusy20?.())return null;
  if(window.boardHold16||menuUp||shell19?.menuOpen?.())return null;
@@ -2157,7 +2158,7 @@ function leaveReading19(){
 }
 function snap19(){
  let near=stickOn?stick.getState().near:null,field=field15?.id||null;
- let modal=window.history23?.isOpen()?'heritage23':gymWish20?.isOpen?.()?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'notebook':!hd16.hidden?'hallAlbum':!el('archive15').hidden?'archive':atPanel?'sources':null;
+ let modal=window.northGallery238?.isOpen()?'northGallery238':window.history23?.isOpen()?'heritage23':gymWish20?.isOpen?.()?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'notebook':!hd16.hidden?'hallAlbum':!el('archive15').hidden?'archive':atPanel?'sources':null;
  return {state,region:region(state),campus:region(state),stickOn,near,armed:anchorFlight18?.id||null,field,fieldMode:field15?.mode||null,indoor:phase16()==='inside',roomLeg:!!cam16.leg,trip:!!transit,tripPaused:!!transit?.paused,flight:!!flight,modal,board:!!window.boardHold16,menuUp,optics:optic.active(),epilogue:epsOpen,hist:!!hist,panel:atPanel,notebook:!!nb15.isOpen,busy:!!window.approach19Active?.()||!!window.storySwitchBusy20?.()||!!story20?.moving?.(),focusAction:getAction19(),seenMic};
 }
 input19=window.makeV19Action({getAction:getAction19,onAction:performAction19});
@@ -2302,7 +2303,7 @@ window.guideApproach20_1=guideApproach20_1;window.guideExitSlot20_1=guideExitSlo
 function snapStory20(){
  const ids=['scInto16','scOut16','scAct15','scUse16','scReset16','scNext15','stay15','archiveAction','next'];
  const controls=ids.filter(id=>{const n=el(id);return n&&!n.hidden&&!n.disabled&&!n.closest('[hidden]')});
- const roomId=field15?.id,roomEvidence=phase16()==='inside'?q16(roomId)?.room?.getState?.()||null:null,noteEarned=roomId==='wq_qixue'&&!!nb15?.earnedKeys?.().includes(roomId);return {state,campus:region(state),stickOn,armed:!!anchorFlight18,field:roomId||null,fieldMode:field15?.mode||null,indoor:phase16()==='inside',roomEvidence,noteEarned,busy:!!window.approach19Active?.()||!!window.gradStageBusy233?.(),flight:!!flight,trip:!!transit,roomLeg:!!cam16.leg,board:!!window.boardHold16,menuUp,modal:dormBook234.isOpen()?'dormbook':window.history23?.isOpen()?'heritage23':(typeof gymWish20!=='undefined'&&gymWish20?.isOpen?.())?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'ink':!hd16.hidden?'hall':!el('archive15').hidden?'archive':null,panel:atPanel,notebook:!!nb15.isOpen,optics:optic.active(),epilogue:epsOpen,hist:!!hist,hall:window.aud20?.phase?.()||'outside',controls};
+ const roomId=field15?.id,roomEvidence=phase16()==='inside'?q16(roomId)?.room?.getState?.()||null:null,noteEarned=roomId==='wq_qixue'&&!!nb15?.earnedKeys?.().includes(roomId);return {state,campus:region(state),stickOn,armed:!!anchorFlight18,field:roomId||null,fieldMode:field15?.mode||null,indoor:phase16()==='inside',roomEvidence,noteEarned,busy:!!window.approach19Active?.()||!!window.gradStageBusy233?.(),flight:!!flight,trip:!!transit,roomLeg:!!cam16.leg,board:!!window.boardHold16,menuUp,modal:window.northGallery238?.isOpen()?'northGallery238':dormBook234.isOpen()?'dormbook':window.history23?.isOpen()?'heritage23':(typeof gymWish20!=='undefined'&&gymWish20?.isOpen?.())?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'ink':!hd16.hidden?'hall':!el('archive15').hidden?'archive':null,panel:atPanel,notebook:!!nb15.isOpen,optics:optic.active(),epilogue:epsOpen,hist:!!hist,hall:window.aud20?.phase?.()||'outside',controls};
 }
 
 // V20.1: leave physical rooms first, keep the actual threshold camera and field until the next route is accepted.
@@ -2324,25 +2325,31 @@ function storyRebase201(){
  // a guide first rises in the exact clear exterior column and crosses above the true
  // roof to an inland launch position. The next normal route starts there, not at a
  // canned overview; no outside-campus points or collision tolerances are changed.
-function streetDormGuideLift234(){
+function streetDormGuideLift234(nextId=null,done=null){
  if(field15?.id!=='kl_dorm231'||phase16()!=='outside'||flightMotion19.job)return false;
  const site=sites15.kl_dorm231?.site16,f=site?.face,d=site?.room?.dock22;if(!f?.dock22?.street||!d?.valid)return false;
  const p=C.position.clone();if(p.distanceTo(d.outside)>.10)return false;
  const S=planGuide202(()=>localSafety19('kl_dorm231',true)),roof=new T.Box3().setFromObject(f.group).max.y,up=p.clone().setY(roof+4.5),inward=d.normal.clone().negate();
- let inland=up.clone().addScaledVector(inward,24),q=autoHoriz225(C.quaternion),levelLook=up.clone().addScaledVector(V(0,0,-1).applyQuaternion(q),12);
- if(!S.safe.segment(p,up)||!S.safe.segment(up,inland))return false;
- const lift=dockExterior22('kl_dorm231',p,C.quaternion.clone(),up,levelLook,'land',true,q,true),
-  across=dockExterior22('kl_dorm231',up,q,inland,inland.clone().addScaledVector(inward,12),'local',true);
- if(!lift?.exteriorSafe||!across?.exteriorSafe)return false;
- const align=guideDirectional229(across,{prealign:true});
- window.streetDormLift234Proof={start:p.toArray(),up:up.toArray(),inland:inland.toArray(),roof,safe:true,complete:false};
+ let inland=up.clone().addScaledVector(inward,24);const casement=d.window.clone(),lookWindow=v=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(v,casement,V(0,1,0))).normalize(),q=lookWindow(up);
+ if(!S.safe.segment(p,up))return false;
+ // Do not add the inland connector if a complete collision-checked gate route is already available from above the roof.
+ const directGate=nextId==='kl_gate2008'&&historyDestination231(nextId).some(({p:a,a:b,site})=>!!dockExterior22(site,up,q,a,b,'move')?.exteriorSafe);
+ if(!directGate&&!S.safe.segment(up,inland))return false;
+ const lift=dockExterior22('kl_dorm231',p,C.quaternion.clone(),up,casement,'land',true,q,true),
+  across=directGate?null:dockExterior22('kl_dorm231',up,q,inland,inland.clone().addScaledVector(inland.clone().sub(up).normalize(),12),'local',true);
+ if(!lift?.exteriorSafe||(!directGate&&!across?.exteriorSafe))return false;
+ // An actual position-derived view keeps the casement in frame throughout the vertical climb.
+ const original=C.quaternion.clone();lift.levelQ233=(v,u)=>original.clone().slerp(lookWindow(v),sstep(0,.15,u));
+ const align=across?guideDirectional229(across,{prealign:true}):null;
+ window.streetDormLift234Proof={start:p.toArray(),up:up.toArray(),inland:(directGate?up:inland).toArray(),roof,safe:true,complete:false,directGate,connectorDistance:directGate?0:up.distanceTo(inland),window:casement.toArray()};
  storyReleaseExterior201();storyRebase201();hideTransportInfo();
- startMotion19(lift,false,()=>{const go=()=>startMotion19(across,false,()=>{window.streetDormLift234Proof.complete=true;dirty=true});if(align)startMotion19(align,false,go);else go()});
+ const complete=()=>{window.streetDormLift234Proof.complete=true;dirty=true;done?.()};
+ startMotion19(lift,false,()=>{if(!across)return complete();const go=()=>startMotion19(across,false,complete);if(align)startMotion19(align,false,go);else go()});
  return true;
 }
-function storyPhysicalExit201(s){
+function storyPhysicalExit201(s,nextId=null){
  const dock=dockRetreat22(s);if(dock!==null)return dock;
- if(s.field){const q=storyLeaveField20(s);if(q==='left'&&streetDormGuideLift234())return 'moving';return q;}
+ if(s.field){const q=storyLeaveField20(s);if(q==='left'&&streetDormGuideLift234(nextId))return 'moving';return q;}
  if([6,4,2,1].includes(s.state))return guideExitSlot20_1()?'moving':false;
  return 'left';
 }
@@ -2357,7 +2364,7 @@ function historyDestination231(id){
  return [gate.viewStreet,gate.viewInterior,gate.viewOverview].filter(q=>q?.covered&&!q.collision).map(q=>({p:V(...q.point),a:a.clone(),site:'history'})).filter(q=>q.p.distanceTo(old)<=42);
 }
 function guideHistoryArrival231(st,s){
- const ext=storyPhysicalExit201(s);if(ext!=='left')return ext;
+ const ext=storyPhysicalExit201(s,st.id);if(ext!=='left')return ext;
  storyReleaseExterior201();storyRebase201();
  const candidates=historyDestination231(st.id);
  for(const {p,a} of candidates){if(C.position.distanceTo(p)<.045){setOrb(p,a);return 'arrived'}}
@@ -2458,6 +2465,7 @@ function storyPerform20(id,st,s){
  if(id==='storyPatron231')return window.history23?.open('kl_tjb_patron231')??false;
  if(id==='storySport231')return window.history23?.open('kl_gym_tradition231')??false;
  if(id==='detourNote203'){note15(st.id,true);return true}if(id==='storyGate203')return visit15('kl_gate2008');
+ if(id==='storyNorthGallery238')return window.northGallery238?.open()??false;
  if(id==='storyOptic'){if(state!==4)return false;startOptical();return optic.active()}
  if(id==='storyScienceRelay'){if(state!==4)return false;window.recordScience18?.();return scr18.open}
  if(id==='storyHall')return window.aud20?.enter?.()??false;
@@ -3534,3 +3542,67 @@ if(location.hash==='#chalk-replay'){try{history.replaceState(null,'',location.hr
 
 
 window.crossRefresh230Proof=(deep=false)=>({campus:actualCampus230(),vis:{K:kg.visible,W:wenNear.visible,replacementK:zone15.K.visible,replacementW:zone15.W.visible,farK:ge.kunFarGroup.visible,farW:ge.wenFarGroup.visible},print:{K:v17Print?.layers?.K?.visible,W:v17Print?.layers?.W?.visible},p:C.position.toArray(),portals:deep?["K","W"].map(k=>{let h=portalHover230(k,k==="K"?kPad:wPad);return h?{...h,p:h.p.toArray()}:null}):null,trip:transit?{src:transit.src,dst:transit.dst,progress:transit.along,end:transit.endP.toArray(),from:transit.padEye.toArray(),roof:transit.dest230?.roof}:null,free:stickOn});
+
+/* V23.6 — a virtual exhibit, isolated from the campus transport state. */
+window.northGallery238=(()=>{
+ const d=document.createElement('section');d.id='northGallery238';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','新疆北鲵生态展区');
+ d.innerHTML=`<header><div><small>科技楼 · 1F / 虚拟展区</small><h2>溪流里的生命</h2><p>新疆北鲵生态展区 · 情境重构</p></div><button data-close>返回原地 ×</button></header><div class="ng-instruct">点击带金色轮廓的展品，发现溪流、科研与守护的故事。</div><nav aria-label="展品"><button data-key="animal">溪流里的生命</button><button data-key="legacy">两代科研</button><button data-key="habitat">守护水脉</button></nav><article hidden><button class="ng-dismiss" aria-label="收起观察">×</button><small data-no></small><h3></h3><p class="description"></p><div class="choices"></div><p class="answer" aria-live="polite"></p><button data-save hidden>写入探索手记</button><a target="_blank" rel="noopener" class="source">查阅资料 ↗</a></article><footer><span>此展陈为虚拟场景，并非实际馆内布局复刻。</span><button class="ng-next">继续科研 · 上楼 →</button></footer>`;
+ document.body.append(d);
+ const g=new T.Scene();g.background=new T.Color(0xe6e6d5);g.fog=new T.Fog(0xe6e6d5,14,35);
+ const cam=new T.PerspectiveCamera(49,1,.05,55);
+ const hemi=new T.HemisphereLight(0xfff4da,0x84968b,2.4);g.add(hemi);const sun=new T.DirectionalLight(0xffefcf,2.0);sun.position.set(-3,8,5);g.add(sun);
+ const material=(v,opts={})=>new T.MeshStandardMaterial({color:v,roughness:.86,...opts});
+ const cream=material(0xf0ead7), floor=material(0xb8b09a), oak=material(0xb5946c), sage=material(0x87998b), dark=material(0x40574e), rockM=[material(0x89968a),material(0x737e70),material(0xa59f89)], gold=material(0xd4a45c,{emissive:0x976128,emissiveIntensity:.19});
+ const mesh=(geometry,mat,pos,group=g)=>{const x=new T.Mesh(geometry,mat);x.position.set(...pos);group.add(x);return x};
+ const box=(x,y,z,mat,pos,group=g)=>mesh(new T.BoxGeometry(x,y,z),mat,pos,group);
+ const ball=(sx,sy,sz,mat,pos,group=g)=>{const x=mesh(new T.SphereGeometry(1,24,16),mat,pos,group);x.scale.set(sx,sy,sz);return x};
+ const line=(pts,r,mat,group)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),20,r,8,false),mat,[0,0,0],group);
+ box(14,.2,13,floor,[0,-.1,0]);box(14,3.8,.22,cream,[0,1.9,-6.2]);box(.22,3.8,13,cream,[-6.9,1.9,0]);box(.22,3.8,13,cream,[6.9,1.9,0]);box(14,.18,.25,oak,[0,.1,-6.05]);box(13.8,.16,.15,oak,[0,3.67,-6]);
+ for(let i=-6;i<7;i++)box(.03,.008,13,sage,[i,.007,0]);for(let i=-6;i<7;i++)box(14,.008,.03,sage,[0,.007,i]);
+ const txt=(title,sub,w,h,pos,group=g)=>{const cv=document.createElement('canvas');cv.width=768;cv.height=384;const c=cv.getContext('2d');c.fillStyle='#e9e2cb';c.fillRect(0,0,768,384);c.strokeStyle='#ab976f';c.lineWidth=10;c.strokeRect(12,12,744,360);c.fillStyle='#40574e';c.font='bold 54px serif';c.textAlign='center';c.fillText(title,384,148);c.fillStyle='#6d7769';c.font='32px sans-serif';c.fillText(sub,384,226);const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;return mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),pos,group)};
+ txt('新疆北鲵生态展区','从认识到守护生命',5.5,1.24,[0,2.87,-6.07]);
+ const groups={},hit=[];
+ const register=(id,p)=>{const f=new T.Group();f.position.set(...p);f.userData.key=id;groups[id]=f;g.add(f);hit.push(f);return f};
+ const animal=register('animal',[0,0,0.25]);box(4.5,.61,3.0,oak,[0,.31,0],animal);box(4.38,.11,2.88,dark,[0,.64,0],animal);box(4.24,.065,2.74,material(0x8baaa0,{roughness:.55}),[0,.72,0],animal);
+ const glass=material(0x9db7ad,{transparent:true,opacity:.17,roughness:.25,depthWrite:false});
+ for(const sign of [-1,1]){box(4.28,.31,.026,glass,[0,.88,sign*1.38],animal);box(.026,.31,2.76,glass,[sign*2.13,.88,0],animal);box(4.32,.025,.025,gold,[0,1.04,sign*1.39],animal);box(.025,.025,2.78,gold,[sign*2.15,1.04,0],animal)}
+ for(let i=0;i<23;i++){const a=i*2.399;const r=1.03+((i*17)%11)/30;const b=ball(.19+(i%4)*.055,.12+(i%3)*.055,.22,rockM[i%3],[Math.sin(a)*r*1.65,.78,Math.cos(a)*r*.86],animal);b.rotation.set(i*.37,i*.51,i*.15)}
+ const bio=new T.Group();bio.position.set(-.22,.87,.08);bio.rotation.y=.18;animal.add(bio);
+ const skin=material(0x584f39),belly=material(0x78684a), toeMat=material(0x63553b),spot=material(0x9d865a);
+ ball(.77,.15,.245,skin,[0,0,0],bio);ball(.31,.14,.295,belly,[-.8,.01,0],bio);ball(.25,.15,.25,skin,[-.62,.015,0],bio);
+ for(let j=0;j<12;j++){const t=j/11;ball(.235*(1-t)+.035,.13*(1-t)+.025,.17*(1-t)+.017,skin,[.55+t*1.15,-.008,Math.sin(t*Math.PI*.9)*.54],bio)}
+ for(const x of [-.47,.43])for(const z of [-1,1]){line([[x,-.01,z*.13],[x-.1,-.075,z*.37],[x+.04,-.12,z*.57]],.065,toeMat,bio);for(let k=0;k<4;k++)line([[x+.04,-.12,z*.57],[x-.02+k*.047,-.13,z*.71]],.018,toeMat,bio)}
+ for(const side of [-1,1]){ball(.046,.036,.043,material(0x181f1c),[-.94,.1,.22*side],bio);ball(.013,.012,.012,cream,[-.955,.12,.225*side],bio)}
+ for(let i=0;i<35;i++){const x=-.59+(i%12)*.102,z=((i*11)%7-3)*.052;ball(.032,.012,.021,spot,[x,.12*Math.sqrt(Math.max(.12,1-(z/.26)**2)),z],bio)}
+ txt('溪流里的生命','放大模型 · 形态示意',2.4,.48,[0,.46,1.53],animal);
+ const legacy=register('legacy',[-4.55,0,-3.0]);box(3.5,.74,1.45,oak,[0,.37,0],legacy);box(3.5,.08,1.45,dark,[0,.79,0],legacy);box(3.65,1.5,.13,sage,[0,1.65,-.55],legacy);
+ txt('两代科研','野外调查 → 现代研究',3.2,1.0,[0,1.73,-.465],legacy);
+ for(let i=0;i<5;i++){let b=box(.4,.052,.54,i%2?cream:gold,[-1.05+i*.45,.87,.13],legacy);b.rotation.y=(i%3-1)*.09}
+ const microscope=new T.Group();microscope.position.set(1,.84,.2);legacy.add(microscope);box(.46,.07,.4,dark,[0,.04,0],microscope);line([[0,.08,-.1],[-.14,.34,-.16],[-.06,.65,-.05],[.18,.64,.08]],.065,cream,microscope);box(.27,.07,.26,dark,[.06,.29,.03],microscope);box(.105,.32,.11,dark,[.16,.51,.03],microscope).rotation.z=-.25;
+ const habitat=register('habitat',[4.55,0,-3]);box(3.65,.72,1.64,oak,[0,.36,0],habitat);box(3.68,.07,1.64,dark,[0,.76,0],habitat);box(3.5,.09,1.46,sage,[0,.82,0],habitat);
+ for(let i=0;i<24;i++)ball(.19,.15+(i%3)*.05,.18,rockM[i%3],[-1.45+(i%8)*.4,.92,(i%3-1)*.48],habitat);
+ line([[-1.65,.89,-.5],[-.84,.89,.19],[0,.9,-.08],[.82,.88,.34],[1.65,.9,-.26]],.144,material(0x8eaaa2),habitat);
+ for(let i=0;i<7;i++){const x=-1.4+i*.46,z=i%2?.58:-.6;mesh(new T.CylinderGeometry(.023,.038,.35,6),oak,[x,1,z],habitat);mesh(new T.ConeGeometry(.17,.5,7),dark,[x,1.32,z],habitat)}
+ box(3.65,1.52,.13,sage,[0,1.65,-.68],habitat);txt('守护水脉','观察 · 记录 · 保护',3.2,1,[0,1.72,-.598],habitat);
+ for(const p of [legacy,habitat])box(3.68,.027,.034,gold,[0,.81,.84],p);
+ const data={
+ animal:{no:'01 / 形态观察',title:'流水与岩缝之间',desc:'新疆北鲵属于有尾两栖类。观察宽扁的头部、四肢与长尾：这里的放大模型用于形态辨识，不代表实测个体。它的栖息环境离不开适宜的水体与岩石缝隙。',url:'https://www.xjnu.edu.cn/info/1069/4631.htm'},
+ legacy:{no:'02 / 科研传承',title:'一份发现，两代守护',desc:'1989年，一名学生带来标本，王秀玲老师开展野外调查与保护研究。此后袁亮老师等继续在繁育保护和现代分子研究中探索。这份跨越世代的科研接力，连接了校园与自然。',url:'https://smkxxy.xjnu.edu.cn/info/1591/4112.htm'},
+ habitat:{no:'03 / 保护证据',title:'为一条溪流作选择',desc:'根据你刚观察到的环境，哪项行动更有利于保护两栖动物的栖息地？',url:'https://lcj.xinjiang.gov.cn/lcj/mtbd/202501/6ca5793f484a4bbe9f0b62a63b37f7d2.shtml'}
+ };
+ let origin=null,selected=null,answer=false,saved=false,goal=new T.Vector3(0,3.65,7.8),look=new T.Vector3(0,1.1,-1),lookGoal=look.clone(),last=0,prevFocus=null;
+ const poses={animal:[[0,2.5,4.1],[0,.65,.15]],legacy:[[-3.7,2.5,1.2],[-4.55,1.1,-3]],habitat:[[3.7,2.5,1.2],[4.55,1.1,-3]]};
+ const card=d.querySelector('article'), choices=d.querySelector('.choices'), result=d.querySelector('.answer'), save=d.querySelector('[data-save]');
+ function available(){return [3,4].includes(state)&&region(state)==='W'&&previewAllowed237()&&(!field15||field15.id==='wq_science_a')}
+ function choose(id){if(!origin||!data[id])return false;selected=id;answer=false;const v=data[id];card.hidden=false;card.querySelector('[data-no]').textContent=v.no;card.querySelector('h3').textContent=v.title;card.querySelector('.description').textContent=v.desc;card.querySelector('.source').href=v.url;result.textContent='';save.hidden=true;choices.replaceChildren();for(const n of d.querySelectorAll('[data-key]'))n.setAttribute('aria-pressed',String(n.dataset.key===id));goal.set(...poses[id][0]);lookGoal.set(...poses[id][1]);if(id==='habitat'){for(const [i,label] of ['保持溪流清洁与连通，减少人为打扰','把生活废弃物投入水体'].entries()){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{for(const c of choices.children)c.setAttribute('aria-pressed',String(c===b));answer=i===0;result.textContent=answer?'正确。巡护监测与保护适宜水环境有助于守护北鲵。':'再观察一下：人为污染会破坏适宜的水环境。';save.hidden=!answer;save.textContent=saved?'已写入探索手记':'写入探索手记';save.disabled=saved};choices.append(b)}}return true}
+ function resetView(){selected=null;card.hidden=true;goal.set(0,3.65,7.8);lookGoal.set(0,1.1,-1);for(const n of d.querySelectorAll('[data-key]'))n.setAttribute('aria-pressed','false')}
+ function open(){if(origin||!available())return false;origin=previewOrigin237();prevFocus=document.activeElement;answer=false;saved=false;resetView();cam.position.set(0,2.75,10.4);look.copy(lookGoal);last=0;d.hidden=false;document.body.classList.add('north-gallery238-open');d.querySelector('[data-close]').focus({preventScroll:true});return true}
+ function close(up=false){if(!origin)return false;const o=origin;origin=null;d.hidden=true;document.body.classList.remove('north-gallery238-open');restorePreview237(o);if(up&&o.n===3&&state===3)go(4);else prevFocus?.focus?.({preventScroll:true});return true}
+ d.querySelector('[data-close]').onclick=()=>close();d.querySelector('.ng-next').onclick=()=>close(true);d.querySelector('.ng-dismiss').onclick=resetView;
+ for(const n of d.querySelectorAll('[data-key]'))n.onclick=()=>choose(n.dataset.key);
+ save.onclick=()=>{if(!origin||selected!=='habitat'||!answer||saved)return;window.lightTrail235?.mark({id:'wq_science_a:bei_ni',campus:'W',title:'新疆北鲵生态展区',action:'记录北鲵生态观察',detail:'选择保持溪流清洁与连通、减少人为打扰。'});saved=true;save.disabled=true;save.textContent='已写入探索手记'};
+ document.addEventListener('keydown',e=>{if(!origin)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){const a=[...d.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);if(a.length){const n=a.indexOf(document.activeElement);e.preventDefault();a[(n+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}if(!['Enter',' ','Tab'].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
+ d.addEventListener('pointerdown',e=>{if(e.target!==d)return;const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);const hits=ray.intersectObjects(hit,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.key)o=o.parent;if(o)choose(o.userData.key)}});
+ function frame(now){if(!origin)return false;const dt=last?Math.min(60,now-last):16;last=now;const f=1-Math.exp(-dt/220);cam.position.lerp(goal,f);look.lerp(lookGoal,f);cam.lookAt(look);const aspect=innerWidth/Math.max(1,innerHeight);if(cam.aspect!==aspect){cam.aspect=aspect;cam.fov=aspect<.9?62:49;cam.updateProjectionMatrix()}R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);R.render(g,cam);return true}
+ return {available,open,close,frame,isOpen:()=>!!origin,proof:()=>({open:!!origin,selected,answer,saved,state,anchor:anchorFlight18?.id||null,origin:origin?.n||null})};
+})();
