@@ -429,7 +429,7 @@ function frame(now){requestAnimationFrame(frame);if(recover252)return;if(window.
 if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
 if(false&&state===4&&!flight&&observing&&now-lastCell>(reduce?1100:110)){paintCell((now-stageClock)/1000);lastCell=now;dirty=true}
 if(dirty){refresh();R.render(scene,C);nDraw++;dirty=false}}
-function size(){R.setPixelRatio(window.qualityRatio209?window.qualityRatio209():(window.v15Quality==="low"?.72:Math.min(devicePixelRatio||1,mini?1.20:1.52)));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.fov=innerWidth<650?50:44;C.updateProjectionMatrix();if(indoor16.active&&!flight&&!optic.active())indoor16.resize();dirty=true}
+function size(){R.setPixelRatio(window.qualityRatio209?window.qualityRatio209():(window.v15Quality==="low"?.72:Math.min(devicePixelRatio||1,mini?1.20:1.52)));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;if(!window.hallOwnsViewportLens250?.())C.fov=innerWidth<650?50:44;C.updateProjectionMatrix();if(indoor16.active&&!flight&&!optic.active())indoor16.resize();dirty=true}
 addEventListener('resize',size);// Keep the live tour and its original controls throughout a GPU interruption.
 cvs.addEventListener('webglcontextlost',e=>{
  e.preventDefault();
@@ -1928,7 +1928,9 @@ function notifyHall20(name){window[name]?.(window.aud20.proof())}
 let hallLensJob250=null,hallLensRaf250=0;
 function hallLensTick250(now){hallLensRaf250=0;const j=hallLensJob250;if(!j)return;if(!hallActive20()){hallLensJob250=null;return}const u=Math.max(0,Math.min(1,(now-j.start)/(reduce?280:j.duration))),f=u*u*(3-2*u);C.fov=j.from+(j.to-j.from)*f;C.updateProjectionMatrix();dirty=true;if(u<1)hallLensRaf250=requestAnimationFrame(hallLensTick250);else hallLensJob250=null;}
 function hallSelectLens20(active){const to=active?(innerWidth<innerHeight?96:55):(innerWidth<650?50:44);if(hallLensJob250?.to===to||Math.abs(C.fov-to)<.005&&!hallLensJob250)return;hallLensJob250={from:C.fov,to,start:performance.now(),duration:Math.max(500,Math.min(1100,Math.abs(to-C.fov)*22))};if(!hallLensRaf250)hallLensRaf250=requestAnimationFrame(hallLensTick250);}
-addEventListener('resize',()=>requestAnimationFrame(()=>{if(hallActive20()&&hallSeat20==='select'&&hallPhase20==='inside')hallSelectLens20(true)}));
+// The seat-selection panorama owns its lens while visible. Resize the canvas and aspect normally, but do not reset that lens to the exterior default before recomputing its composition.
+window.hallOwnsViewportLens250=()=>hallActive20()&&hallSeat20==='select'&&hallPhase20==='inside';
+addEventListener('resize',()=>requestAnimationFrame(()=>{if(window.hallOwnsViewportLens250())hallSelectLens20(true)}));
 function startInside20(index='select'){if(!hallActive20())return false;const s=index==='select'?ar20.select:ar20.seats[index]||ar20.seats[1],tr=ar20.enter(C.position,C.quaternion,s.index);if(!tr)return false;hallPhase20='entering';if(index==='select')hallSelectLens20(true);startMotion19(tr,false,()=>{hallSeat20=s.index;if(typeof s.index==='number')hallPrevious20=s.index;hallPhase20='inside';settleHall20(s.p,s.a);hallSelectLens20(s.index==='select');notifyHall20('host20Enter')});return true}
 function enterHall20(){if(!hallActive20()||hallPhase20!=='outside'||window.approach19Active?.()||field15.mode!=='at')return false;
  function atDoor(){hallPhase20='outside';settleHall20(ar20.names.doorOut,ar20.names.doorMid);let snapshot=anchorFlight18?.snapshot,alreadyDocked=dockContext22?.id==='wq_auditorium'&&dockContext22?.mode==='guide'&&dockContext22?.phase==='interact',far=!alreadyDocked&&(!snapshot||snapshot.position[1]>9||V(...snapshot.position).distanceTo(ar20.names.doorOut)>20);
