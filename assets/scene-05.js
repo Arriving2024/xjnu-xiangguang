@@ -3164,7 +3164,7 @@ const hallEvents271=(()=>{
  body:is(.history23On,.noting15,.holdingBoard16,.hall20Busy) #hallRecord271,body:has(dialog[open]) #hallRecord271{visibility:hidden}
  @media(max-height:460px) and (min-width:580px){#hallRecord271{max-width:40vw;max-height:65dvh;bottom:52px}}@media(max-height:400px){#hallBill271{padding:10px 14px}#hallBill271 h2{margin-bottom:6px}}
  `;document.head.append(css);
- let selected=null,seenField=null,firstInside=false,cardWanted=false,reading=0;
+ let selected=null,seenField=null,firstInside=false,reading=0;
  const more=document.createElement('button');more.type='button';more.id='hallMore271';more.textContent='换一场';more.hidden=true;grad20.element.append(more);more.onclick=()=>pick();
  const isGuided=()=>!!story20?.guided203?.(),settled=()=>hallActive20()&&field15.mode==='at'&&!window.approach19Active?.()&&!cam16.leg&&!flight&&!transit;
  function pick(){
@@ -3182,14 +3182,14 @@ const hallEvents271=(()=>{
    if(!selected||selected==='graduation'||isGuided())return;
    if(firstInside)return;firstInside=true;const v=data[selected];card.querySelector('small').textContent=v.date+' · 温泉昆仑讲堂';card.querySelector('h2').textContent=v.title;card.querySelector('p').textContent=v.body;
    card.querySelector('details').open=false;const link=card.querySelector('a');link.href=v.url;link.textContent=selected==='opening'?'学院报道：2025级新生开学典礼 ↗':'学校报道：《红流》首演 ↗';
-   read.textContent=selected==='opening'?'翻看班主任寄语':'翻开校史剧页';card.hidden=false;cardWanted=true;if(selected==='redflow')window.history23?.open('wq_redflow23');dirty=true;
+   read.textContent=selected==='opening'?'翻看班主任寄语':'翻开校史剧页';card.hidden=false;if(selected==='redflow')window.history23?.open('wq_redflow23');dirty=true;
  }
- function resetMoment(){if(d.open)d.close();card.hidden=true;cardWanted=false;firstInside=false;selected=null;hall20Model.setMoment('graduation');gradAudience20.group.visible=true;dirty=true;}
+ function resetMoment(){if(d.open)d.close();card.hidden=true;firstInside=false;selected=null;hall20Model.setMoment('graduation');gradAudience20.group.visible=true;dirty=true;}
  function tick(active,phase,moving){
   if(!active||isGuided()){if(seenField||selected||d.open){resetMoment();seenField=null}more.hidden=true;return}
   more.hidden=!grad20.isOpen()||phase!=='inside'||moving;
   if(!moving&&phase==='outside'&&seenField!==field15&&settled()&&!stickOn&&!menuUp&&!window.boardHold16&&!window.freeNotesMoving203?.()&&!document.body.classList.contains('noting15')&&!window.paper18Active?.()&&!d.open)pick();
-  if(cardWanted){const hidden=phase!=='inside'||!!moving;if(card.hidden!==hidden)card.hidden=hidden}
+  const hidden=!firstInside||!selected||selected==='graduation'||phase!=='inside'||!!moving;if(card.hidden!==hidden)card.hidden=hidden;
  }
  return {pick,inside,tick,resetMoment,selected:()=>selected,alternate:()=>!!selected&&selected!=='graduation',proof:()=>({choice:selected,picker:d.open,activity:!card.hidden,phase:hallPhase20})};
 })();
