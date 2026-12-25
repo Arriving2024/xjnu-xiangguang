@@ -56,14 +56,14 @@ for(let x=-35;x<=35;x+=3.5)for(let y=3;y<25;y+=3.4)lin.push([x,y,-43.54,0]);
 const dummy=new T.Object3D(),im=new T.InstancedMesh(new T.BoxGeometry(1.85,1.90,.10),opaque,lin.length);lin.forEach((q,j)=>{dummy.position.set(q[0],q[1],q[2]);dummy.rotation.set(0,q[3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();im.setMatrixAt(j,dummy.matrix)});lib.add(im);
 
 // Science A: six floor structure, neutral rear & side surfaces, front grid modelled as actual openings.
-const S={w:46,d:28,h:23.0,front:14};const front=S.front,w=S.w,h=S.h,d=S.d,wall=.32,step=3.6,centers=[];
+const scienceFrame=M(0x565d56,{roughness:.88});const S={w:46,d:28,h:23.0,front:14};const front=S.front,w=S.w,h=S.h,d=S.d,wall=.32,step=3.6,centers=[];
 B(sci,0,h/2,-d/2+.17,w,h,.34,pale);for(let s of [-1,1])B(sci,s*(w/2-.18),h/2,0,.35,h,d,pale);B(sci,0,h+.2,0,w+.38,.4,d+.38,PS239(white.clone(),'roof'));
 for(const s of [-1,1])B(sci,s*(w/4+1.91),.42,front-w/100,w/2-3.82,.84,.8,grey);
 for(let k=0;k<12;k++)centers.push(-21.4+k*3.9);
 const openIndex=8,openFloor=1,wx=centers[openIndex],wy=2.05+step*openFloor,wz=front;
 for(let i=0;i<6;i++){let y=2.05+i*step;if(i===0){for(const s of [-1,1])B(sci,s*(w/4+1.91),y-1.52,front-.12,w/2-3.82,.45,.36,pale)}else B(sci,0,y-1.52,front-.12,w,.45,.36,pale);B(sci,0,y+1.52,front-.12,w,.45,.36,pale);if(i===5)B(sci,0,h-.48,front-.12,w,.96,.36,pale);
-for(let j=0;j<centers.length;j++){let x=centers[j],live=i===openFloor&&j===openIndex;if(i===0&&(j===5||j===6))continue;let frameWidth=2.40,frameHeight=2.72;B(sci,x-1.28,y,front,.15,frameHeight,.42,black);B(sci,x+1.28,y,front,.15,frameHeight,.42,black);B(sci,x,y+1.37,front,2.7,.14,.42,black);B(sci,x,y-1.37,front,2.7,.14,.42,black);B(sci,x,y-1.48,front+.12,2.86,.11,.65,grey);
-if(!live){B(sci,x,y,front-.14,frameWidth,frameHeight,.09,gl);B(sci,x,y,front+.025,.075,frameHeight,.1,black);B(sci,x,y+.12,front+.025,frameWidth,.075,.11,black);}
+for(let j=0;j<centers.length;j++){let x=centers[j],live=i===openFloor&&j===openIndex;if(i===0&&(j===5||j===6))continue;let frameWidth=2.40,frameHeight=2.72;B(sci,x-1.28,y,front,.15,frameHeight,.42,live?black:scienceFrame);B(sci,x+1.28,y,front,.15,frameHeight,.42,live?black:scienceFrame);B(sci,x,y+1.37,front,2.7,.14,.42,live?black:scienceFrame);B(sci,x,y-1.37,front,2.7,.14,.42,live?black:scienceFrame);B(sci,x,y-1.48,front+.12,2.86,.11,.65,grey);
+if(!live){B(sci,x,y,front-.14,frameWidth,frameHeight,.09,gl);B(sci,x,y,front+.025,.075,frameHeight,.1,scienceFrame);B(sci,x,y+.12,front+.025,frameWidth,.075,.11,scienceFrame);}
 else{for(const sign of [-1,1]){let leaf=new T.Group();leaf.name='Science open casement / target '+(sign<0?'left':'right');leaf.position.set(x+sign*1.14,y,front+.07);leaf.rotation.y=sign*Math.PI/2;sci.add(leaf);
 for(let q of [.045,1.09]) B(leaf,-sign*q,0,0,.095,2.57,.1,black);for(let q of [-1.25,1.25])B(leaf,-sign*.56,q,0,1.15,.09,.1,black);
 let pane=M(0xc1d9de,{transparent:true,opacity:.15,depthWrite:false,roughness:.2,metalness:.03});B(leaf,-sign*.56,0,0,1.05,2.42,.026,pane);B(leaf,-sign*1.02,-.18,.08,.065,.25,.16,grey)}}
@@ -78,7 +78,7 @@ B(mainDoor226,.05,.12,front+.51,7.7,.16,1.7,cream);B(mainDoor226,.05,.055,front+
 B(sci,22.7,h/2,front-.04,.59,h,.43,pale);
 let side=[];for(let i=0;i<6;i++)for(let k=0;k<7;k++)for(let sg of [-1,1])side.push([sg*23.05,2.05+i*step,-11.8+k*3.8,PI/2]);
 for(let i=0;i<6;i++)for(let k=0;k<12;k++)side.push([centers[k],2.05+i*step,-14.04,0]);
-const sides=new T.InstancedMesh(new T.BoxGeometry(2.04,2.45,.12),gl,side.length),frames=new T.InstancedMesh(new T.BoxGeometry(2.2,2.61,.07),black,side.length);side.forEach((q,i)=>{dummy.position.set(q[0],q[1],q[2]);dummy.rotation.set(0,q[3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();sides.setMatrixAt(i,dummy.matrix);dummy.position.x-=Math.sign(q[0])*.015;dummy.position.z+=q[2]<-14?.03:0;dummy.updateMatrix();frames.setMatrixAt(i,dummy.matrix)});sci.add(frames,sides);
+const sides=new T.InstancedMesh(new T.BoxGeometry(2.04,2.45,.12),gl,side.length),frames=new T.InstancedMesh(new T.BoxGeometry(2.2,2.61,.07),scienceFrame,side.length);side.forEach((q,i)=>{dummy.position.set(q[0],q[1],q[2]);dummy.rotation.set(0,q[3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();sides.setMatrixAt(i,dummy.matrix);dummy.position.x-=Math.sign(q[0])*.015;dummy.position.z+=q[2]<-14?.03:0;dummy.updateMatrix();frames.setMatrixAt(i,dummy.matrix)});sci.add(frames,sides);
 // Front wall's live window opening leads to an actual demonstration room. No photo plane blocking the aperture.
 const floorY=wy-1.6;let room=new T.Group();room.name='Demonstration laboratory room';sci.add(room);B(room,wx,floorY-.06,front-4.0,7.3,.12,8,white);B(room,wx,floorY+3.25,front-4.0,7.3,.14,8,white);
 /* A conceptual upper-floor doorway centered at z=12.2 connects the new real stairwell. */ B(room,wx-3.57,floorY+1.6,8.67,.13,3.3,5.34,white);B(room,wx-3.57,floorY+1.6,13.57,.13,3.3,.86,white);B(room,wx-3.57,floorY+2.94,12.2,.16,.61,1.72,white);const upperRightDetail241=B(room,wx+3.57,floorY+1.6,front-4.0,.13,3.3,8,white);
@@ -144,7 +144,7 @@ const upperRearDetail241=B(room,wx,floorY+1.6,front-8,7.3,3.3,.13,white);
 const tabletop=M(0x795947),steel=M(0x434b4e);for(let x of [wx-.8,wx+1.7]){B(room,x,floorY+.85,front-4.7,2.0,.12,1.1,tabletop);for(let s of [-1,1])for(let d of [-1,1])B(room,x+s*.87,floorY+.4,front-4.7+d*.46,.09,.8,.09,steel)}
 // Small true silhouette laboratory instrument, not asserting an actual equipment model.
 let scope=new T.Group();scope.name="V13 microscope / fallback geometry";scope.position.set(wx-.8,floorY+.91,front-4.65);room.add(scope);B(scope,0,.05,0,.48,.10,.34,white);B(scope,-.10,.26,.04,.10,.38,.16,white);B(scope,.02,.19,.04,.29,.07,.31,dark);beam(scope,[-.10,.46,0],[.07,.58,.01],.075,white);beam(scope,[.07,.57,.01],[.07,.43,.01],.05,black);beam(scope,[-.15,.51,.04],[-.04,.69,.06],.050,black);
-let lamp=new T.PointLight(0xffedd6,23,10,2);lamp.position.set(wx,floorY+2.7,front-3.8);room.add(lamp);
+let lamp=new T.PointLight(0xffe9c8,18,10,2);lamp.position.set(wx-.8,floorY+2.7,front-4.65);room.add(lamp);
 const carport=new T.Group();carport.name='Y support carport / approximate measured-looking motif';sci.add(carport);
 for(let j=0;j<4;j++){let x=-16+j*10.5,z=25.8;
 beam(carport,[x,0,z],[x,2.30,z],.105,white);beam(carport,[x,2.30,z],[x,3.25,z-3.2],.085,white);beam(carport,[x,2.30,z],[x,3.25,z+3.2],.085,white);B(carport,x,.13,z,.48,.26,.48,grey)}

@@ -2025,8 +2025,12 @@ setLow(!!opts.low);return {W,K,update,groups:{W,K},setLow,setCampus,source:'OSM 
  const mtx=new T.Matrix4(),d=new T.Object3D(),col=new T.Color(),palette=[0x899575,0x778e72,0x6c805e,0x8e9a79,0x84926d];
  for(let i=0;i<le.count;i++){le.getMatrixAt(i,mtx);mtx.decompose(d.position,d.quaternion,d.scale);d.scale.y*=.82+r()*.26;d.scale.x*=.83+r()*.24;d.scale.z*=.9+r()*.22;d.rotation.z=(r()-.5)*.32;d.updateMatrix();le.setMatrixAt(i,d.matrix);le.setColorAt(i,col.setHex(palette[Math.floor(r()*palette.length)]))}le.instanceMatrix.needsUpdate=true;if(le.instanceColor)le.instanceColor.needsUpdate=true;
  const c=document.createElement('canvas');c.width=c.height=64;let x=c.getContext('2d'),grad=x.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'rgba(46,52,33,.31)');grad.addColorStop(.42,'rgba(46,52,33,.22)');grad.addColorStop(1,'rgba(46,52,33,0)');x.fillStyle=grad;x.fillRect(0,0,64,64);let tex=new T.CanvasTexture(c);
- const sh=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),grove.length);sh.name='V17 old grove directional ground shade';sh.frustumCulled=false;
- grove.forEach(([x0,z0,s,h],j)=>{d.position.set(x0+1.9*s,.17,z0-1.5*s);d.rotation.set(-Math.PI/2,0,.68);d.scale.set(s*10,s*5.6,1);d.updateMatrix();sh.setMatrixAt(j,d.matrix)});tr.add(sh);
+ const sh=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),grove.length+Math.min(26,grove.length));sh.name='V17 old grove directional ground shade';sh.frustumCulled=false;
+ grove.forEach(([x0,z0,s,h],j)=>{d.position.set(x0+1.9*s,.17,z0-1.5*s);d.rotation.set(-Math.PI/2,0,.68);d.scale.set(s*10,s*5.6,1);d.updateMatrix();sh.setMatrixAt(j,d.matrix)});
+ // First 26 entries are the two existing library-axis rows. Reuse the same texture/mesh,
+ // at grade and tightly centered on each trunk; distant trees keep the original directional shade.
+ for(let j=0;j<Math.min(26,grove.length);j++){const [x0,z0,s]=grove[j];d.position.set(x0,.176,z0);d.rotation.set(-Math.PI/2,0,0);d.scale.set(1.55*s,1.32*s,1);d.updateMatrix();sh.setMatrixAt(grove.length+j,d.matrix)}
+ sh.instanceMatrix.needsUpdate=true;tr.add(sh);
  // Existing artistic main axis/ribbon retains its shape and material role; world-meter UVs get only a low-contrast stone pattern.
  if(stone?.isMeshStandardMaterial){let cl=document.createElement('canvas');cl.width=cl.height=128;let x=cl.getContext('2d');x.fillStyle='#f9f5ec';x.fillRect(0,0,128,128);for(let j=0;j<4;j++)for(let i=-1;i<4;i++){let xx=i*32+(j%2)*16;x.strokeStyle='rgba(116,111,95,.19)';x.lineWidth=.75;x.strokeRect(xx+.4,j*32+.4,31.2,31.2)}let tx=new T.CanvasTexture(cl);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(.62,.62);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;stone.map=tx;stone.roughness=.95;stone.needsUpdate=true}
  return {shadow:sh,oldGeometry:old,undo(){le.geometry=old;tr.remove(sh)},setLow(v){sh.visible=!v;}};};})(globalThis);</script>
@@ -2895,7 +2899,14 @@ window.makeKLRoom20=function(T,parent,f,key){
  oval(x,seatY+.38*scale,z,.21*scale,.30*scale,.135,-.08,v,cloth);
  oval(x+v*.2,seatY+.76*scale,z-.03,.109*scale,.139*scale,.105*scale,.03,v,skin);
  oval(x+v*.2,seatY+.825*scale,z-.012,.113*scale,.083*scale,.109*scale,0,v,0x4d4841);
- for(let s of [-1,1]){oval(x+s*.185*scale,seatY+.31*scale,z-.032,.064,.174,.067,-.25,s*.12,cloth);oval(x+s*.127*scale,seatY+.07,z-.14,.091,.088,.205,0,0,dark);}}
+ for(let s of [-1,1]){const lx=x+s*.127*scale;
+  oval(x+s*.185*scale,seatY+.31*scale,z-.032,.064,.174,.067,-.25,s*.12,cloth);
+  // These seated floor participants are all close to at least one selectable seat.
+  // Thighs connect to the knees ahead of the existing seat edge; shoes rest on the hall floor.
+  oval(lx,seatY+.065,z-.145,.091,.083,.194,0,0,dark);
+  oval(lx,(seatY+.065+.139)/2,z-.322,.062,.245,.066,-.09,s*.03,dark);
+  oval(lx,.110,z-.398,.068,.055,.139,0,s*.025,0x414943);
+ }}
  if(gym){for(let s of [-1,1])for(let j=0;j<3;j++)for(let k=0;k<4;k++){if((j+k+(s>0?1:0))%5===0)continue;sit(s*(4.2+(k%3)*1.2),.569,-[9.1,12.4,15.8][j]-(k===3?1.5:0));}}
  else {for(let [x,z] of [[-3.88,-6.8],[2.94,-6.8],[3.88,-8.3],[-2.94,-8.3],[3.88,-5.3],[-3.88,-5.3]])sit(x,.55,z);}
  const M=new T.MeshStandardMaterial({color:0xffffff,roughness:.98}),obj=new T.InstancedMesh(new T.SphereGeometry(1,10,7),M,bits.length);
