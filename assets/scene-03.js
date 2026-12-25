@@ -81,8 +81,66 @@ for(let i=0;i<6;i++)for(let k=0;k<12;k++)side.push([centers[k],2.05+i*step,-14.0
 const sides=new T.InstancedMesh(new T.BoxGeometry(2.04,2.45,.12),gl,side.length),frames=new T.InstancedMesh(new T.BoxGeometry(2.2,2.61,.07),black,side.length);side.forEach((q,i)=>{dummy.position.set(q[0],q[1],q[2]);dummy.rotation.set(0,q[3],0);dummy.scale.set(1,1,1);dummy.updateMatrix();sides.setMatrixAt(i,dummy.matrix);dummy.position.x-=Math.sign(q[0])*.015;dummy.position.z+=q[2]<-14?.03:0;dummy.updateMatrix();frames.setMatrixAt(i,dummy.matrix)});sci.add(frames,sides);
 // Front wall's live window opening leads to an actual demonstration room. No photo plane blocking the aperture.
 const floorY=wy-1.6;let room=new T.Group();room.name='Demonstration laboratory room';sci.add(room);B(room,wx,floorY-.06,front-4.0,7.3,.12,8,white);B(room,wx,floorY+3.25,front-4.0,7.3,.14,8,white);
-/* A conceptual upper-floor doorway centered at z=12.2 connects the new real stairwell. */ B(room,wx-3.57,floorY+1.6,8.67,.13,3.3,5.34,white);B(room,wx-3.57,floorY+1.6,13.57,.13,3.3,.86,white);B(room,wx-3.57,floorY+2.94,12.2,.16,.61,1.72,white);B(room,wx+3.57,floorY+1.6,front-4.0,.13,3.3,8,white);
-B(room,wx,floorY+1.6,front-8,7.3,3.3,.13,white);
+/* A conceptual upper-floor doorway centered at z=12.2 connects the new real stairwell. */ B(room,wx-3.57,floorY+1.6,8.67,.13,3.3,5.34,white);B(room,wx-3.57,floorY+1.6,13.57,.13,3.3,.86,white);B(room,wx-3.57,floorY+2.94,12.2,.16,.61,1.72,white);const upperRightDetail241=B(room,wx+3.57,floorY+1.6,front-4.0,.13,3.3,8,white);
+const upperRearDetail241=B(room,wx,floorY+1.6,front-8,7.3,3.3,.13,white);
+// The laboratory's two quiet wall graphics continue the microscopic observation story.
+// Only the inward UVs of the original walls are used: no raised geometry or interactive controls.
+{
+ const drawUpperWall241=(panel,axis,normalSign,content)=>{
+   const cn=document.createElement('canvas');cn.width=896;cn.height=384;const g=cn.getContext('2d');
+   g.fillStyle='#ffffff';g.fillRect(0,0,896,384);
+   const x=167,y=68,w=562,h=238;
+   g.fillStyle='#f3f1e9';g.fillRect(x,y,w,h);g.strokeStyle='#8da096';g.lineWidth=2;g.strokeRect(x+2,y+2,w-4,h-4);
+   g.fillStyle='#234d49';g.fillRect(x+2,y+2,w-4,8);
+   const text=(value,cx,cy,size=20,weight=500,color='#31544e')=>{g.fillStyle=color;g.font=weight+' '+size+'px "Microsoft YaHei","PingFang SC",sans-serif';g.textAlign='center';g.fillText(value,cx,cy)};
+   const stroke=(color='#577b70',width=2.5)=>{g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round'};
+   const line=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+   const disk=(cx,cy,r,fill)=>{g.beginPath();g.arc(cx,cy,r,0,2*Math.PI);if(fill){g.fillStyle=fill;g.fill()}else g.stroke()};
+   const xs=[268,448,628],cy=196;
+   if(content===0){
+     text('从显微观察到科学证据',448,114,30,600);
+     text('先定位，再观察，最后记录',448,141,17,400,'#68796e');
+     // Circle marks an optical field; outline and nucleus are illustrative cell structure.
+     for(let j=0;j<2;j++){
+       const cx=xs[j];stroke();
+       disk(cx,cy,38);
+       for(const pt of j===0?[[-14,-12],[14,10],[2,20],[15,-17]]:[[0,0]]){
+         const rr=j===0?8:25;stroke('#709f92',2);
+         g.beginPath();g.ellipse(cx+pt[0],cy+pt[1],rr,rr*.78,.2,0,Math.PI*2);g.stroke();
+         disk(cx+pt[0],cy+pt[1],Math.max(2,rr*.29),'#b38b68');
+       }
+     }
+     stroke();g.strokeRect(xs[2]-26,cy-31,52,61);
+     for(let k=0;k<3;k++)line(xs[2]-16,cy-12+k*13,xs[2]+16,cy-12+k*13);
+     text('低倍定位',xs[0],260,22,500);text('高倍观察',xs[1],260,22,500);text('如实记录',xs[2],260,22,500);
+     text('从视野中辨认形态，记录条件并比较。',448,286,15,400,'#68796e');
+   }else{
+     text('囊泡如何完成胞吐',448,114,30,600);
+     text('囊泡把细胞内物质送向质膜',448,141,17,400,'#68796e');
+     const cys=[215,207,193];
+     for(let j=0;j<3;j++){
+       const cx=xs[j],memY=186;
+       stroke('#578c83',3.4);
+       if(j<2){line(cx-58,memY,cx+58,memY);line(cx-58,memY+6,cx+58,memY+6)}
+       else{g.beginPath();g.moveTo(cx-58,memY);g.lineTo(cx-24,memY);g.quadraticCurveTo(cx-23,memY+39,cx,memY+39);g.quadraticCurveTo(cx+23,memY+39,cx+24,memY);g.lineTo(cx+58,memY);g.stroke();}
+       if(j<2){disk(cx,cys[j],j===0?18:15);for(const p of [[-6,1],[4,5],[4,-6]])disk(cx+p[0],cys[j]+p[1],3,'#c28a58')}
+       else{for(const p of [[-8,-20],[3,-30],[10,-13]])disk(cx+p[0],memY+p[1],3.5,'#c28a58');}
+
+
+     }
+     text('囊泡运送',xs[0],260,22,500);text('接近并融合',xs[1],260,22,500);text('内容物释放',xs[2],260,22,500);
+     text('融合形成开口，内容物释放到细胞外。',448,286,15,400,'#68796e');
+   }
+   text('→',358,200,24,400,'#899d92');text('→',538,200,24,400,'#899d92');
+   const uv=panel.geometry.getAttribute('uv'),normal=panel.geometry.getAttribute('normal');
+   for(let j=0;j<uv.count;j++){const n=axis==='x'?normal.getX(j):normal.getZ(j);if(n*normalSign<.9)uv.setXY(j,.012,.012);}
+   uv.needsUpdate=true;const tex=new T.CanvasTexture(cn);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=2;
+   panel.material=white.clone();panel.material.map=tex;panel.material.needsUpdate=true;
+ };
+ drawUpperWall241(upperRearDetail241,'z',1,0);
+ drawUpperWall241(upperRightDetail241,'x',-1,1);
+}
+
 const tabletop=M(0x795947),steel=M(0x434b4e);for(let x of [wx-.8,wx+1.7]){B(room,x,floorY+.85,front-4.7,2.0,.12,1.1,tabletop);for(let s of [-1,1])for(let d of [-1,1])B(room,x+s*.87,floorY+.4,front-4.7+d*.46,.09,.8,.09,steel)}
 // Small true silhouette laboratory instrument, not asserting an actual equipment model.
 let scope=new T.Group();scope.position.set(wx-.8,floorY+.91,front-4.65);room.add(scope);B(scope,0,.05,0,.48,.10,.34,white);B(scope,-.10,.26,.04,.10,.38,.16,white);B(scope,.02,.19,.04,.29,.07,.31,dark);beam(scope,[-.10,.46,0],[.07,.58,.01],.075,white);beam(scope,[.07,.57,.01],[.07,.43,.01],.05,black);beam(scope,[-.15,.51,.04],[-.04,.69,.06],.050,black);
