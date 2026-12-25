@@ -1322,7 +1322,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     function curvedRibbon(radius,height,angle,w,twist){let positions=[],indices=[],steps=45,cols=8;for(let i=0;i<=steps;i++){let t=i/steps,theta=angle+twist*t,rr=radius*(.40+.60*Math.sin(t*PI*.76)),cy=height*t;for(let j=0;j<=cols;j++){let u=j/cols-.5,rad=rr+u*w*Math.cos(theta/2);positions.push(Math.cos(theta)*rad,cy+u*w*Math.sin(t*PI)*.28,Math.sin(theta)*rad)}}for(let i=0;i<steps;i++)for(let j=0;j<cols;j++){let a=i*(cols+1)+j,b=a+cols+1;indices.push(a,b,a+1,a+1,b,b+1)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();return geo}
     for(let i=0;i<12;i++){let o=mesh(curvedRibbon(.98+i%3*.14,1.92+i%4*.22,i*PI/6,.52+i%2*.13,1.7+i%3*.18),flowers[i%4],0,0,0,sculpt);o.userData={v16Room:id,action:'palette-cycle'};targets.push(o)}
     // Separate three actual selectable ceramic colour swatches; not cards floating in screen.
-    let artHit=new T.Mesh(new T.CylinderGeometry(1.06,1.06,2.36,20),new T.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));artHit.position.y=1.18;artHit.userData={v16Room:id,action:'palette-cycle'};sculpt.add(artHit);targets.push(artHit);let sx=W*.30,sz=-D*.37;box(sx,.48,sz,1.94,.96,.88,matWood);box(sx,.99,sz,2.0,.08,.93,matPaper);
+    let artHit=new T.Mesh(new T.CylinderGeometry(1.06,1.06,2.36,20),new T.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));artHit.position.y=1.18;artHit.userData={v16Room:id,action:'palette-cycle'};sculpt.add(artHit);targets.push(artHit);let sx=W*.17,sz=-D*.72;box(sx,.48,sz,1.94,.96,.88,matWood);box(sx,.99,sz,2.0,.08,.93,matPaper);
     palettes.forEach((pal,i)=>{let x=sx-.63+i*.63;let o=cyl(x,1.09,sz,.235,.15,M(pal[0]));o.userData={v16Room:id,action:'palette',index:i};targets.push(o);for(let j=0;j<3;j++)box(x-.145+j*.145,1.175,sz,.13,.026,.14,M(pal[j+1]))});
     let c2=textCard('选择色彩','点击陶片，纸雕即时变色','三种配色可以来回切换');let info=plane(1.95,.68,c2,sx,1.62,sz-.39);info.rotation.x=-.10;
     // Side exhibits with three unique paper-fold studies on wall-mounted low frames.
@@ -1330,7 +1330,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     for(let j=0;j<5;j++){let o=mesh(new T.PlaneGeometry(.52,.76),M(palettes[(i+(s>0?1:0))%3][j%4],.9,{side:T.DoubleSide}),-.43+j*.215,.10+Math.sin(j*.85)*.17,.13+j*.025,fr);o.rotation.set(.10*j,.30*Math.sin(j),-.15+j*.065)}}
     let idx=0,paletteChanges=0;const use=i=>{let next=(i+palettes.length)%palettes.length;if(next!==idx)paletteChanges++;idx=next;flowers.forEach((m,j)=>m.color.setHex(palettes[idx][j]));return idx;};
     interact=h=>{let a=h?.object?.userData||h?.userData;if(!a||a.v16Room!==id)return false;if(a.action==='palette')use(a.index);else use(idx+1);return {changed:true,palette:idx}};
-    reset=()=>use(0);feedback=()=>({palette:idx,paletteChanges});look=new V(artX,1.68,artZ);
+    reset=()=>use(0);feedback=()=>({palette:idx,paletteChanges});look=new V(artX+W*.12,1.68,artZ);
   }else{
     sourceLabel='田家炳楼 · 2022智慧教室观摩课 · 网络拓扑体验';
     // Two independent mounted diagram displays aligned across an actual classroom wall.
@@ -1366,7 +1366,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     feedback=()=>({strokes:strokes.length,dirty,sync:syncProgress20});refresh();look=new V(0,y,-D+.2);
   }
   G.userData={v16Room:id,sourceLabel};parent.updateMatrixWorld(true);const world=q=>G.localToWorld(q?.isVector3?q.clone():new V(...q));
-  const approach=facade.doorOut?.clone?.()||world([0,1.7,3.2]),door=world([0,1.68,.04]),inner=world([0,1.78,-Math.min(2.25,D*.25)]),focus=id==='activity'?world([W*.12,2.05,-D*.37]):world([0,1.94,-D*.29]),aim=world(look);
+  const approach=facade.doorOut?.clone?.()||world([0,1.7,3.2]),door=world([0,1.68,.04]),inner=world([0,1.78,-Math.min(2.25,D*.25)]),focus=id==='activity'?world([0,2.05,-D*.31]):world([0,1.94,-D*.29]),aim=world(look);
   return {group:G,key:id,approach,door,inner,focus,look:aim,exitWay:[inner.clone(),door.clone(),approach.clone()],route:[approach.clone(),door.clone(),inner.clone(),focus.clone()],targets,hit:targets[0],sourceLabel,interact,traceUV,reset,getState:feedback};
 }
 })();
@@ -3064,7 +3064,7 @@ function setup(){if(el)return;const board=$('#board16'),host=board?.querySelecto
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
 window.postcard205={start,arrive,sample,board,mark,history,proof,close,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
-})();</script><script type="module" src="./assets/scene-05.js?r=af0d99e249e0"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();setTimeout(()=>{if(!window.V13READY)fallback()},11000);</script><script>/* V17 main-world controls rail. No cloning, moving, or onclick changes. */
+})();</script><script type="module" src="./assets/scene-05.js?r=f2ae581c27ce"></script><script>function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=()=>location.reload();setTimeout(()=>{if(!window.V13READY)fallback()},11000);</script><script>/* V17 main-world controls rail. No cloning, moving, or onclick changes. */
 (function(){
 const ids=['fieldLeave15','endBoard16','notebookBtn15','menuX','freeFly','flyExit','flightHint16','compass','src'];
 const managed=new Set(), $=id=>document.getElementById(id);
@@ -3099,7 +3099,7 @@ function perform(){
 function queue(){if(!pending){pending=true;requestAnimationFrame(perform)}}
 function init(){if(!document.body)return;const mo=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.target===document.body||ids.includes(r.target.id)||['archive15','v15nb','hallDoc16','sources','head'].includes(r.target.id)))queue()});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','aria-hidden']});document.addEventListener('click',()=>queueMicrotask(perform),true);document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')queueMicrotask(perform)},true);addEventListener('resize',queue);addEventListener('orientationchange',queue);addEventListener('pageshow',queue);if(window.visualViewport)window.visualViewport.addEventListener('resize',queue);window.tc17Layout=perform;window.tc17Proof=()=>({last,visible:ids.map($).filter(visible).filter(x=>x.dataset.top17==='1').map(n=>{let r=n.getBoundingClientRect();return{id:n.id,rect:[r.left,r.top,r.width,r.height],hit:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('button,[id]')?.id}})});queue()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();</script><script id="music225-engine" src="./assets/scene-06.js?r=4575e26efaa7"></script><!-- V23 historical memories; documented narrative, original illustrations, no imagined photographs. -->
+})();</script><script id="music225-engine" src="./assets/scene-06.js?r=9dcc89b916ea"></script><!-- V23 historical memories; documented narrative, original illustrations, no imagined photographs. -->
 <style id="history23-style">
 #history23[hidden]{display:none!important}
 #history23{position:fixed;inset:0;z-index:2147482990;display:grid;place-items:center;background:#172e29df;backdrop-filter:blur(5px);color:#403c32;padding:clamp(8px,2.5vw,28px);padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-y;font-family:system-ui,"Microsoft YaHei",sans-serif}

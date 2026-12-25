@@ -66,7 +66,7 @@ function loadBuffer(){
 }
 function makeNative(){
  if(media)return true;
- try{bURL=URL.createObjectURL(new Blob([bytes64(SOURCE225)],{type:"audio/mpeg"}));media=new Audio();media.id="campusMusic225";media.hidden=true;media.loop=true;media.preload="metadata";media.src=bURL;document.body.append(media);media.addEventListener("playing",paint);media.addEventListener("pause",paint);media.addEventListener("error",()=>{wanted=false;pending=false;fail="音乐暂不可播放";paint()});return true}
+ try{bURL=/^https?:$/.test(location.protocol)?new URL("assets/campus-music225.mp3",document.baseURI).href:URL.createObjectURL(new Blob([bytes64(SOURCE225)],{type:"audio/mpeg"}));media=new Audio();media.id="campusMusic225";media.hidden=true;media.loop=true;media.preload="metadata";media.src=bURL;document.body.append(media);media.addEventListener("playing",paint);media.addEventListener("pause",paint);media.addEventListener("error",()=>{wanted=false;pending=false;fail="音乐暂不可播放";paint()});return true}
  catch(e){fail="音乐暂不可播放";wanted=false;pending=false;paint();return false}
 }
 function ramp(target,seconds){
