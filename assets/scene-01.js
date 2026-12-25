@@ -56,15 +56,15 @@ window.makeHall20=function(T,assetImages={}){
  mesh(new T.PlaneGeometry(15.2,5.14),mainSign.mat,0,4.87,-40.64);
  // Grounded lectern and flowers as stylized still life, no invented participant.
  rect(1.12,1.04,.78,wood,6.9,1.32,-36.4);rect(1.26,.10,.88,panel,6.9,1.88,-36.4);
- const seatDefs=[{id:'rear',label:'后排',x:-5,z:-19,y:2.15,row:-18.23},{id:'middle',label:'中段',x:3.8,z:-24,y:2.1,row:-23.23},{id:'near',label:'前排',x:5,z:-29,y:2.05,row:-28.23}];
+ const seatDefs=[{id:'rear',label:'后排',x:2.55,z:-19,y:2.15,row:-18.23},{id:'middle',label:'中段',x:3.8,z:-24,y:2.1,row:-23.23},{id:'near',label:'前排',x:5,z:-29,y:2.05,row:-28.23}];
  const seats=[];
  function seat(x,z,hero){
   let ground=fY(z)+.06, par=hero?new T.Group():null;if(par){par.position.set(x,ground,z);group.add(par);par.name='真实座椅 · '+hero.label;}
   const add=(w,h,d,m,px,py,pz)=>par?B(w,h,d,m,px,py,pz,par):rect(w,h,d,m,x+px,ground+py,z+pz);
   add(.70,.13,.80,red,0,.50,-.18);add(.70,.83,.17,red,0,.86,.30);add(.60,.65,.10,velvet,0,.85,.39);
   for(let s of [-1,1]){add(.065,.53,.65,trim,s*.35,.27,-.19);add(.12,.095,.66,wood,s*.39,.73,-.12)}
-  if(par){let hit=B(.95,1.32,.95,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.66,.04,par);mats.add(hit.material);hit.userData.seatId=hero.id;seats.push({id:hero.id,label:hero.label,mesh:hit,group:par,eye:V(hero.x,hero.y,hero.z),look:V(0,2.5,-36),aisle:V(0,hero.y,hero.z)}); // small visible seat-back tag instead of a giant UI marker.
-   let q=sign(hero.label,{bg:'#7a3b2e',fg:'#f3d799',w:270,h:96});mesh(new T.PlaneGeometry(.42,.15),q.mat,0,1.12,.40,par);
+  if(par){let hit=B(.95,1.65,.95,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.82,.04,par);mats.add(hit.material);hit.userData.seatId=hero.id;seats.push({id:hero.id,label:hero.label,mesh:hit,group:par,eye:V(hero.x,hero.y,hero.z),look:V(0,2.5,-36),aisle:V(0,hero.y,hero.z)}); // small visible seat-back tag instead of a giant UI marker.
+   let q=sign(hero.label,{bg:'#7a3b2e',fg:'#f3d799',w:270,h:96});mesh(new T.PlaneGeometry(.86,.31),q.mat,0,1.42,.40,par);
   }
  }
  // Rows kept away from three deliberate cross aisles. Longitudinal aisle x = -1.45..1.45.
@@ -118,14 +118,14 @@ g.makeAuditoriumRoute20=function(T,model){
  const src=model.seats||local.seats||[{p:[-5,2.15,-19]},{p:[3.8,2.1,-24]},{p:[5,2.05,-29]}];
  const seats=src.map((s,i)=>{let p=vec(s.p||s.eye),a=s.a||s.look||def.stageLook,ax=s.aisle||[0,p.y,p.z];return{index:i,p:world(p),a:world(a),aisle:world(ax),mesh:s.mesh||s.hit||null,local:s}});
  const capRaw=model.cap||local.cap||{eye:[-5.5,2.65,-33.65],look:[-5.5,1.98,-35.5]},cap={p:world(capRaw.eye||capRaw.p),a:world(capRaw.look||capRaw.a),aisle:world(capRaw.aisle||[0,2.55,-33.65]),mesh:capRaw.mesh||capRaw.hit||null};
- const hand={p:w(0,1.74,8.6),a:w(1.1,1.45,5.6),person:w(2.2,0,5.8)};
+ const hand={p:w(0,1.74,8.6),a:w(1.1,1.45,5.6),person:w(2.2,0,5.8)};const select={index:'select',p:w(-.85,5.95,-9.1),a:w(-1.25,1.20,-22.8),aisle:names.aisle.clone()};
  function make(startP,startQ,way,dest,aim){let points=way.filter(x=>x&&x.distanceTo(startP)>.002);let tr=A.plan({startP,startQ,external:startP,inside:points,destP:dest,destAim:aim});if(!tr)return null;tr.duration=Math.max(.85,Math.min(4.2,tr.total/10+.40));if(g.guideView201){g.guideView201(tr);tr.duration=Math.max(tr.duration,tr.timing202?.duration||0,tr.gaze202?.duration||0)}return tr}
- function enter(p,q,index=1){let s=seats[index]||seats[1];return make(p,q,[names.doorOut,names.doorMid,names.doorIn,names.aisle,names.hallView,s.aisle],s.p,s.a)}
- function exchange(p,q,from,to){let src=from==='cap'?cap:seats[from],dst=to==='cap'?cap:seats[to];if(!src||!dst)return null;return make(p,q,[src.aisle,dst.aisle],dst.p,dst.a)}
- function exit(p,q,from){let s=from==='cap'?cap:seats[from]||seats[1];return make(p,q,[s.aisle,names.hallView,names.aisle,names.doorIn,names.doorMid],names.doorOut,names.doorMid)}
+ function enter(p,q,index=1){if(index==='select')return make(p,q,[names.doorOut,names.doorMid,names.doorIn,names.aisle],select.p,select.a);let s=seats[index]||seats[1];return make(p,q,[names.doorOut,names.doorMid,names.doorIn,names.aisle,names.hallView,s.aisle],s.p,s.a)}
+ function exchange(p,q,from,to){let src=from==='cap'?cap:from==='select'?select:seats[from],dst=to==='cap'?cap:to==='select'?select:seats[to];if(!src||!dst)return null;return make(p,q,[src.aisle,dst.aisle],dst.p,dst.a)}
+ function exit(p,q,from){if(from==='select')return make(p,q,[select.aisle,names.doorIn,names.doorMid],names.doorOut,names.doorMid);let s=from==='cap'?cap:seats[from]||seats[1];return make(p,q,[s.aisle,names.hallView,names.aisle,names.doorIn,names.doorMid],names.doorOut,names.doorMid)}
  function approachHandoff(p,q){return make(p,q,[],hand.p,hand.a)}
  function proof(C){const screen=p=>{let v=p.clone().project(C);return[(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight,v.z>=-1&&v.z<=1&&Math.abs(v.x)<=1&&Math.abs(v.y)<=1]};return{anchors:Object.fromEntries(Object.entries(names).map(([k,v])=>[k,v.toArray()])),handoff:{p:hand.p.toArray(),a:hand.a.toArray()},seats:seats.map(s=>({index:s.index,p:s.p.toArray(),a:s.a.toArray(),aisle:s.aisle.toArray(),screen:screen(s.mesh?.getWorldPosition?.(new T.Vector3())||s.p)})),cap:{p:cap.p.toArray(),a:cap.a.toArray(),screen:screen(cap.mesh?.getWorldPosition?.(new T.Vector3())||cap.p)}}}
- return {names,seats,cap,hand,enter,exchange,exit,approachHandoff,proof,world}
+ return {names,seats,cap,hand,select,enter,exchange,exit,approachHandoff,proof,world}
 }
 })(globalThis);
 
