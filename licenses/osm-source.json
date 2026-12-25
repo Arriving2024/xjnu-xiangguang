@@ -1,0 +1,23 @@
+{
+  "source": "https://tiles.openfreemap.org/planet/20261220_080001_pt/{z}/{x}/{y}.pbf",
+  "z": 14,
+  "attribution": "\u00a9 OpenStreetMap contributors (ODbL), OpenMapTiles / OpenFreeMap",
+  "coordinate_system": "site-relative x east, z south, units metres; snapped to 1 m. Building height, wooded volume and backdrop ridgeline are stylized, not surveyed. Features outside existing campus polygon only.",
+  "counts": {
+    "W": {
+      "build": 65,
+      "lane": 91,
+      "street": 72,
+      "artery": 10
+    },
+    "K": {
+      "build": 317,
+      "park": 8,
+      "lane": 256,
+      "artery": 174,
+      "street": 120,
+      "water": 3,
+      "stream": 4
+    }
+  }
+}

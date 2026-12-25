@@ -1,0 +1,8 @@
+{
+  "source": "Mapzen Terrain Tiles / AWS Open Data (30 m SRTM global input); resampled z12 at 143-m grid outside existing campus",
+  "registry": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "terrarium": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/12/{x}/{y}.png",
+  "method": "Elevation relative to model origin; near-campus blend/vertical relief and colors stylized, not new surveyed geometry. No runtime requests.",
+  "far_horizon": "z10 public DEM; actual elevation-angle maxima in 6.5\u201312.5 km and 12.5\u201324.5 km shells, angular smoothing and artistic compressed depth/vertical scale; no landmarks fabricated"
+}
