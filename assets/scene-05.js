@@ -2453,20 +2453,23 @@ function storyRebase201(){
 function streetDormGuideLift234(nextId=null,done=null){
  if(field15?.id!=='kl_dorm231'||phase16()!=='outside'||flightMotion19.job)return false;
  const site=sites15.kl_dorm231?.site16,f=site?.face,d=site?.room?.dock22;if(!f?.dock22?.street||!d?.valid)return false;
- const p=C.position.clone();if(p.distanceTo(d.outside)>.10)return false;
+ const p=C.position.clone(),canonicalDistance=p.distanceTo(d.outside),focusError=field15.focus?.distanceTo(p),outward=p.clone().sub(d.window).dot(d.normal);
+ // planOutside19 may park at a collision-checked alternate on the same window side.
+ // Accept that authored field focus, not an arbitrary camera pose or a looser obstacle margin.
+ if(canonicalDistance>.10&&(!Number.isFinite(focusError)||focusError>.10||outward<=0))return false;
  const S=planGuide202(()=>localSafety19('kl_dorm231',true)),roof=new T.Box3().setFromObject(f.group).max.y,up=p.clone().setY(roof+4.5),inward=d.normal.clone().negate();
  let inland=up.clone().addScaledVector(inward,24);const casement=d.window.clone(),lookWindow=v=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(v,casement,V(0,1,0))).normalize(),q=lookWindow(up);
- if(!S.safe.segment(p,up))return false;
+ if(!S.safe(p)||!S.safe(up)||!S.safe.segment(p,up))return false;
  // Do not add the inland connector if a complete collision-checked gate route is already available from above the roof.
  const directGate=nextId==='kl_gate2008'&&historyDestination231(nextId).some(({p:a,a:b,site})=>!!dockExterior22(site,up,q,a,b,'move')?.exteriorSafe);
- if(!directGate&&!S.safe.segment(up,inland))return false;
+ if(!directGate&&(!S.safe(inland)||!S.safe.segment(up,inland)))return false;
  const lift=dockExterior22('kl_dorm231',p,C.quaternion.clone(),up,casement,'land',true,q,true),
   across=directGate?null:dockExterior22('kl_dorm231',up,q,inland,inland.clone().addScaledVector(inland.clone().sub(up).normalize(),12),'local',true);
  if(!lift?.exteriorSafe||(!directGate&&!across?.exteriorSafe))return false;
  // An actual position-derived view keeps the casement in frame throughout the vertical climb.
  const original=C.quaternion.clone();lift.levelQ233=(v,u)=>original.clone().slerp(lookWindow(v),sstep(0,.15,u));
  const align=across?guideDirectional229(across,{prealign:true}):null;
- window.streetDormLift234Proof={start:p.toArray(),up:up.toArray(),inland:(directGate?up:inland).toArray(),roof,safe:true,complete:false,directGate,connectorDistance:directGate?0:up.distanceTo(inland),window:casement.toArray()};
+ window.streetDormLift234Proof={start:p.toArray(),canonicalDistance,focusError,outward,originKind:canonicalDistance>.10?"planned-alternate":"canonical",up:up.toArray(),inland:(directGate?up:inland).toArray(),roof,safe:true,complete:false,directGate,connectorDistance:directGate?0:up.distanceTo(inland),window:casement.toArray()};
  storyReleaseExterior201();storyRebase201();hideTransportInfo();
  const complete=()=>{window.streetDormLift234Proof.complete=true;dirty=true;done?.()};
  startMotion19(lift,false,()=>{if(!across)return complete();const go=()=>startMotion19(across,false,complete);if(align)startMotion19(align,false,go);else go()});
@@ -2474,7 +2477,9 @@ function streetDormGuideLift234(nextId=null,done=null){
 }
 function storyPhysicalExit201(s,nextId=null){
  const dock=dockRetreat22(s);if(dock!==null)return dock;
- if(s.field){const q=storyLeaveField20(s);if(q==='left'&&streetDormGuideLift234(nextId))return 'moving';return q;}
+ if(s.field){const q=storyLeaveField20(s);if(q==='left'&&s.field==='kl_dorm231'){
+  const site=sites15.kl_dorm231?.site16;if(site?.face?.dock22?.street&&site?.room?.dock22?.valid)return streetDormGuideLift234(nextId)?'moving':false;
+ }return q;}
  if([6,4,2,1].includes(s.state))return guideExitSlot20_1()?'moving':false;
  return 'left';
 }
