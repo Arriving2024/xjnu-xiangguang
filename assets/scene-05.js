@@ -939,7 +939,7 @@ const k=id.startsWith('kl_')?'K':'W';if(k!==region(state)){wait15=id;startTransi
 window.v15Settled=(n)=>{setTimeout(()=>{if(!queue15||transit||flight||field15)return;let q=queue15;if(q.home){queue15=null;visit15(q.id)}else if(n===q.goal){queue15=null;note15(q.id,true)}else go(n<q.goal?n+1:n-1)},0)};
 window.v15Arrived=(back)=>{let id=wait15;wait15=null;if(!back&&id)setTimeout(()=>visit15(id),40)};
 function note15(id=null,onsite=false){if(nb15.isOpen)return;document.body.classList.add('noting15');if(onsite)nb15.earnAtSite(id);else nb15.open(id,{campus:region(state)==='K'?'昆仑':'温泉'})}
-nb15=window.makeV15Notebook({items:window.V15RECORDS,readPlace203:(id)=>{const g=window.story20Proof?.(),p=window.proof19?.()?.snapshot||{};const guided=!!g?.active&&!g?.finished;const stable=!p.busy&&!p.flight&&!p.trip&&!p.roomLeg;const site=stable?(p.field&&p.fieldMode==='at'?p.field:guided&&g.phase==='at'?g.id:p.armed||window.freeNotesProof203?.()?.at||null):null;return {site,guided,available:id==='kl_gate2008'||id==='far_classroom'||id==='wq_stadium'||(ev15.has(id)&&!!(sites15[id]||id==='wq_science_a'||id==='kl_wenshi_ai')),detour:guided&&!!window.story20?.canExplore203?.(id)}},onVisit:(id)=>{b15().remove('noting15');freeNotesVisit203(id)},onClose:()=>{b15().remove('noting15');el('bookCount15').textContent=nb15.earnedKeys().length;dirty=true;shell19?.refresh?.()}});el('bookCount15').textContent=nb15.earnedKeys().length;window.historyAward23=id=>{const ok=nb15.award(id);el('bookCount15').textContent=nb15.earnedKeys().length;dirty=true;return ok};el('notebookBtn15').onclick=()=>note15();el('closeArchive15').onclick=()=>{if(closeDiscovery204())return;closeArchivePreview237()};el('gateCollect15').onclick=()=>{closeArchivePreview237();note15('kl_gate2008',true)};
+nb15=window.makeV15Notebook({items:window.V15RECORDS,readPlace203:(id)=>{const g=window.story20Proof?.(),p=window.proof19?.()?.snapshot||{};const guided=!!g?.active&&!g?.finished;const stable=!p.busy&&!p.flight&&!p.trip&&!p.roomLeg;const site=stable?(p.field&&p.fieldMode==='at'?p.field:guided&&g.phase==='at'&&!window.story20?.itinerary266?.()?.away?g.id:p.armed||window.freeNotesProof203?.()?.at||null):null;return {site,guided,available:id==='wq_history'||id==='kl_gate2008'||id==='far_classroom'||id==='wq_stadium'||(ev15.has(id)&&!!(sites15[id]||id==='wq_science_a'||id==='kl_wenshi_ai')),detour:guided&&(!!window.story20?.canExplore203?.(id)||!!window.way266?.canGo(id))}},onVisit:(id)=>{b15().remove('noting15');freeNotesVisit203(id)},onClose:()=>{b15().remove('noting15');el('bookCount15').textContent=nb15.earnedKeys().length;dirty=true;shell19?.refresh?.()}});el('bookCount15').textContent=nb15.earnedKeys().length;window.historyAward23=id=>{const ok=nb15.award(id);el('bookCount15').textContent=nb15.earnedKeys().length;dirty=true;return ok};el('notebookBtn15').onclick=()=>note15();el('closeArchive15').onclick=()=>{if(closeDiscovery204())return;closeArchivePreview237()};el('gateCollect15').onclick=()=>{closeArchivePreview237();note15('kl_gate2008',true)};
 window.v15Quality=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||navigator.connection?.saveData?'low':'auto';let low15=false,lastFrame15=0,sample15=0,slow15=0;const quality15=el('quality15');function applyQuality15(v,auto=false){window.v15Quality=v;quality15.textContent=v==='low'?(auto?'画质：已自动降阶':'画质：省电'):'画质：自动';quality15.setAttribute('aria-pressed',String(v==='low'));size();sample15=slow15=0}quality15.onclick=()=>{low15=window.v15Quality==='low';applyQuality15(window.v15Quality==='low'?'auto':'low')};if(window.v15Quality==='low')applyQuality15('low',true);function perf15(now){const dt=now-lastFrame15;lastFrame15=now;if(window.qualityGuard209?.(now,dt))return;if(low15||window.v15Quality==='low'||dt>350||dt<3||!(stickOn||transit||flight||field15?.mode==='going'||optic.active()))return;sample15++;if(dt>45)slow15++;if(sample15>=85){if(slow15/sample15>.70)applyQuality15('low',true);sample15=slow15=0}}
 
 let lastTag15=-1;const stBy15=()=>state===6?'kl_wenshi_ai':[1,2].includes(state)?'wq_library_archive':[3,4].includes(state)?'wq_science_a':null;
@@ -4440,7 +4440,7 @@ iv.onended=()=>{if(menuUp&&!wel.hidden&&wel.dataset.mode==="opening")showChoices
 /* Choosing a new single-campus narrative is an explicit new start, behind the route picker.
  * It is never a fictitious cross-campus trip from the previous mode's current scene. */
 function startCampus231(){const route=story20?.proof();if(!route?.campusOnly||route.phase!=='idle')return false;let n=route.campusOnly==='K'?5:0;window.releaseFlightVisit18?.();remoteNav203=remoteSite203=null;dockContext22=null;storyReleaseExterior201();clear16();clearResume();settle(n,...CP(n));syncCampus230();return true}
-function enterMode(free){const campusStart231=!free&&startCampus231();el('endBoard16').hidden=false;menuUp=false;document.body.classList.remove('openingX');wel.hidden=true;iv.pause();if(free){const n=region(state)==='K'?5:0,[p,a]=CP(n);settle(n,p,a);el('freeFly').click()}else{if(!campusStart231&&!menuWasOpen){const [pos,at]=CP(5);settle(5,pos,at)}else if(![0,1,2,3,4,5,6].includes(state)){const [pos,at]=CP(5);settle(5,pos,at)}dirty=true;handoffRouteFocus253()}}
+function enterMode(free){if(free)window.way266?.clear();const campusStart231=!free&&startCampus231();el('endBoard16').hidden=false;menuUp=false;document.body.classList.remove('openingX');wel.hidden=true;iv.pause();if(free){const n=region(state)==='K'?5:0,[p,a]=CP(n);settle(n,p,a);el('freeFly').click()}else{if(!campusStart231&&!menuWasOpen){const [pos,at]=CP(5);settle(5,pos,at)}else if(![0,1,2,3,4,5,6].includes(state)){const [pos,at]=CP(5);settle(5,pos,at)}dirty=true;handoffRouteFocus253()}}
 el('pickFree').onclick=()=>{if(warmPending202||!menuUp||wel.hidden||wel.dataset.mode!=='pick')return;window.requestFlightGuide224?.();pickAfterWarm202(true)};el('pickGuide').onclick=showRoutePicker203;document.addEventListener('keydown',e=>{if(window.boardHold16)return;if(menuUp&&!wel.hidden&&e.key==='Tab'){coverTab253(e);return}if(menuUp&&e.key==='Escape'){e.stopImmediatePropagation();if(wel.dataset.mode==='opening'||(wel.dataset.mode==='routes'&&!warmPending202))showChoices()}},true);iv.muted=true;iv.pause();window.entryProof=()=>({visible:menuUp,screen:wel.dataset.mode,videoSeconds:iv.currentTime,duration:iv.duration,ready:iv.readyState,paused:iv.paused});
 
 /* One board brackets the campus. Closing the book pauses time, not the visitor's place. */
@@ -5482,7 +5482,12 @@ var remoteNav203=null,remoteSite203=null,exactFlight203=false,rf203=0;
 const freeLog203=[];
 function freeTickSoon203(){if(!rf203)rf203=requestAnimationFrame(()=>{rf203=0;freeNavTick203()})}
 function freeNotesVisit203(id){
- if(id==='kl_gate2008'||id==='far_classroom')return visit15(id);
+ if(id==='far_classroom')return visit15(id);
+ if((id==='kl_gate2008'||id==='wq_history')&&!remoteNav203&&!story20?.guided203?.()){
+   if(anchorFlight18)window.releaseFlightVisit18();if(stickOn)haltStick15();const previous=remoteSite203;remoteSite203=null;
+   remoteNav203={id,campus:id.startsWith('kl_')?'K':'W',phase:'exit',previous,next:0,failed:0,historic:true};
+   freeLog203.push({phase:'from',id,p:C.position.toArray()});freeTickSoon203();return true
+ }
  if(!ev15.has(id)||!(sites15[id]||id==='wq_science_a'||id==='kl_wenshi_ai')||remoteNav203||story20?.guided203?.())return false;
  let s=snapStory20();if(s.trip||s.flight||s.busy||s.roomLeg||s.board||s.menuUp||s.notebook||s.modal||s.optics||s.hist||s.epilogue||s.panel)return false;
  // Drop only the previous optional return ticket. Both helpers leave C and its heading at the live pose.
@@ -5491,23 +5496,24 @@ function freeNotesVisit203(id){
  freeLog203.push({phase:'from',id,p:C.position.toArray()});if(freeLog203.length>40)freeLog203.shift();
  freeTickSoon203();return true
 }
-function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(performance.now()<t.next)return;t.next=performance.now()+80;
+function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(window.way266?.held())return;if(performance.now()<t.next)return;t.next=performance.now()+80;
  let s=snapStory20();if(s.board||s.menuUp||s.notebook||s.modal||s.panel||s.optics||s.hist||s.epilogue||s.busy||s.flight||s.trip||s.roomLeg||s.field&&s.fieldMode!=='at')return;
  let r=false;
  if(t.phase==='exit'||t.phase==='launch-exit'){
    r=storyPhysicalExit201(s);if(r==='left'){t.phase=t.phase==='exit'?'travel':'launch';t.next=0;return}
  }else if(t.phase==='travel'){
    if(s.campus!==t.campus){storyReleaseExterior201();storyRebase201();r=startTransit()===false?false:'moving'}
-   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.postcard205?.mark(t.id);dirty=true;if(t.id!=='wq_auditorium')note15(t.id,true);return}
-   else {r=guideApproach20_1(t.id,true);if(r)t.reached=true;}
+   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.way266?.arrived({id:t.id});window.postcard205?.mark(t.id);dirty=true;if(t.id==='kl_gate2008')openArchivePreview237();else if(t.id==='wq_history')el('archiveAction').click();else if(t.id!=='wq_auditorium')note15(t.id,true);return}
+   else if(t.historic){r=guideHistoryArrival231({id:t.id},s);if(r==='arrived')t.reached=true}
+   else{r=guideApproach20_1(t.id,true);if(r)t.reached=true;}
  }else if(t.phase==='launch'){
    // Do not let the legacy joystick's nearest-point search silently displace the camera.
    storyReleaseExterior201();storyRebase201();
-   const level=t.id==='wq_science_a'||t.id==='kl_dorm231'?autoHoriz225(C.quaternion):gaze263(C.position,subject263(t.id),true,C.quaternion);
+   const level=['wq_science_a','kl_dorm231','kl_gate2008','wq_history'].includes(t.id)?autoHoriz225(C.quaternion):gaze263(C.position,subject263(t.id),true,C.quaternion);
    if(!t.launchLevel225){t.launchLevel225=true;if(C.quaternion.angleTo(level)>.0001){startMotion19(autoTurnTrack225(C.position.clone(),C.quaternion.clone(),level),false,()=>{dirty=true});return}}
    // A collision-free spot beside a building is not a completed takeoff. Retain the
    // science-pad and Kunlun street-window departures, which own their whole climb.
-   if(t.id!=='wq_science_a'&&t.id!=='kl_dorm231'){
+   if(!['wq_science_a','kl_dorm231','kl_gate2008','wq_history'].includes(t.id)){
     const p=C.position.clone(),k=t.campus==='K',S=planGuide202(()=>localSafety19(t.id,k));
     const noteRoofClearance244=autoRoof225(S,p,t.id).highest+6;
     if(p.y<noteRoofClearance244-.01){
@@ -5916,7 +5922,7 @@ function autoClick222(m,button){
  }
  autoUI222();dirty=true;return true
 }
-function autoArrived222(id){if(auto222?.id!==id||auto222.kind!=='site')return;
+function autoArrived222(id){window.way266?.arrived({id});if(auto222?.id!==id||auto222.kind!=='site')return;
  autoFinish222('site-arrived');
  // When there is a genuine doorway, continue the original room entrance, not a new scene cut.
  if(id!=='kl_gym'&&field15?.id===id&&active16()&&phase16()==='outside')doTravel16(true)
@@ -9589,11 +9595,12 @@ const landscapeLight=(()=>{
    const host=document.getElementById('place19');if(!host)return;
    bulb=document.createElement('button');bulb.type='button';bulb.id='flightBulb222';bulb.hidden=true;bulb.setAttribute('aria-label','查看飞行操作');bulb.title='查看飞行操作';bulb.innerHTML='<span class="bulb222-inner">'+bulbSvg+'</span>';host.append(bulb);bulb.onclick=()=>open(true);
    layer=document.createElement('section');layer.id='flightGuide222';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-labelledby','flightTitle222');layer.innerHTML='<div class="flight222-scrim" aria-hidden="true"></div><div class="flight222-card"><header class="flight222-header"><small>新师 · 向光 / 自由航拍</small><h2 id="flightTitle222">让想去的地方带路</h2><p>用自己的视角，航拍两座校园。</p></header><div class="flight222-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-13a7 7 0 0 0-14 0c0 7 7 13 7 13z"/><circle cx="12" cy="8" r="2.4"/></svg><div><b>点选建筑 · 自动航点巡航</b><span>点击空中建筑标签，就能自动飞往并进入现场。找不到目的地？打开印记手记选地点。</span></div></div><p class="flight222-manual">想亲自驾驶？这些操作随时可用</p><div class="flight222-grid"></div><div class="flight222-rotate">'+rotateSvg+'<span>横屏，体验更开阔</span></div><footer class="flight222-footer"><div class="flight222-footHint"><span class="flight222-local"></span><br>完成提示后，小灯泡可随时打开帮助。</div><button id="flightGuideStart222" type="button">开始飞行　→</button></footer><div class="flight222-foldbulb" aria-hidden="true">'+bulbSvg+'</div></div>';document.body.append(layer);card=layer.querySelector('.flight222-card');layer.querySelector('#flightGuideStart222').onclick=close;
-   rotate=document.createElement('div');rotate.id='flightRotateHint222';rotate.hidden=true;rotate.setAttribute('role','status');rotate.innerHTML=rotateSvg+'<span>横屏，体验更开阔</span>';document.body.append(rotate);
+   window.viewAdvice267.bind(layer.querySelector('.flight222-rotate'),true);
+   rotate=document.createElement('div');rotate.id='flightRotateHint222';rotate.hidden=true;rotate.setAttribute('role','status');rotate.innerHTML=rotateSvg+'<span>横过手机，视野更开阔</span>';document.body.append(rotate);
  }
  function updateMode(m,replay){layer.dataset.mode=m;layer.querySelector('.flight222-grid').innerHTML=diagrams[m].map(([name,desc,svg])=>'<div class="flight222-cardlet">'+svg+'<b>'+name+'</b><p>'+desc+'</p></div>').join('');layer.querySelector('.flight222-local').textContent=m==='touch'?'自行飞近时，点击现场探索按钮。':'点「接管航拍」亲自飞行，靠近后按 F 进入现场。';layer.querySelector('#flightGuideStart222').textContent=replay?'继续航拍　→':'开始航拍　→'}
  function hideRotate(){if(rotate)rotate.hidden=true;clearTimeout(rotateTimer)}
- function briefRotate(){if(rotationShown||inputMode()!=='touch'||!matchMedia('(orientation:portrait)').matches||opened||recordLive())return;rotationShown=true;rotate.hidden=false;rotateTimer=setTimeout(hideRotate,3800)}
+ function briefRotate(){if(rotationShown||inputMode()!=='touch'||!window.viewAdvice267.portrait()||opened||recordLive())return;rotationShown=true;rotate.hidden=false;rotateTimer=setTimeout(hideRotate,3800)}
  function open(replay=false){
    if(opened||!stickOn||window.boardHold16||menuUp||window.capturePreview215Open?.()||window.storySwitchBusy20?.()||flight||transit||cam16.leg||activeApproach19()||nb15?.isOpen||recordLive())return false;
    setup();if(!layer||!visibleRect(bulb))return false;
@@ -9630,7 +9637,7 @@ const landscapeLight=(()=>{
  }
  window.requestFlightGuide224=()=>{pendingEntry224=true;requestedEntry224++;return true};window.cancelFlightGuide224=()=>{pendingEntry224=false};window.flightOnboarding222Open=()=>opened;window.flightOnboarding222Tick=tick;window.openFlightOnboarding222=open;window.flightOnboarding222Recording=recordLive;window.flightOnboarding222OwnsHints=()=>true;
  window.flightOnboarding222Proof=()=>({open:opened,closing,mode:mode||inputMode(),seen:seen(mode||inputMode()),entryPending:pendingEntry224,entryRequested:requestedEntry224,entryConsumed:consumedEntry224,stored:(()=>{try{return localStorage.getItem(KEY+(mode||inputMode()))==='seen'}catch{return false}})(),bulb:!!visibleRect(bulb),rotate:!!visibleRect(rotate),fold:lastFold,held:held?{position:held.position,quaternion:held.quaternion,yaw:held.yaw,pitch:held.pitch}:null});
- window.addEventListener('keydown',e=>{if(!opened)return;const b=layer.querySelector('#flightGuideStart222');if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();b.focus({preventScroll:true});return}if(e.target===b&&(e.key==='Enter'||e.key===' '))return;e.preventDefault();e.stopImmediatePropagation()},true);
+ window.addEventListener('keydown',e=>{if(!opened)return;const b=layer.querySelector('#flightGuideStart222');if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();const list=Array.from(layer.querySelectorAll('button:not([disabled])')).filter(n=>n.offsetWidth),j=list.indexOf(document.activeElement);(list[(j+(e.shiftKey?-1:1)+list.length)%list.length]||b).focus({preventScroll:true});return}if((e.target===b||e.target.closest?.('#flightTip267 button'))&&(e.key==='Enter'||e.key===' '))return;e.preventDefault();e.stopImmediatePropagation()},true);
  addEventListener('resize',()=>{if(held)held.fov=C.fov;if(!matchMedia('(orientation:portrait)').matches)hideRotate()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hideRotate()});
 })();
 
@@ -11064,7 +11071,7 @@ const birds=mount('bird','鸟类展区 · 林间的栖枝',[8.965,0,2.661],-Math
  d.querySelector('[data-close]').onclick=()=>leave();d.querySelector('[data-skip]').onclick=()=>leave(()=>window.story20?.skip?.());enterBtn.onclick=enterGallery;lobbyBtn.onclick=()=>foyerReturn(()=>{});upBtn.onclick=up;d.querySelector('.ng-dismiss').onclick=resetView;
  for(const n of nav.querySelectorAll('[data-key]'))n.onclick=()=>choose(n.dataset.key);
  save.onclick=()=>{if(wingMode)return collectNote();if(!origin||selected!=='habitat'||!answer||saved)return;window.lightTrail235?.mark({id:'wq_science_a:bei_ni',campus:'W',title:'新疆北鲵生态展区',action:'记录北鲵生态观察',detail:'选择保持溪流清洁与连通、减少人为打扰。'});saved=true;save.disabled=true;save.textContent='已写入探索手记'};
- document.addEventListener('keydown',e=>{if(!origin)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!job)leave();return}if(e.key==='Tab'){let a=[...d.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);if(a.length){let n=a.indexOf(document.activeElement);e.preventDefault();a[(n+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}if(!['Enter',' ','Tab'].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
+ document.addEventListener('keydown',e=>{if(!origin||window.way266?.covered?.())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!job)leave();return}if(e.key==='Tab'){let a=[...d.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);if(a.length){let n=a.indexOf(document.activeElement);e.preventDefault();a[(n+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}if(!['Enter',' ','Tab'].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
  // The gallery owns the full-screen surface. Defer exhibit activation until a real tap,
  // and let a single-pointer drag manipulate the actual rendered camera, not a queued tour.
  let lookGesture=null;
@@ -11098,7 +11105,12 @@ const birds=mount('bird','鸟类展区 · 林间的栖枝',[8.965,0,2.661],-Math
  function frame(now){if(!origin)return false;const dt=last?Math.max(0,Math.min(55,now-last)):16;last=now; if(job){let j=job;j.elapsed+=dt;let u=Math.min(1,j.elapsed/j.duration),t=u*u*(3-2*u)*j.total,i=0;while(i<j.cum.length-2&&j.cum[i+1]<t)i++;const a=(t-j.cum[i])/Math.max(.001,j.cum[i+1]-j.cum[i]);let lt=a;if(j.soft245){const m=j.soft245.stop[i]?0:1,n=j.soft245.stop[i+1]?0:1;lt=(a*a*a-2*a*a+a)*m+(-2*a*a*a+3*a*a)+(a*a*a-a*a)*n}C.position.copy(j.p[i]).lerp(j.p[i+1],lt);if(j.soft245)C.quaternion.copy(j.soft245.from).slerp(j.soft245.to,u*u*(3-2*u));else C.quaternion.copy(j.qs[i]).slerp(j.qs[i+1],lt);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));if(u>=1){job=null;setCam(j.p.at(-1),j.aim);j.done()}}
  if(origin){if(!job&&phase==='gallery'&&nextExhibit){const after=nextExhibit;nextExhibit='';if(after==='overview')resetView();else choose(after)}
  R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);R.render(scene,renderExhibit(dt))}return true}
- return {available:canOpen,open,close:leave,frame,isOpen:()=>!!origin,downToFoyer,returnFromLab,exitLabWindow242,hasStairsLink:()=>!!link&&state===4&&!origin,proof:()=>({open:!!origin,phase,selected,answer,saved,state,wingMode,subView,targets:pointsAt(),view:{key:viewKey,region:regionLens,bounds:projected,manual:manualView},anchor:anchorFlight18?.id||null,origin:origin?.n||null,job:!!job,doorOpen,trace:trace.slice(),local:L(C.position).toArray()})};
+ function back266(){
+   if(job||!origin)return false;
+   if(phase==='foyer')return leave();
+   if(phase==='gallery'){if(selected){resetView();return true}foyerReturn(()=>{});return true}return false
+ }
+ return {available:canOpen,open,close:leave,inMotion:()=>!!job,back266,frame,isOpen:()=>!!origin,downToFoyer,returnFromLab,exitLabWindow242,hasStairsLink:()=>!!link&&state===4&&!origin,proof:()=>({open:!!origin,phase,selected,answer,saved,state,wingMode,subView,targets:pointsAt(),view:{key:viewKey,region:regionLens,bounds:projected,manual:manualView},anchor:anchorFlight18?.id||null,origin:origin?.n||null,job:!!job,doorOpen,trace:trace.slice(),local:L(C.position).toArray()})};
 })();
 
 /* Optional, model-attached discovery cues. Today's reconstructed gate typography
@@ -11239,3 +11251,291 @@ const nameVisual262=(()=>{
  return {proof:()=>({kind,visible:!btn.hidden,...lastProof,hit:!btn.hidden&&btn.contains(document.elementFromPoint(...(lastProof?.label||[0,0])))}),open}
 })();
 window.nameVisual262Proof=()=>nameVisual262.proof();
+// Campus navigation. A physical trip and a visit are distinct from an earned activity.
+window.way266=(()=>{
+ const D=document,B=D.body,$=s=>D.querySelector(s),all=s=>[...D.querySelectorAll(s)];
+ const elmt=(tag,cls,txt)=>{let q=D.createElement(tag);if(cls)q.className=cls;if(txt)q.textContent=txt;return q};
+ const dock=elmt('aside'),back=elmt('button','','上一步'),leave=elmt('button','','离开场馆'),note=el('note19'),banner=elmt('div'),atlas=elmt('dialog'),notice=elmt('div');
+ dock.id='wayDock266';dock.setAttribute('role','navigation');dock.setAttribute('aria-label','参观和导航');
+ back.type=leave.type='button';back.id='wayBack266';leave.id='wayLeave266';note.textContent='手记导航';
+ note.disabled=false;note.title='打开手记 · 选择地点，自动前往';note.setAttribute('aria-label','手记导航，选择地点自动前往');
+ back.title='返回前一页、上一层或上一个地点';leave.title='随时离开当前场馆，保留手记';
+ notice.id='wayToast266';notice.setAttribute('role','status');notice.hidden=true;
+ banner.id='wayHint266';banner.textContent='手记里选地点，可自动飞往两校区';banner.hidden=true;
+ dock.append(back,leave,note,notice,banner);B.append(dock);
+ atlas.id='wayAtlas266';atlas.setAttribute('aria-labelledby','wayCaption266');
+ atlas.innerHTML='<header><div><small>新师 · 向光　 /　行迹手记</small><h2 id="wayCaption266">下一站，去哪儿？</h2></div><button data-shut type="button" aria-label="合上导航，回到刚才的画面">返回 ×</button></header><p class="way-help"></p><div class="way-zones" role="group" aria-label="选择校区"></div><div class="way-grid"></div><div class="way-tail"></div>';
+ B.append(atlas);
+ const seenHints=new Set(),trail=[],pages=[],now=()=>performance.now();
+ let held=null,regionKey='W',oldDialog=null,timer=null,inTick=false,timeHint=0,prior=null,hot=null,opening=false,nextFrame=0,delay=0,jumpTimer=0,waySeen=null,lastActive='',ignoreAt=0,lastA11y=0;
+ const plan=()=>story20?.itinerary266?.(),campus=()=>region(state)==='K'?'K':'W',covered=()=>atlas.open;
+ const places=()=>story20?.seats266?.()||[];
+ const valid=id=>places().some(k=>k.id===id);
+ const title=(id)=>({wq_arts:'大学生活动中心',wq_dorm:'9号学生公寓',kl_dorm231:'昆仑8号公寓',wq_science_a:'科技楼',wq_auditorium:'昆仑讲堂',kl_wenshi_ai:'文史楼',wq_library_archive:'黄文弼图书馆',kl_gate2008:'昆仑老校门',wq_history:'往日旧影',wq_stadium:'温泉田径场',kl_gym:'昆仑体育馆',kl_main509:'教学主楼 · 509',kl_tjb104:'田家炳楼',far_classroom:'远方课堂'}[id]||places().find(v=>v.id===id)?.name||'本站');
+ const moving=()=>!!(transit||flight||cam16.leg||activeApproach19()||field15&&field15.mode!=='at'||window.northGallery238?.inMotion?.()||pendingStoryFree20||hist&&hist.phase!=='hold'||handoff20State);
+ const where=()=>{const item=plan();if(item)return item;
+    let id=anchorFlight18?.id||remoteSite203||field15?.id||({1:'wq_library_archive',2:'wq_library_archive',3:'wq_science_a',4:'wq_science_a',6:'kl_wenshi_ai'})[state];
+    return id&&!stickOn?{id}:null};
+ function same(a,b){return !!a&&!!b&&a.id===b.id&&a.route===b.route&&((a.moment||'')===(b.moment||''))&&(!a.route||a.index===b.index&&!!a.borrow===!!b.borrow)}
+ function arrived(q){
+   if(!q?.id||held||!valid(q.id))return;
+   let entry={...q};delete entry.phase;delete entry.away;
+   if(!same(entry,trail.at(-1)))trail.push(entry);
+   if(trail.length>48)trail.shift();
+   lastActive=entry.id;refresh()
+ }
+ function clear(){
+   trail.length=pages.length=0;held=null;lastActive='';prior=null;
+   if(atlas.open)atlas.close();cancelNotice()
+ }
+ function previous(use=false){
+   const q=where(),list=use?trail:trail.slice();
+   if(!q||q.away||q.phase==='arriving'&&!same(q,list.at(-1)))return list.at(-1)||null;
+   if(same(q,list.at(-1))&&list.length>1){list.pop();return list.at(-1)}
+   if(q.borrow)return {id:q.home};
+   if(q.route&&q.index>0){const slot=story20.stops[q.index-1];if(slot)return {id:slot.id,route:q.route,index:q.index-1,moment:slot.moment||'',home:slot.id}}
+   if(!same(q,list.at(-1)))return list.at(-1)||null;
+   return null
+ }
+ function cancelNotice(){clearTimeout(timer);timer=null;notice.hidden=true;banner.hidden=true}
+ function tell(t,ms=2450){
+   cancelNotice();notice.textContent=t;notice.hidden=false;
+   if(ms)timer=setTimeout(()=>{notice.hidden=true},ms)
+ }
+ function draw(){
+   let q=where(),list=places(),earned=new Set(nb15.earnedKeys?.()||[]),recent=previous();
+   const tabs=atlas.querySelector('.way-zones'),grid=atlas.querySelector('.way-grid'),tail=atlas.querySelector('.way-tail');
+   for(let host of [tabs,grid,tail])host.replaceChildren();
+   const control=(host,label,fn)=>{const b=elmt('button','',label);b.type='button';b.onclick=fn;host.append(b);return b};
+   atlas.querySelector('.way-help').textContent=(q?.route?'选地点自动前往。原路线会留在「'+title(q.home)+'」。':'选地点自动前往，抵达后可继续航拍。')+' 合上导航就回到这里。';
+   for(const [area,z] of [['K','昆仑校区'],['W','温泉校区']]){
+     const rows=list.filter(r=>r.campus===area),n=rows.filter(r=>earned.has(r.id)).length;
+     const b=control(tabs,z+'　'+n+'/'+rows.length,()=>{regionKey=area;draw();atlas.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})});
+     b.dataset.area=area;b.setAttribute('aria-pressed',String(area===regionKey))
+   }
+   for(let v of list.filter(r=>r.campus===regionKey)){
+     const id=v.id,here=q?.id===id&&!q.away&&!moving()&&(!q.route||q.phase==='at');
+     let msg=here?'当前地点':id===q?.home&&q.borrow?'回到主线':id==='far_classroom'?'打开故事':earned.has(id)?'重访 ↗':'自动前往 ↗';
+     const b=control(grid,'',()=>go({id}));b.dataset.to=id;b.disabled=here;
+     b.append(elmt('strong','',title(id)),elmt('span','',msg))
+   }
+   grid.scrollTop=0;
+   if(recent){const b=control(tail,'上一站 · '+title(recent.id),()=>{previous(true);go(recent)});b.dataset.last=''}
+   if(q?.route&&q.borrow&&recent?.id!==q.home)control(tail,'返回原站 · '+title(q.home),()=>go({id:q.home}));
+   if(q?.route&&!q.borrow&&story20.stops[q.index+1]){const j=q.index+1,t=story20.stops[j];control(tail,'下一站 · '+t.name,()=>go({id:t.id,index:j,route:q.route,moment:t.moment||''}))}
+   tail.hidden=!tail.childElementCount
+ }
+ const release=()=>{window.xgActivities?.release?.();if(D.pointerLockElement)try{D.exitPointerLock()}catch{}};
+ function showAtlas(){
+    if(atlas.open)return;
+    cancelNotice();release();prior=D.activeElement;regionKey=campus();draw();atlas.showModal();
+    atlas.querySelector('[data-shut]').focus({preventScroll:true});refresh()
+ }
+ function shut(){if(!atlas.open)return;atlas.close();if(prior?.isConnected)prior.focus({preventScroll:true});prior=null;refresh()}
+ atlas.querySelector('[data-shut]').onclick=shut;
+ atlas.addEventListener('cancel',e=>{e.preventDefault();shut()});
+ atlas.addEventListener('click',e=>{if(e.target===atlas){const a=atlas.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)shut()}});
+ window.addEventListener('keydown',e=>{
+   if(!atlas.open)return;e.stopImmediatePropagation();
+   if(e.key==='Escape'){e.preventDefault();shut()}
+ },true);
+ const modal=()=>!!(D.querySelector('dialog[open]')||nb15.isOpen||window.northGallery238?.isOpen()||window.history23?.isOpen()||journal18.isOpen()||lib18.isOpen()||!hd16.hidden||!el('archive15').hidden||gradArc20?.isOpen()||atPanel||hist||optic.active()||epsOpen);
+ function book(){
+   cancelNotice();release();
+   if(held||modal()||moving()||remoteNav203||plan()?.phase&&plan().phase!=='at'){showAtlas();return}
+   pages.length=0;let q=where();note15(q?.id&&ev15.has(q.id)?q.id:null);refresh()
+ }
+ if(el('wayList266'))el('wayList266').onclick=showAtlas;
+ const sheet=el('v15nb');
+ function rememberPage266(ev){
+   const a=ev.target.closest(ev.type==='change'?'#nb-pick224':'[data-tab],[data-v],[data-key]');
+   if(!a||!nb15.isOpen||a.dataset.key===nb15.getState().key||a.dataset.v===nb15.getState().key)return;
+   const k=nb15.getState().key;if(k&&k!==pages.at(-1))pages.push(k);if(pages.length>22)pages.shift()
+ }
+ sheet.addEventListener('click',rememberPage266,true);sheet.addEventListener('change',rememberPage266,true);
+ function layer(one){
+   const ng=window.northGallery238,q=window.xgActivities;
+   if(atlas.open){shut();return true}
+   if(nb15.isOpen){
+     if(one){
+       const n=sheet.querySelector('.nb-cleanbox:not([hidden]) [data-cancel], .nb-flipnav [data-unflip]:not([hidden])');
+       if(n?.offsetWidth){n.click();return true}
+       if(pages.length&&!sheet.classList.contains('explorer203')){nb15.open(pages.pop());return true}
+     }
+     nb15.close();pages.length=0;return true
+   }
+   if(window.history23?.isOpen()){
+     const b=el('h23prev');if(one&&b&&!b.disabled&&b.offsetWidth)b.click();else window.history23.close();return true
+   }
+   if(q?.active()){if(one)q.back();else q.close();return true}
+   if(ng?.isOpen()){if(one)ng.back266();else ng.close();return true}
+   if(dormBook234.isOpen()){if(one&&dormBook234.proof().index>0)dormBook234.prev();else dormBook234.close();return true}
+   if(lib18.isOpen()){
+     if(one&&!lib18.element.classList.contains('xgGift')&&lib18.page()>0)lib18.element.querySelector('[data-year="'+(lib18.page()-1)+'"]')?.click();
+     else lib18.close();return true
+   }
+   if(scr18.open){if(one&&sciStep23>0)sciShow23(sciStep23-1);else scr18.close();return true}
+   if(journal18.isOpen()){if(one&&journal18.pageAction?.()?.id!=='unfold'&&journal18.fold266?.())return true;journal18.close();return true}
+   if(gymWish20?.isOpen?.()){gymWish20.close();return true}
+   if(gradArc20?.isOpen()){gradArc20.close();return true}
+   if(!hd16.hidden){closeHall16();return true}
+   if(!el('archive15').hidden){el('closeArchive15').click();return true}
+   if(atPanel){el('close').click();return true}
+   if(hist){if(hist.phase==='hold')histClose();return true}
+   if(optic.active()){optic.close();return true}
+   if(epsOpen){ep.close();exitEpilogue(false);return true}
+   if(el('hallBill271')?.open){el('hallBill271').close();return true}
+   if(el('gymGradNote236')?.open){el('gymGradNote236').close();return true}
+   return false
+ }
+
+ function localBack(){
+   if(layer(true))return true;
+   if(grad20?.isOpen()&&aud20?.inside()){
+     const a=grad20.state();
+     if(a.phase==='seat')return aud20.exit();
+     return grad20.back()
+   }
+   if(hallActive20()&&hallPhase20==='inside'){
+     if(!plan()&&hallSeat20!=='select')return aud20.seat('select');
+     return aud20.exit()
+   }
+   if(state===4&&window.northGallery238?.hasStairsLink())return window.northGallery238.downToFoyer();
+   if(phase16()==='inside'&&field15){
+     const id=field15.id,room=q16(id)?.room;
+     if(id==='kl_main509'&&room?.getState?.().page===1){el('scUse16').click();return true}
+     if(id==='kl_gym'&&room?.getState?.()?.moment!=='graduation'&&!el('openSeat203')?.hidden&&openSeat203Show){
+        openSeat203Show=false;renderOpenSeat203();return true
+     }
+     if(id==='kl_gym'&&room?.getState?.()?.moment!=='graduation'&&openSeat203Visible()&&room?.getState?.()?.seat&&!openSeat203Show)return chooseOpenSeat203();
+     doTravel16(false);return true
+   }
+   if(anchorFlight18?.id==='wq_library_archive'&&[1,2].includes(state)){leaveReading19();return true}
+   return false
+ }
+ function finish(msg){
+   held=null;cancelNotice();inTick=false;dirty=true;delay=0;ignoreAt=now()+330;
+   if(msg)tell(msg);refresh();shell19?.refresh?.()
+ }
+ function toSafe(t){
+   const s=snapStory20();
+   if(s.field&&s.fieldMode!=='at'||s.flight||s.trip||s.roomLeg||s.busy)return 'moving';
+   const r=storyPhysicalExit201(s,t?.id||null);
+   if(r==='left'){storyReleaseExterior201();storyRebase201()}
+   return r
+ }
+ function advance(){
+   if(!held||inTick||atlas.open||document.hidden)return;
+   const q=held;
+   if(now()-q.t>68000&&!moving()){finish('已停在原处，可重新选择地点。');return}
+   if(moving()||window.gradStageBusy233?.()||window.boardHold16||menuUp)return;
+   inTick=true;
+   try{
+     if(q.kind==='back'){
+       if(localBack()){finish();return}
+       const to=previous(true);
+       if(to){q.to=to;q.kind='jump';tell('返回 · '+title(to.id),0)}
+       else if(where()&&!where().away){q.kind='exit';tell('正在离开场馆…',0)}
+       else {finish('这里是旅程的起点。');return}
+     }
+     if(layer(false))return;
+     const guided=plan(),here=where();
+     if(!q.prepared){
+       q.prepared=true;
+       if(remoteNav203){q.origin=remoteNav203.id;remoteSite203=remoteSite203||remoteNav203.reached&&remoteNav203.id||remoteNav203.previous||null;remoteNav203=null}
+       if(q.to?.id==='far_classroom'&&!guided){finish();openRemotePreview237();return}
+       if(q.to&&anchorFlight18)window.releaseFlightVisit18();
+       if(q.to&&stickOn)haltStick15()
+     }
+     if(!guided){
+        if(q.to){
+          const to=q.to;finish();
+          if(!freeNotesVisit203(to.id))tell('请选择手记里的另一个地点。');
+          return
+        }
+        if(anchorFlight18){
+          if(hallPhase20==='inside'||phase16()==='inside'){storyLeaveField20(snapStory20());return}
+          if(anchorFlight18.id==='wq_library_archive'&&[1,2].includes(state)){leaveReading19();return}
+          restore18();
+          if(!moving()&&anchorFlight18&&!window.northGallery238?.inMotion?.()&&++q.tries>2){window.releaseFlightVisit18();remoteSite203=q.origin||here?.id||null}
+          return
+        }
+        if(stickOn){finish('已回到自由航拍');return}
+        if(remoteSite203){
+          finish();if(!freeReturn203())tell('可从手记选择下一站。');return
+        }
+        if(!here&&!q.origin&&!dockContext22){finish();return}
+     }
+     const verdict=toSafe(q.to);
+     if(verdict==='left'){
+        const t=q.to;
+        if(guided){
+          if(!story20.place266(t)){finish('已回到室外，打开手记可以换站。');return}
+          finish(!t?'已离开场馆 · 路线和手记都保留着':null)
+        }else{
+          finish();if(!stickOn&&!window.boardHold16)beginStoryFree20(true)
+        }
+     }else if(verdict===false&&++q.tries>=3)finish('已停在原处，可从手记重新导航。')
+   }finally{inTick=false}
+ }
+ function begin(kind,to=null){
+    if(window.boardHold16||menuUp||window.GRAD_END203?.running)return;
+    if(held&&now()-held.t<340)return;
+    release();cancelNotice();
+    if(atlas.open)shut();
+    if(document.activeElement?.matches('textarea,input,select'))document.activeElement.blur();
+    const live=where();
+    held={kind,to,t:now(),prepared:false,origin:live?.id||null,tries:0};
+    const text=to?'准备前往 · '+title(to.id):kind==='back'?'返回上一步':'正在离开场馆';
+    tell(moving()?text+' · 落稳后继续':text,0);delay=0;advance()
+ }
+ function go(dest){
+    if(!dest||!valid(dest.id)){tell('这个地点暂未开放。');return false}
+    begin('jump',dest);return true
+ }
+ function exitHere(){begin('exit')}
+ back.onclick=()=>{if(now()>ignoreAt)begin('back')};
+ leave.onclick=()=>{if(now()>ignoreAt)exitHere()};
+ const sync=(b,v)=>{if(b.disabled!==v)b.disabled=v};
+ function refresh(){
+    if(pages.length&&!nb15.isOpen)pages.length=0;
+    const hidden=!!(menuUp||window.boardHold16||atlas.open||B.classList.contains('openingX')||B.classList.contains('holdingBoard16')||window.capturePreview215Open?.()||window.flightOnboarding222Open?.()||GRAD_END203?.running||pendingStoryFree20||$('dialog[open]#xgContact')||$('#sources:not([hidden])')?.offsetWidth);
+    if(hidden){
+      if(!dock.hidden)dock.hidden=true;
+      if(B.hasAttribute('data-way266'))B.removeAttribute('data-way266');
+      if(dock.parentNode!==B){dock.removeAttribute('popover');B.append(dock);oldDialog=null}
+      return
+    }
+    if(dock.hidden)dock.hidden=false;
+    const modalHost=all('dialog[open]').filter(n=>n!==atlas).at(-1);
+    if(modalHost&&modalHost!==oldDialog){
+       if(dock.hasAttribute('popover')){try{dock.hidePopover()}catch{}dock.removeAttribute('popover')}
+       oldDialog=modalHost;modalHost.append(dock);modalHost.addEventListener('close',refresh,{once:true});
+       if(typeof dock.showPopover==='function'){try{dock.setAttribute('popover','manual');dock.showPopover()}catch{dock.removeAttribute('popover')}}
+    }else if(!modalHost&&dock.parentNode!==B){
+       if(dock.hasAttribute('popover')){try{dock.hidePopover()}catch{}dock.removeAttribute('popover')}
+       B.append(dock);oldDialog=null
+    }
+    const scope=modalHost?.id|| (nb15.isOpen?'notebook':window.history23?.isOpen()?'heritage':window.northGallery238?.isOpen()?'gallery':
+      lib18.isOpen()?'library':!el('archive15').hidden?'archive':!hd16.hidden?'record':epsOpen?'epilogue':hist?'history':optic.active()?'optic':transit?'transit':atPanel?'panel':gradArc20?.isOpen()?'album':'view');
+    if(B.dataset.way266!==scope)B.dataset.way266=scope;
+    const q=where(),travel=!!(moving()||remoteNav203||q?.phase&&q.phase!=='at');
+    const visiting=!!(q&&!q.away||travel||scope!=='view'),exiting=held?.kind==='exit';
+    sync(leave,!visiting||exiting);sync(back,!visiting&&!trail.length||!!held&&held.kind==='back');
+    const v=nb15.isOpen?'地点直达':'手记导航';if(note.textContent!==v)note.textContent=v;
+    const id=q?.route?'guide':'air';
+    if(!held&&scope==='view'&&!travel&&(q||stickOn)&&!seenHints.has(id)&&!D.pointerLockElement){
+      seenHints.add(id);timeHint=now()+5800;banner.hidden=false
+    }
+    if(!banner.hidden&&(timeHint<now()||scope!=='view'||travel||D.pointerLockElement))banner.hidden=true
+ }
+ function spin(t){
+   if(t>=nextFrame){nextFrame=t+(held?54:118);if(held)advance();refresh()}
+   requestAnimationFrame(spin)
+ }
+ document.addEventListener('visibilitychange',()=>{if(held&&!document.hidden)held.t=now()});
+ D.addEventListener('pointerdown',e=>{if(!banner.hidden&&!dock.contains(e.target))banner.hidden=true},true);
+ for(const name of ['pointerdown','touchstart','click','wheel'])dock.addEventListener(name,e=>e.stopPropagation());
+ requestAnimationFrame(spin);
+ return {go,book,exitHere,clear,covered,held:()=>!!held,arrived,canGo:valid,proof:()=>({active:!!B.dataset.way266,scope:B.dataset.way266,held:held?.kind,dest:held?.to?.id,trail:trail.slice(),place:where(),modal:atlas.open})}
+})();
