@@ -2168,7 +2168,7 @@ const mouseFine=matchMedia('(any-pointer:fine)'), take=document.createElement('b
 take.id='takeMousePilot';take.type='button';take.textContent='接管航拍';take.setAttribute('aria-pressed','false');take.title='以鼠标为右摇杆；Esc 释放鼠标';
 sight.id='mousePilotSight';sight.setAttribute('aria-hidden','true');sight.hidden=true;sight.innerHTML='<i></i>';document.body.append(sight);
 style.textContent+='#shell19 #takeMousePilot{font-size:11px;line-height:1.15;min-height:28px;margin-top:4px;padding:4px 9px;border-radius:6px;background:#335741;color:#fff3d8}#mousePilotSight{position:fixed;left:50%;top:50%;width:50px;height:50px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;border:1px solid #fff9;box-shadow:0 0 0 1px #253d3188;pointer-events:none;z-index:1400}#mousePilotSight[hidden]{display:none!important}#mousePilotSight:before,#mousePilotSight i{content:"";display:block;position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:white;box-shadow:0 0 3px #172a1d}#mousePilotSight i{width:8px;height:8px;margin:-4px;background:#f7ce77}body:not(.flyMode) #takeMousePilot{display:none!important}#mousePilotSight[data-back]:after{content:attr(data-back);position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font:12px/1.2 system-ui;white-space:nowrap;color:#fff5dd;background:#2e413be8;border-radius:9px;padding:3px 7px}';
-let pilot='off',epoch=0,rx=0,ry=0,origin=null,pilotRadius=0,deadline=0,dragView=false,touchOwns=false;
+let pilot='off',epoch=0,rx=0,ry=0,origin=null,pilotRadius=0,deadline=0,lockViaPromise=false,dragView=false,touchOwns=false;
 const radius=()=>cl(Math.min(stage.clientWidth,stage.clientHeight)*.16,55,105);
  // Mouse-only response. Preserve the original centre; compress speed smoothly
  // rather than clipping displacement. The mobile/physical stick retains norm().
@@ -2189,18 +2189,22 @@ function modePilot(next){
  take.title=held?'回中悬停；滚轮调云台；按 Esc 释放鼠标':'以鼠标为右摇杆；Esc 释放鼠标';
  sight.hidden=!held||(next==='inline'&&!origin);document.body.classList.toggle('mousePilotHeld',held);
 }
-function dropPilot(){++epoch;clearTimeout(deadline);rx=ry=pilotRadius=0;origin=null;dragView=false;modePilot('off');delete sight.dataset.back;sight.querySelector('i').style.transform='';if(document.pointerLockElement===stage){try{document.exitPointerLock()}catch{}}}
+function dropPilot(){++epoch;clearTimeout(deadline);rx=ry=pilotRadius=0;origin=null;lockViaPromise=false;dragView=false;modePilot('off');delete sight.dataset.back;sight.querySelector('i').style.transform='';if(document.pointerLockElement===stage){try{document.exitPointerLock()}catch{}}}
 function axes(){if(!Number.isFinite(Math.hypot(rx,ry))){clear();return}let r=pilotRadius||radius(),a=mouseAxes(rx,-ry,r);mouse.x=a[0];mouse.y=a[1];if(!mouse.x&&!mouse.y){velocity.x=velocity.z=0}const dist=Math.hypot(rx,ry)/r;if(dist>1.08){const ax=Math.abs(rx),ay=Math.abs(ry),h=ax>.35*ay?(rx>0?'左':'右'):'',v=ay>.35*ax?(ry>0?'上':'下'):'';const back='向'+h+v+'回中 · '+dist.toFixed(1)+' 格';if(sight.dataset.back!==back)sight.dataset.back=back}else if(sight.hasAttribute('data-back'))delete sight.dataset.back;sight.querySelector('i').style.transform='translate('+mouse.x*22+'px,'+(-mouse.y*22)+'px)'}
 function inline(token){if(token!==epoch||pilot!=='pending')return;if(!eligible()){clear();return}clearTimeout(deadline);origin=null;modePilot('inline');take.textContent='移入画面 · Esc 释放';take.title='浏览器未锁定鼠标；移入空白画面设定中心，离开画面即悬停。'}
 function engage(){if(!mouseFine.matches||touchOwns||!eligible())return;if(pilot!=='off'){clear();return}clear();let token=epoch;modePilot('pending');if(!stage.requestPointerLock){inline(token);return}
- try{const p=stage.requestPointerLock();if(p?.catch)p.catch(()=>inline(token));if(pilot==='pending')deadline=setTimeout(()=>inline(token),1400)}catch{inline(token)}}
+ function request(raw){if(token!==epoch||pilot!=='pending')return;lockViaPromise=true;
+  const failed=e=>{if(token!==epoch||pilot!=='pending')return;if(raw&&e?.name==='NotSupportedError'){request(false);return}inline(token)};
+  try{const p=raw?stage.requestPointerLock({unadjustedMovement:true}):stage.requestPointerLock();if(p&&typeof p.then==='function')p.then(()=>{if(token!==epoch||pilot!=='pending')return;if(document.pointerLockElement===stage)acceptLock();else inline(token)},failed);else {lockViaPromise=false;if(document.pointerLockElement===stage&&token===epoch&&pilot==='pending')acceptLock()}}catch(e){failed(e)}}
+ request(true);if(pilot==='pending')deadline=setTimeout(()=>inline(token),1400)}
 listen(take,'click',engage);
 // A convertible is one vehicle, not two summed controllers. Transfer ownership
 // before the first touch/pen reaches the original pad listeners. Two thumbs stay independent.
 listen(document,'pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){touchOwns=true;if(pilot!=='off')clear();if(active)syncPilot()}else if(e.pointerType==='mouse'&&touchOwns){touchOwns=false;if(active)syncPilot()}},true);
 listen(document,'pointermove',e=>{if(touchOwns&&e.pointerType==='mouse'&&left.id===null&&right.id===null&&mouse.id===null){touchOwns=false;if(active)syncPilot()}},true);
-listen(document,'pointerlockchange',()=>{if(document.pointerLockElement===stage){if(pilot!=='pending'||!eligible()){clear();return}clearTimeout(deadline);rx=ry=0;origin=null;pilotRadius=radius();sight.style.left=sight.style.top='50%';modePilot('locked');focusFlightCanvas();axes();}else if(pilot==='locked'){clear()}});
-listen(document,'pointerlockerror',()=>inline(epoch));
+function acceptLock(){if(pilot!=='pending'||!eligible()){clear();return}clearTimeout(deadline);rx=ry=0;origin=null;pilotRadius=radius();sight.style.left=sight.style.top='50%';modePilot('locked');focusFlightCanvas();axes()}
+listen(document,'pointerlockchange',()=>{if(document.pointerLockElement===stage){if(pilot==='locked'&&eligible())return;if(pilot==='pending'&&eligible()&&lockViaPromise)return;acceptLock()}else if(pilot==='locked'){clear()}});
+listen(document,'pointerlockerror',()=>{if(!lockViaPromise)inline(epoch)});
 listen(document,'mousemove',e=>{if(pilot!=='locked'&&pilot!=='inline')return;if(!eligible()){clear();return}if(pilot==='locked'){if(document.pointerLockElement!==stage){clear();return}rx+=e.movementX||0;ry+=e.movementY||0}else{if(e.target!==stage){if(origin)clear();return}if(!origin){focusFlightCanvas();origin=[e.clientX,e.clientY];pilotRadius=radius();sight.style.left=origin[0]+'px';sight.style.top=origin[1]+'px';sight.hidden=false;take.textContent='Esc · 释放鼠标'}rx=e.clientX-origin[0];ry=e.clientY-origin[1]}axes()},true);
 listen(stage,'mouseleave',()=>{if(pilot==='inline'&&origin)clear()});listen(stage,'webglcontextlost',clear);listen(window,'pagehide',clear);
 listen(stage,'pointercancel',e=>{if(e.pointerType==='mouse'&&pilot!=='off')clear()});listen(mouseFine,'change',()=>{if(!mouseFine.matches)clear()});listen(window,'offline',clear);
