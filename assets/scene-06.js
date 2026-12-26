@@ -175,6 +175,8 @@ function makeCampusEnsemble(ctx,output){
     gate:[[0,right,.17,'wood'],[nxt,light,.111,'felt']],
     book:[[0,light,.158,'wood'],[nxt,right,.125,'felt']],
     fly:[[0,a,.108,'felt'],[nxt,warm,.122,'felt'],[nxt+cell,light,.087,'wood']],
+    bars267a:[[0,a,.124,'wood'],[.245,right,.092,'wood'],[.425,light,.14,'wood'],[.734,warm,.10,'wood']],
+    bars267b:[[0,light,.123,'wood'],[.245,b,.094,'wood'],[.425,warm,.127,'wood'],[.734,a,.104,'wood']],
     page:[[0,right,.096,'wood']],zoom:[[0,light,.071,'wood']],
     field:[[0,warm,.139,'wood']],molecular:[[0,g,.126,'wood']],
     lesson:[[0,right,.144,'wood'],[nxt,light,.123,'felt']],

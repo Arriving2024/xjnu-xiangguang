@@ -1217,6 +1217,37 @@ body.xg-arts-open :is(#roomToast16,#music225,.music225,#scene15,#story20Panel,#a
  #xgActivities:not(.xa-hall) header>div{display:none}
  #xgActivities.xa-hall nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+#xgActivities[open] nav,#xgActivities[open].xa-hall nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,1100px);justify-self:center;gap:5px;position:relative;z-index:2}
+#xgActivities[open] nav button{padding:5px 2px;line-height:1.3;font-size:clamp(12px,1.15vw,14px);min-width:0;white-space:nowrap}
+#xgActivities[open] .xa-stick{--joy:clamp(112px,14vw,142px);position:absolute;width:var(--joy);height:var(--joy);left:max(24px,4vw,env(safe-area-inset-left));bottom:max(106px,17vh);pointer-events:auto;z-index:2;touch-action:none;cursor:move;border-radius:50%;user-select:none}
+#xgActivities[open] .xa-dial{display:grid;place-items:center;position:absolute;inset:0;border:1px solid #fff7dbcc;background:radial-gradient(closest-side,#fffbebbf 0%,#f8f0d7b8 80%,#fffdf0d4);box-shadow:0 4px 15px #41351b29,inset 0 0 0 5px #fff8ee55;border-radius:50%}
+#xgActivities[open] .xa-dial::before,#xgActivities[open] .xa-dial::after{content:"";position:absolute;inset:50% 4% auto;height:1px;background:#92755469}
+#xgActivities[open] .xa-dial::after{transform:rotate(90deg)}
+#xgActivities[open] .xa-dial i{z-index:1;border-radius:50%;width:34%;height:34%;background:#486959e0;box-shadow:0 3px 6px #47392133,inset 0 0 0 1px #507665,inset 0 0 0 3px #f7e8b390}
+#xgActivities[open] .xa-pushed .xa-dial i{background:#244e3f}
+#xgActivities .xa-tip{position:absolute;bottom:clamp(140px,22vh,202px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;letter-spacing:.015em;border-radius:22px;padding:6px 14px;color:#fff6dd;background:#254539c7;pointer-events:none;transition:opacity .3s}
+#xgActivities .xa-tip.xa-soft{opacity:0}
+#xgActivities .xa-walk{pointer-events:none} #xgActivities .xa-walk button{pointer-events:auto}
+@media(max-width:830px) and (orientation:portrait){
+ #xgActivities[open] nav,#xgActivities[open].xa-hall nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
+ #xgActivities[open] nav button{min-height:36px}
+ #xgActivities[open] .xa-stick{left:20px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 182px)}
+ #xgActivities .xa-tip{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 208px);left:unset;right:4%;max-width:calc(90% - 153px);white-space:normal;line-height:1.6;transform:none;font-size:12px}
+ #xgActivities[open]:not(.xa-hall) .xa-article{max-height:38dvh}
+}
+@media(max-width:845px) and (orientation:landscape){
+ #xgActivities[open] nav,#xgActivities[open].xa-hall nav{gap:3px}
+ #xgActivities[open] nav button{font-size:clamp(10px,1.65vw,12px)}
+}
+@media(max-height:505px) and (orientation:landscape){
+ #xgActivities[open] .xa-stick{--joy:clamp(84px,26vh,111px);left:max(12px,3vw,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px)}
+ #xgActivities[open] .xa-walk{gap:4px} #xgActivities[open] .xa-walk button{padding:4px 11px;min-height:34px}
+ #xgActivities .xa-tip{font-size:12px;bottom:110px}
+}
+@media(max-width:555px) and (orientation:landscape){
+ #xgActivities[open] nav,#xgActivities[open].xa-hall nav{overflow-x:auto;display:flex;scrollbar-width:thin}
+ #xgActivities[open] nav button{flex:0 0 64px}
+}
 #board16 [hidden]#xgCupEntry,#board16[data-mode=start] #xgCupEntry{display:none}
 #board16 .xgDock #xgCupEntry{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:40px;background:transparent;padding:0;margin:0;border:0;letter-spacing:0;white-space:nowrap;width:auto;min-width:0;color:var(--brass);cursor:pointer;font:400 13px/1.4 "Microsoft YaHei",system-ui,sans-serif}
 #board16:not([data-mode=start]) .xgDock{container-type:inline-size;container-name:xcFoot}
@@ -1608,7 +1639,7 @@ function mapImg(area,collection,sel,seals,wide){
  let metres=sc*100>118?50:sc*100<25?250:100;let len=metres*sc;o+='<g fill="#3c513e" stroke="#3c513e"><rect x="21" y="213" width="'+len.toFixed(1)+'" height="2"/><path d="M21 208v8 M'+(21+len).toFixed(1)+' 208v8"/><text x="21" y="205" stroke="none" font-family="Arial" font-size="10">'+metres+' m</text><g transform="translate(506 15)"><path d="M0 7l-5 15 5-3 5 3z" fill="#50664f"/><text x="0" y="4" text-anchor="middle" stroke="none" font-family="Arial" font-weight="bold" font-size="10">N</text></g></g></svg>';return o;}
 function makeCard(mode,art=false){const p=(art?[['#b16e58','#8a9671','#d0ab66','#78928a'],['#718a9b','#96a8a1','#d9c7a2','#75866c'],['#aa6856','#e3bd7c','#c8a4a0','#65766c']]:[['#a65a43','#d2aa6e','#355d54'],['#809b80','#4c6659','#e0c687'],['#4f6c81','#9b806b','#e9dcc0']])[mode]||['#9d684d','#a3ac8b','#36574a'];return '<svg class="nb-card-art" viewBox="0 0 240 72" preserveAspectRatio="xMidYMid slice" role="img" aria-label="自选色彩图形小卡"><rect width="240" height="72" fill="#ede7cc"/><circle cx="152" cy="28" r="17" fill="'+p[1]+'"/><path d="M0 57Q46 22 100 46T241 29V72H0Z" fill="'+p[0]+'"/><path d="M0 70Q27 56 58 59T136 56Q190 32 240 48V72H0Z" fill="'+p[2]+'"/>'+(art&&p[3]?'<path d="M0 48Q38 30 103 47T240 31" fill="none" stroke="'+p[3]+'" stroke-width="3"/>':'')+'</svg>'}
 const story16={kl_dorm231:'老校区的第一张书桌，也会成为同学一起学习、相互鼓励的地方。',wq_stadium:'坐在蓝色看台上，回想2026级新生第一次认识这里。翻开那天的照片，把这一幕留在手记里。',wq_dorm:'第一次住进校园，先把书和日常小物放好。以后，一张桌旁会留下许多普通而珍贵的日子。',wq_qixue:'看一看黑板与墙上的叶片。先比较，再试着把自己的观察变成一个同桌可以共同验证的问题。',
- wq_arts:'从《心象》里的共同创作，到工作坊里的彩窗，再到一份改过的简历。沿着天窗下的长廊走走，点开展品，看看六场校园活动的现场。',
+ wq_arts:'从《心象》里的共同创作，到工作坊里的彩窗，再到一份改过的简历。沿着天窗下的长廊走走，点开展品，看看九个互动展位的现场。',
  wq_auditorium:'2026年6月10日，学校毕业典礼在温泉校区昆仑讲堂设现场。沿着讲堂里的座位望向舞台，再把这一天收入手记。',
  kl_main509:'2023年6月29日，195名青年教师来到509研修。在六天研修中，培训与学科研讨围绕教学问题展开。翻开手记，看看教师如何通过再学习改善学生的课堂。',
  kl_tjb104:'2022年6月7日，赵新元副教授以路由交换技术与应用为主题开展观摩课；田家炳楼104的分组操作与文史楼议课厅的同步观摩形成呼应。试着完成一条网络拓扑连线。',
@@ -2110,7 +2141,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
   const k=String(key??'').toLowerCase();const id=(k==='activity'||k==='art'||/活动中心|艺术展|心象/.test(k))?'activity':(k==='smartclass'||k==='classroom'||/田家炳|智慧课堂|同步观摩/.test(k))?'smartClass':null;if(!id)throw Error('Unknown V16 room key: '+key);const V=T.Vector3,PI=Math.PI;
   const b=facade.basis||{},dir=(facade.dir||b.out)?.clone?.()||new V(0,0,1);dir.y=0;dir.normalize();const origin=(facade.doorMid||facade.doorOut||facade.position)?.clone?.();if(!origin)throw Error('V16 room needs doorMid world position');
   origin.y=Number.isFinite(facade.floorY)?facade.floorY:Number.isFinite(facade.groundY)?facade.groundY:facade.doorMidIsGround?origin.y:origin.y-1.65;
-  const G=new T.Group();G.name=id==='activity'?'大学生活动中心 · 六场校园活动':'田家炳楼 · 智慧教室同步观摩';parent.add(G);parent.updateMatrixWorld(true);G.position.copy(parent.worldToLocal(origin.clone()));const q=new T.Quaternion().setFromAxisAngle(new V(0,1,0),Math.atan2(dir.x,dir.z)),inv=parent.getWorldQuaternion(new T.Quaternion()).invert();G.quaternion.copy(inv.multiply(q));
+  const G=new T.Group();G.name=id==='activity'?'大学生活动中心 · 九个互动展位':'田家炳楼 · 智慧教室同步观摩';parent.add(G);parent.updateMatrixWorld(true);G.position.copy(parent.worldToLocal(origin.clone()));const q=new T.Quaternion().setFromAxisAngle(new V(0,1,0),Math.atan2(dir.x,dir.z)),inv=parent.getWorldQuaternion(new T.Quaternion()).invert();G.quaternion.copy(inv.multiply(q));
   const W=id==='activity'?62.72:Math.min(11.5,Math.max(7.2,Number(facade.interiorWidth??11.2))),D=id==='activity'?33.68:Math.min(13,Math.max(7.8,Number(facade.interiorDepth??11.2))),H=id==='activity'?9.888:Math.min(4.9,Math.max(3.2,Number(facade.interiorHeight??4.35)));
   const X=W/2,Z=-D/2,F=.035,targets=[];
   let seed=829;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),M=(c,rough=.86,extra={})=>new T.MeshStandardMaterial({color:c,roughness:rough,...extra}),matWall=M(id==='activity'?0xe1d5bb:0xd4d3c0),matFloor=M(id==='activity'?0xbba98d:0x7c8176),matWood=M(id==='activity'?0xa17b54:0x8a694c),matPaper=M(0xeee6cf),matDark=M(0x41524b),matMetal=M(0xa17e4b,.46,{metalness:.35}),matLight=M(0xffe9c6,.65,{emissive:0xffd9a0,emissiveIntensity:.5});
@@ -2132,15 +2163,15 @@ window.makeV16Rooms=function(T,parent,facade,key){
   for(let j=0;j<3;j++){let z=-D*(.22+j*.27);if(id!=='activity')box(0,H-.16,z,W*.68,.075,.24,matLight);let light=new T.PointLight(id==='activity'?0xffe5bd:0xdef3f0,id==='activity'?94:36,Math.max(8,W),2);if(id==='activity')light.position.set((j-1)*12.868,H+1.363,-19.477);else light.position.set(0,H-.68,z);G.add(light)}
   let feedback=null,reset=()=>{},traceUV=()=>false,sourceLabel='',interact=()=>false,look;
   if(id==='activity'){
-    sourceLabel='大学生活动中心 · 六场校园活动';
+    sourceLabel='大学生活动中心 · 九个互动展位';
     // Gallery axis: visitors first see three warm-lit wall compositions and a sculptural centerpiece.
         const palettes=[[0xb16e58,0x8a9671,0xd0ab66,0x78928a],[0x718a9b,0x96a8a1,0xd9c7a2,0x75866c],[0xaa6856,0xe3bd7c,0xc8a4a0,0x65766c]];
     const flowers=palettes[0].map(c=>M(c,.78,{side:T.DoubleSide}));
-    const artZ=-26.646,artX=-4.586;let stand=cyl(artX,.339,artZ,.97,.389,matPaper);cyl(artX,.574,artZ,.83,.08,matMetal);let sculpt=new T.Group();sculpt.scale.setScalar(.76);sculpt.position.set(artX,.57,artZ);G.add(sculpt);
+    const artZ=-24.6,artX=0;let stand=cyl(artX,.339,artZ,.97,.389,matPaper);cyl(artX,.574,artZ,.83,.08,matMetal);let sculpt=new T.Group();sculpt.scale.setScalar(.76);sculpt.position.set(artX,.57,artZ);G.add(sculpt);
     function curvedRibbon(radius,height,angle,w,twist){let positions=[],indices=[],steps=45,cols=8;for(let i=0;i<=steps;i++){let t=i/steps,theta=angle+twist*t,rr=radius*(.40+.60*Math.sin(t*PI*.76)),cy=height*t;for(let j=0;j<=cols;j++){let u=j/cols-.5,rad=rr+u*w*Math.cos(theta/2);positions.push(Math.cos(theta)*rad,cy+u*w*Math.sin(t*PI)*.28,Math.sin(theta)*rad)}}for(let i=0;i<steps;i++)for(let j=0;j<cols;j++){let a=i*(cols+1)+j,b=a+cols+1;indices.push(a,b,a+1,a+1,b,b+1)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();return geo}
     for(let i=0;i<12;i++){let o=mesh(curvedRibbon(.98+i%3*.14,1.92+i%4*.22,i*PI/6,.52+i%2*.13,1.7+i%3*.18),flowers[i%4],0,0,0,sculpt);o.userData={v16Room:id,action:'palette-cycle'};targets.push(o)}
     // Separate three actual selectable ceramic colour swatches; not cards floating in screen.
-    sculpt.position.y+=.047;let artHit=new T.Mesh(new T.CylinderGeometry(1.06,1.06,2.36,20),new T.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));artHit.position.y=1.18;artHit.userData={v16Room:id,action:'palette-cycle'};sculpt.add(artHit);targets.push(artHit);let sx=-4.323,sz=-25.067;box(sx,.48,sz,1.94,.96,.88,matWood);box(sx,.99,sz,2.0,.08,.93,matPaper);
+    sculpt.position.y+=.047;let artHit=new T.Mesh(new T.CylinderGeometry(1.06,1.06,2.36,20),new T.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));artHit.position.y=1.18;artHit.userData={v16Room:id,action:'palette-cycle'};sculpt.add(artHit);targets.push(artHit);let sx=artX,sz=artZ+1.57;box(sx,.48,sz,1.94,.96,.88,matWood);box(sx,.99,sz,2.0,.08,.93,matPaper);
     palettes.forEach((pal,i)=>{let x=sx-.63+i*.63;let o=cyl(x,1.09,sz,.235,.15,M(pal[0]));o.userData={v16Room:id,action:'palette',index:i};targets.push(o);for(let j=0;j<3;j++)box(x-.145+j*.145,1.175,sz,.13,.026,.14,M(pal[j+1]))});
     let c2=textCard('共绘心光','点陶片，给纸雕留一组色彩','每个人都可以有不同表达');plane(1.72,.45,c2,sx,.58,sz+.47);
     // A single hall for six moments. The paper sculpture and its three ceramic swatches remain in the centre.
@@ -2200,7 +2231,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     for(const s of [-1,1]){
        tile(qdeco,s*(X-.233),H-.208,-D*.526,.155,.169,D-.92,matWood);
        tile(qdeco,s*(X-.35),H-.229,-D*.526,.031,.043,D-.951,linen);
-       tile(qdeco,s*2.10,.105,-D*.51,.049,.009,D*.918,mahogany);
+       tile(qdeco,0,.105,-16.48+s*2.55,53.8,.009,.049,mahogany);
        for(let j=0;j<5;j++)tile(qdeco,s*(X-.25),H*.48,-1.743-j*4.516,.191,H-.197,.247,matWood);
     }
         for(let j=0;j<123;j++)tile(qdeco,(j-61)*.50,floorZ,-D*.52,.014,.003,D-.93,matWood);
@@ -2246,8 +2277,8 @@ window.makeV16Rooms=function(T,parent,facade,key){
        tile(a,0,8.775,.105,3.228,.718,.073,matPaper)
      }
      const x=6.001*s;
-     for(let z of [-3.9,-15.538,-27.24]){
-       const o=veil(qdeco,s*10.661,0,z,0);
+     for(let z of [-4.4,-15.7,-27.7]){
+       const o=veil(qdeco,s*28.63,0,z,0);
        disk(o,0,.527,0,.452,.859,matWood);disk(o,0,.983,0,.512,.113,mahogany);
        disk(o,0,1.033,0,.443,.031,matDark);
        for(let j=0;j<13;j++){
@@ -2258,7 +2289,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
        ellipse(o,.17,.114,0,.811,.56,shadow)
      }
      tile(qdeco,0,5.549,-D+.278,W-.52,.195,.395,matWood);
-     for(let zz of [-7.782,-16.786,-25.86]){tile(qdeco,s*2.156,.124,zz,.038,.014,8.917,brass)}
+     for(let xx of [-18,-9,0,9,18])tile(qdeco,xx,.124,-16.48+s*2.65,8.989,.014,.034,brass);
    }
    for(let j=-13;j<=13;j++){
       let x=j*2.287;tile(qdeco,x,7.53,-D+.216,1.918,3.193,.086,matWood);
@@ -2278,7 +2309,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
       }
       ellipse(b,.057,.016,.103,1.622,.543,shadow)
    };
-   for(let s of [-1,1]){chairs(s*8.393,-13.131,-PI*s/2);chairs(s*9.189,-22.94,-PI*s/2)}
+   for(let s of [-1,1]){chairs(s*25.3,-10.46,-PI*s/2);chairs(s*25.3,-22.4,-PI*s/2)}
    const carpet=basic(0xcaa777);
    const island=(key,x,z,width,size,angle,name,blurb,tint)=>{
      const a=veil(qdeco,x,0,z,angle),w=width,h=size;
@@ -2293,17 +2324,21 @@ window.makeV16Rooms=function(T,parent,facade,key){
      touch(m,key);
      tile(p,0,3.881,0,w-.071,.116,.362,matWood);tile(p,0,3.792,.191,w-.634,.043,.06,sunspot)
    };
-   island('craft',-6.583,-9.483,4.27,3.475,.831,'一　彩窗','艺术实践工作坊',moss);
-   island('service',6.583,-9.483,4.328,3.475,-.831,'二　第二课堂','一份课外的成绩单',tileRed);
-   island('exchange',-6.573,-18.358,4.598,3.51,.972,'三　蓝白之间','两校学子的手艺',cool);
-   island('resume',6.573,-18.358,4.503,3.537,-.972,'四　面对面改简历','把做过的事写清楚',moss);
-   island('heart',-4.514,-26.363,5.02,3.943,.239,'五　共绘心光','《心象》主题展',tileRed);
-   island('jobs',4.514,-26.363,5.04,3.943,-.239,'六　校园招聘','见面时，想问些什么？',cool);
+   const plan267={"fan":[-19,-8.3,2.77,4.52,3.6],"craft":[-8.1,-8.3,1.72,4.44,3.64],"service":[8.1,-8.3,-1.72,4.5,3.64],"journey":[19,-8.3,-2.77,4.52,3.6],"exchange":[-19,-24.6,0.27,4.64,3.66],"rhythm":[-9.5,-24.6,0.145,4.51,3.64],"heart":[0,-24.6,0,5.26,4.47],"resume":[9.5,-24.6,-0.145,4.57,3.64],"jobs":[19,-24.6,-0.27,5.06,3.93]},standAt267=k=>here(k,...plan267[k].slice(0,3));
+   island("fan",-19,-8.3,4.52,3.6,2.77,"一　折扇试色","工作坊里的漆扇",tileRed);
+   island("craft",-8.1,-8.3,4.44,3.64,1.72,"二　彩窗","艺术实践工作坊",moss);
+   island("service",8.1,-8.3,4.5,3.64,-1.72,"三　第二课堂","一份课外的成绩单",tileRed);
+   island("journey",19,-8.3,4.52,3.6,-2.77,"四　结对研学","陪一位小伙伴逛大学",moss);
+   island("exchange",-19,-24.6,4.64,3.66,0.27,"五　蓝白之间","两校学子的手艺",cool);
+   island("rhythm",-9.5,-24.6,4.51,3.64,0.145,"六　听见心情","音乐与舞动",tileRed);
+   island("heart",0,-24.6,5.26,4.47,0,"七　共绘心光","《心象》主题展",moss);
+   island("resume",9.5,-24.6,4.57,3.64,-0.145,"八　改一份简历","把做过的事写清楚",tileRed);
+   island("jobs",19,-24.6,5.06,3.93,-0.27,"九　校园招聘","见面时，想问些什么？",cool);
     ellipse(fittings,artX+.09,.147,artZ+.12,1.284,1.06,shadow);ellipse(fittings,sx+.08,.147,sz+.03,1.39,.662,shadow);
     const heartG=here('heart',artX,artZ,0);
     const track=mesh(new T.TorusGeometry(1.095,.023,8,64),edge,0,.127,0,heartG);track.rotation.x=PI/2;
     const badge=label(heartG,'共绘心光','《心象》主题展',1.245,.298,1.025);props.heart=badge;
-    const paperArt=here('craft',-6.583,-9.483,.831);bench(paperArt,2.964,1.41);
+    const paperArt=standAt267('craft');bench(paperArt,2.964,1.41);
     label(paperArt,'手艺体验','艺术实践工作坊 · 2024',1.788,.51,.727);
     let jewelMaterials=[];
     for(let i=0;i<3;i++){
@@ -2331,7 +2366,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     }
     turns.craft=lit=>{for(const m of jewelMaterials)m.emissiveIntensity=lit?1.3:.23};
     // A folded indigo fabric sample hangs under its own weight from the display rail.
-    const dye=here('exchange',-6.573,-18.358,.972);bench(dye,3.117,1.19);
+    const dye=standAt267('exchange');bench(dye,3.117,1.19);
     label(dye,'两校联展','新师大与新疆和田学院 · 2026',1.89,.504,.613);
     for(let k of [-1,1])tile(dye,k*1.171,1.875,-.226,.082,1.944,.092,mahogany);
     tile(dye,0,2.817,-.226,2.636,.067,.092,wheat);
@@ -2356,7 +2391,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
     touch(mesh(pg,dyeMat,0,1.922,-.13,dye),'exchange',true);
     for(let j of [-1,0,1])tile(dye,j*.794,2.809,-.12,.056,.143,.125,matMetal);
     turns.exchange=t=>{dyeMat.map=dyeMaps[+t];dyeMat.needsUpdate=true};
-    const svc=here('service',6.583,-9.483,-.831);
+    const svc=standAt267('service');
     // Two easels stand where the paired plaques were unveiled.
     const boards=[];
     for(let j of [-1,1]){
@@ -2372,7 +2407,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
       ellipse(o,0,.013,-.056,.731,.395,shadow)
     }
     turns.service=t=>{for(let o of boards){let a=o.userData.plates;a[0].visible=!t;a[1].visible=t}props.service=boards[1].userData.plates[+t]};
-    const resume=here('resume',6.573,-18.358,-.972);bench(resume,2.928,1.182);
+    const resume=standAt267('resume');bench(resume,2.928,1.182);
     label(resume,'简历点评','把一段经历写清楚 · 2026',1.93,.505,.616);
     tile(resume,0,1.613,-.194,1.133,1.33,.089,mahogany);
     const reportA=pageSheet('我的经历','#70423b',['校园活动','参与了校园展览','负责一些宣传工作','','这段经历中，','我具体做了什么？']);
@@ -2386,7 +2421,7 @@ window.makeV16Rooms=function(T,parent,facade,key){
         pen.rotation.z=.064*(1.5-i);
       }
     }
-    const jobs=here('jobs',4.514,-26.363,-.239);
+    const jobs=standAt267('jobs');
     framed(jobs,3.827,2.294,1.589,-.175);
     const qs=pageSheet('校园招聘','#325d54',['笃创空间','面对面了解岗位','','如果走到展台前，','你最想问什么？']);
     const tips=pageSheet('我想了解','#93483c',['工作内容','一天通常做些什么？','','成长机会','刚入职时，','会有哪些学习机会？']);
@@ -2401,10 +2436,105 @@ window.makeV16Rooms=function(T,parent,facade,key){
     for(const o of [paperArt,dye,svc,resume,jobs])o.position.y=.047;
     turns.heart=()=>use(idx+1,true);
     props.heart=badge;
-    G.xgExhibition={cases,archive,fittings,turns,props};
+    // Three tactile works: hand-folded autumn fan, a child's campus circuit, a resonating sculpture.
+    const fan267=standAt267('fan'),map267=standAt267('journey'),notes267=standAt267('rhythm');
+    for(const item of [fan267,map267,notes267]){item.position.y=.047;bench(item,3.08,1.3)}
+    const ribs267=[],leaf267=[],ribbon267=[];
+    {
+      const holder=veil(fan267,0,1.074,-.07,0);
+      tile(fan267,0,.977,-.06,.526,.104,.343,mahogany);
+      const layers=[M(0x457970),M(0x649585),M(0x82ad99),M(0x92b8a0),M(0xc87449),M(0xdf9956),M(0xe7ac61),M(0xecc885)];
+      for(const m of layers)m.side=T.DoubleSide;
+      const p=(a,r,s)=>[Math.sin(a)*r,Math.cos(a)*r,s*.053];
+      for(let i=0;i<20;i++){
+        const u=(i-10)*.118,v=u+.118,s=i%2?1:-1;
+        const quad=(a,b,c,d,mat,thick=0)=>{
+          const geom=new T.BufferGeometry(),pts=[a,b,c,a,c,d].flat();
+          geom.setAttribute('position',new T.Float32BufferAttribute(pts,3));geom.computeVertexNormals();mat.side=T.DoubleSide;
+          return mesh(geom,mat,0,0,thick,holder)
+        };
+        const leaf=quad(p(u,.406,s),p(u,1.417,s),p(v,1.417,-s),p(v,.406,-s),layers[i%4]);leaf267.push(leaf);
+        touch(leaf,'fan',i===10);const y=.88+.189*Math.sin(i*.447);
+        ribbon267.push(quad(p(u,y,s),p(u,y+.18,s),p(v,y+.18,-s),p(v,y,-s),pale,.006));
+        quad(p(u,1.368,s),p(u,1.416,s),p(v,1.416,-s),p(v,1.368,-s),wheat,.007);
+        const end=p(u,1.421,s);ribs267.push(strip(holder,0,0,end[0],end[1],.061,.015,matWood))
+      }
+      strip(holder,0,0,1.319,.531,.061,.031,matWood);soft(holder,0,.046,.103,.089,.089,.035,wheat);
+      label(fan267,'一扇秋色','点击扇面试色',1.84,.532,.673);
+      turns.fan=warm=>{leaf267.forEach((o,i)=>o.material=layers[i%4+(warm?4:0)]);ribbon267.forEach((o,i)=>o.material=warm?(i%3===0?brick:mahogany):pale)}
+    }
+    {
+      const card=veil(map267,0,1.768,-.198,0);
+      tile(card,0,0,0,2.815,1.648,.121,mahogany);
+      touch(tile(card,0,0,.074,2.705,1.547,.075,matPaper),'journey',true);
+      const path=(pts,m)=>{let g=veil(card,0,0,.159,0);
+        for(let i=1;i<pts.length;i++)strip(g,...pts[i-1],...pts[i],0,.047,m);
+        for(let [x,y] of pts)soft(g,x,y,.017,.058,.058,.034,m);return g};
+      const goal=(x,y,s)=>{const a=veil(card,x,y,.133,0);
+        tile(a,0,0,.018,.573,.221,.114,s?brick:green);
+        if(s){for(let i=-2;i<=2;i++)tile(a,i*.102,.01,.083,.057,.136,.024,pale);tile(a,0,.151,0,.629,.045,.212,indigo)}
+        else{tile(a,0,.014,.085,.416,.115,.033,moss);tile(a,0,.014,.105,.019,.119,.023,pale)}
+      };
+      goal(.812,.421,true);goal(.812,-.338,false);
+      const roadA=path([[-1.019,-.15],[-.584,-.15],[-.584,.275],[-.15,.275],[-.15,.412],[.416,.412]],brick);
+      const roadB=path([[-1.019,-.15],[-.584,-.15],[-.584,-.445],[.217,-.445],[.217,-.338],[.416,-.338]],indigo);
+      for(let j of [-1,1]){tile(card,-.844,.373*j,.119,.407,.107,.01,stone)}
+      for(let [x,y] of [[-.292,.558],[-.053,-.111],[.327,.113],[.619,.086],[-1.126,.147]])soft(card,x,y,.153,.081,.097,.056,moss);
+      const change=label(map267,'选择一条路线','从大活出发',2.12,.535,.67);
+      const ch=[change.material.map,textCard('图书馆','在高窗下翻一本书','','#915038','#fff0cd'),textCard('体育馆','去球场上跑一圈','','#335780','#fff0cd')];
+      for(let n=1;n<=2;n++){drawCard20(ch[n],2.12,2.12*.239);const t=new T.CanvasTexture(ch[n]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;ch[n]=t}
+      roadA.visible=roadB.visible=false;
+      turns.journey=k=>{roadA.visible=k;roadB.visible=!k;change.material.map=ch[k?1:2];change.material.needsUpdate=true}
+    }
+    const bars267=[],tone267=[moss,cool,green,brick,mahogany,wheat],tint267=basic(0xffda7c);
+    let strikeTime267=-1,answer267=false;
+    {
+      for(const s of [-1,1])tile(notes267,s*1.28,1.703,-.21,.071,1.557,.215,mahogany);
+      tile(notes267,0,2.486,-.215,2.713,.078,.218,brass);
+      for(let i=0;i<8;i++){
+        const x=(i-3.5)*.305,l=1.19-.086*i;
+        const bar=veil(notes267,x,2.302,-.196,0);
+        for(const s of [-1,1])strip(bar,s*.066,.165,s*.055,-.087,.016,.014,mahogany);
+        const b=touch(tile(bar,0,-l/2-.057,.049,.244,l,.104,tone267[i%6]),'rhythm',i===4);
+        tile(bar,0,-l+.033,.109,.231,.031,.01,wheat);bars267.push([bar,b,b.material]);
+      }
+      for(const s of [-1,1]){
+        strip(notes267,s*.617,.961,s*.109,.961,.327,.034,mahogany);
+        soft(notes267,s*.617,.987,.327,.073,.073,.071,brick)
+      }
+      label(notes267,'听见心情','敲响木片，看看它怎么摆动',2.203,.5,.674);
+      turns.rhythm=k=>{answer267=k;strikeTime267=performance.now()}
+    }
+    function animate267(now,reduce){
+      if(strikeTime267<0)return false;
+      const dt=Math.max(0,now-strikeTime267),seq=answer267?[1,4,6,3]:[5,2,4,0];
+      for(const [i,[g,b,mat]] of bars267.entries()){
+        const hit=seq.indexOf(i),t=hit>=0?(dt-[0,245,425,734][hit])*.001:-1;
+        b.material=t>=0&&t<.245?tint267:mat;
+        g.rotation.x=reduce||t<0||t>1?0:Math.sin(t*17.41)*.258*Math.pow(1-t,2)
+      }
+      if(dt>1770)strikeTime267=-1;
+      return true
+    }
+    // Select the entire object in the aisle, including its physical support.
+    for(const [k,obj] of Object.entries(cases)){
+      obj.traverse(n=>{if(n.isMesh&&!n.userData?.action&&n.material!==shadow)touch(n,k)})
+    }
+    // The entry side of each screen has its own small identification plaque.
+    for(const [i,[key,[x,z,rot,width]]] of Object.entries(plan267).entries()){
+      const back=veil(qdeco,x,0,z,rot),panel267=veil(back,0,0,-1.519,PI);
+      const caption=['一扇秋色','工作坊的彩窗','第二课堂','结对研学','蓝白之间','听见心情','共绘心光','改一份简历','校园招聘'][i];
+      tile(panel267,0,1.791,.012,width-.549,2.911,.049,matPaper);
+      for(const s of [-1,1]){
+        tile(panel267,0,1.757+s*1.19,.067,width-.951,.028,.026,brass);
+        tile(panel267,s*(width/2-.488),1.757,.067,.028,2.397,.026,brass)
+      }
+      touch(plane(width-1.27,.809,textCard(caption,'走近展品  ·  '+String(i+1).padStart(2,'0'),'',i%2?'#834833':'#285548','#ffedc5'),0,1.875,.098,panel267),key);
+    }
+    G.xgExhibition={cases,archive,fittings,turns,props,plan:plan267,animate267};
     let idx=0,paletteChanges=0;const use=(i,chosen=false)=>{let next=(i+palettes.length)%palettes.length;if(next!==idx||chosen)paletteChanges++;idx=next;flowers.forEach((m,j)=>m.color.setHex(palettes[idx][j]));return idx;};
     interact=h=>{let a=h?.object?.userData||h?.userData;if(!a||a.v16Room!==id)return false;if(a.action==='palette')use(a.index,true);else use(idx+1,true);return {changed:true,palette:idx}};
-    reset=()=>use(0);feedback=()=>({palette:idx,paletteChanges,explored:G.xgExhibition?.explored||false});look=new V(0,4.37,-15.33);
+    reset=()=>use(0);feedback=()=>({palette:idx,paletteChanges,explored:G.xgExhibition?.explored||false});look=new V(0,4.78,-19.1);
   }else{
     sourceLabel='田家炳楼 · 2022智慧教室观摩课 · 网络拓扑体验';
     // Two independent mounted diagram displays aligned across an actual classroom wall.
@@ -2974,7 +3104,7 @@ window.makeV16RoomGuide=function(T,r,f,P,A0,enter,finalAim){
    return blend(a,[outYaw,0],smo((dist+1.8)/1.15));
   }
   const fromView=enter?entryView(P):exitView(P),startTurn=Math.max(Math.abs(wrap(fromView[0]-initial[0])),Math.abs(fromView[1]-initial[1])),
-   pre=enter?cl(.055+startTurn/Math.PI*.13,.055,.16):cl(.09+startTurn/Math.PI*.16,.09,.25),post=enter?.18:0,
+   pre=enter?cl(.055+startTurn/Math.PI*.13,.055,.16):cl(.078+startTurn/Math.PI*.46,.078,.53),post=enter?.18:0,
    endPos=originalPath.getPoint(1),endBefore=enter?entryView(endPos,1):exitView(endPos),endAfter=enter?angles(finalAim.clone().sub(endPos)):[outYaw,0];
   // The outer engine already eases its clock. Use a smooth monotonic timing map
   // in real time; reserve deliberate window crossing and interior descent time.
@@ -2986,18 +3116,28 @@ window.makeV16RoomGuide=function(T,r,f,P,A0,enter,finalAim){
     if(!before&&depth<=1.10)before=t;if(!after&&depth<=-.75)after=t;if(dist<best){best=dist;hoverAt=t}
    }
    if(before>0&&after>before&&hoverAt>after&&hoverAt<1){
-    const x=[0,pre,.37,.49,.70,.82,1],y=[0,0,before,after,hoverAt,1,1],sl=x.slice(0,-1).map((v,i)=>(y[i+1]-y[i])/(x[i+1]-v)),m=x.map((v,i)=>i===0||i===x.length-1?0:(sl[i-1]>0&&sl[i]>0?2/(1/sl[i-1]+1/sl[i]):0));
+    const x=[0,pre,.37,.49,.715,.987,1],y=[0,0,before,after,hoverAt,1,1],sl=x.slice(0,-1).map((v,i)=>(y[i+1]-y[i])/(x[i+1]-v)),m=x.map((v,i)=>i===0||i===x.length-1?0:(sl[i-1]>0&&sl[i]>0?2/(1/sl[i-1]+1/sl[i]):0));
     clockOf=inverseSmooth;
     remap=u=>{let t=clockOf(cl(u)),i=0;while(i<x.length-2&&t>x[i+1])i++;let span=x[i+1]-x[i],z=cl((t-x[i])/span),a=z*z,b=a*z;return cl((2*b-3*a+1)*y[i]+(b-2*a+z)*span*m[i]+(-2*b+3*a)*y[i+1]+(b-a)*span*m[i+1])};
    }
+  }
+  if(!enter){
+    clockOf=inverseSmooth;
+    remap=u=>smo((clockOf(cl(u))-pre)/(1-pre));
   }
   g.cp={paced202:true,getPoint(u){return originalPath.getPoint(remap(cl(u)))}};
   g.ca={paced202:true,getPoint(u){
    if(u<=0)return A0.clone();if(u>=1&&enter)return finalAim.clone();
    const p=g.cp.getPoint(u),clock=clockOf(u);let a;
    if(clock<pre)a=blend(initial,fromView,smo(clock/pre));
-   else if(post&&clock>1-post)a=blend(endBefore,endAfter,smo((clock-(1-post))/post));
-   else a=enter?entryView(p,clock):exitView(p);
+   else if(!enter)a=exitView(p);
+   else if(clock<.47)a=entryView(p,clock);
+   else{
+     // One unwrapped heading toward the desk. The lens is already rising on final descent.
+     const yaw=entryYaw+wrap(endAfter[0]-entryYaw)*smo((clock-.47)/.345);
+     const tilt=-77*RAD*smo((clock-.48)/.215),level=smo((clock-.751)/.213);
+     a=[yaw,tilt+(endAfter[1]-tilt)*level];
+   }
    return stable(p,a[0],cl(a[1],-77*RAD,30*RAD));
   }};
   d.lastPath=Array.from({length:161},(_,i)=>g.cp.getPoint(i/160).toArray());d.lastDirection=enter?'in':'out';
@@ -3012,7 +3152,8 @@ window.makeV16RoomGuide=function(T,r,f,P,A0,enter,finalAim){
   return g;
  }
  const out=(f.dir||f.basis?.out).clone();out.y=0;out.normalize();const inward=q=>q.clone().addScaledVector(out,-8);
- const pp=enter?[P,r.approach.clone(),r.door.clone(),r.inner.clone(),r.focus.clone()]:[P,r.inner.clone(),r.door.clone(),r.approach.clone(),f.facadeEye.clone()];
+ const porch=r.approach.clone().setY(f.facadeEye.y*.53+r.door.y*.47);
+ const pp=enter?[P,porch,r.door.clone(),r.inner.clone(),r.focus.clone()]:[P,r.inner.clone(),r.door.clone(),porch,f.facadeEye.clone()];
  const aa=enter?[A0,inward(pp[1]),inward(pp[2]),r.look.clone(),finalAim.clone()]:[A0,inward(pp[1]),inward(pp[2]),inward(pp[3]),f.facadeLook.clone()];
  if(!enter&&['training509','gym2024'].includes(r.key)){let axis=P.clone().addScaledVector(f.basis.right,-P.clone().sub(f.ground).dot(f.basis.right));if(axis.distanceTo(P)>.1){pp.splice(1,0,axis);aa.splice(1,0,inward(axis));}}
  return path(T,pp,aa,{corner:.16,weight:.82,minPitch:-.65,maxPitch:.55});
@@ -5252,7 +5393,7 @@ const BASE_STOPS203=[
  {id:'wq_auditorium',campus:'W',name:'昆仑讲堂',tease:'坐进礼堂，留下自己的毕业心愿。'},
  {id:'far_classroom',campus:'W',name:'远方课堂',tease:'教育尾声：从第一师范到今天的实习支教，把笔递给下一位学生，让所学在更远的课堂继续。'}
 ];
-/* dorm-route207 *//* route-graduation203 */const GATE203={id:"kl_gate2008",campus:"K",name:"老校门 · 百年师范",tease:"抬头看，校名是谁题写的？门前的旧照又记录了谁的求学故事？"};const STADIUM231={id:"wq_stadium",campus:"W",name:"温泉田径场 · 开学典礼",tease:"在看台遇见温泉开学第一天。"};const DORM231={id:"kl_dorm231",campus:"K",name:"8号公寓 · 老校区的房间",tease:"校园的第一张书桌，也是朋友们共同成长的起点。",optional231:true};const ROUTES203={"kunlun":{"n":"昆仑 · 教育传承","d":"从百年师范的来路，走向下一堂课。","line":"开学 · 校园生活 · 百年师范 · 教师研修 · 议课 · 智慧观摩 · 毕业","st":[["kl_gym","从昆仑的开学第一天出发，给未来的自己留一句话。"],["kl_dorm231","校园的第一张书桌，也是朋友们共同成长的起点。"],["kl_gate2008","抬头看门上的校名，找找题字的人；再看旧照与旧课堂，回望师范教育的来路。"],["kl_main509","走进509研修室，理解教师也在不断学习。"],["kl_wenshi_ai","走进文史楼议课厅，从一场研讨体会如何把新问题讲清楚。"],["kl_tjb104","在智慧观摩课堂完成拓扑连线，让不同课堂里的知识彼此照亮；把这一笔传下去。"],["kl_gym","回到同一座体育馆，把2026年的开学与2024年的毕业放在一起，看两届学生在这里交接。","graduation"]]},"wenquan":{"n":"温泉 · 青春成长","d":"从新校园的开学第一天，走到毕业。","line":"开学 · 迁校 · 宿舍 · 上课 · 阅读 · 科研 · 艺术 · 毕业","st":[["wq_stadium","坐上田径场的看台，翻开2026级新生开学的现场影像，开始温泉一程。"],["wq_history","由往日旧影回望2014年的迁校记忆，理解新校园如何打开更广阔的学习空间。"],["wq_dorm","在9号学生公寓安顿新生活，打开行李，为明天做好准备。"],["wq_qixue","从学生公寓出发，走进日常的一堂课，记下今天真正想弄明白的问题。"],["wq_library_archive","课后走进黄文弼图书馆，从考察手记中体会求知与学术传承。"],["wq_science_a","从微观观察到科研接力，看看生命科学如何用证据守护生命。"],["wq_arts","从一扇彩窗到一张简历，逛逛六场校园活动。"],["wq_auditorium","坐进昆仑讲堂，回望《红流》的先辈故事，写下毕业寄语，把这份光带走。"]]},"student":{"n":"青春成长","d":"从求学的来路，走向毕业后的担当。","line":"开学 · 百年师范 · 宿舍 · 上课 · 阅读 · 实验 · 艺术活动 · 毕业","st":[["kl_gym","开学第一天，给未来的自己留一句话。"],["kl_gate2008","从校名的题写者开始，再沿着第一师范的一截铅笔和一张地图，回望今天求学机会的来路。"],["wq_dorm","跨过两座校园，走进9号学生公寓，把生活安顿下来。"],["wq_qixue","从宿舍出发，坐进齐学楼的一堂日常课，留一条今天的课堂记录。"],["wq_library_archive","课后去黄文弼图书馆。把刚才没有想明白的问题，带进阅览室。"],["wq_science_a","从阅览室到实验室，把求真的方法变成守护生命的行动。看看两代科研团队怎样接力。"],["wq_arts","下课以后，到展厅为今天选一组颜色。"],["wq_auditorium","在温泉昆仑讲堂回望《红流》的舞台与先辈故事，再写下自己的毕业寄语，把这份教育的光带走。"]]},"teacher":{"n":"教育传承","d":"从百年师范的旧课堂，走到另一块黑板。","line":"百年师范 · 教师研修 · 议课厅 · 智慧观摩 · 薪火红流 · 远方课堂","st":[["kl_gate2008","门上的校名由谁题写？先找这段来路，再翻看2008年旧照与第一师范的旧课堂。"],["kl_main509","翻开509的研修手记，看看老师也在学什么。"],["kl_wenshi_ai","翻开议课厅的现场摘页：一位教师怎样把一个新问题讲清楚？"],["kl_tjb104","跟随2022年观摩课，完成网络拓扑连线，看看小组实践如何同步呈现在另一间教室。"],["wq_auditorium","来到温泉昆仑讲堂，回望2024年《红流》首演和迪化师范的先辈故事，再把知识传向远方课堂。"],["far_classroom","把刚才课堂中的探索精神带到更远的课堂。"]]},"campus":{"n":"校园求知","d":"追着一张旧照，收一册校园手记。","line":"往日旧影 · 馆前书页 · 显微观察 · 校园艺术","st":[["wq_history","先对准旧照片里的地平线，找一处至今认得出的地方。"],["wq_library_archive","读一读馆名里的三个字：黄文弼。再把一段考察出处夹进手记。"],["wq_science_a","借一枚透镜换个尺度，从一颗囊泡的去向，走向新疆北鲵的科研保护。"],["wq_arts","回到人的尺度，用展厅里的颜色做一张属于你的校园印象。"]]}};
+/* dorm-route207 *//* route-graduation203 */const GATE203={id:"kl_gate2008",campus:"K",name:"老校门 · 百年师范",tease:"抬头看，校名是谁题写的？门前的旧照又记录了谁的求学故事？"};const STADIUM231={id:"wq_stadium",campus:"W",name:"温泉田径场 · 开学典礼",tease:"在看台遇见温泉开学第一天。"};const DORM231={id:"kl_dorm231",campus:"K",name:"8号公寓 · 老校区的房间",tease:"校园的第一张书桌，也是朋友们共同成长的起点。",optional231:true};const ROUTES203={"kunlun":{"n":"昆仑 · 教育传承","d":"从百年师范的来路，走向下一堂课。","line":"开学 · 校园生活 · 百年师范 · 教师研修 · 议课 · 智慧观摩 · 毕业","st":[["kl_gym","从昆仑的开学第一天出发，给未来的自己留一句话。"],["kl_dorm231","校园的第一张书桌，也是朋友们共同成长的起点。"],["kl_gate2008","抬头看门上的校名，找找题字的人；再看旧照与旧课堂，回望师范教育的来路。"],["kl_main509","走进509研修室，理解教师也在不断学习。"],["kl_wenshi_ai","走进文史楼议课厅，从一场研讨体会如何把新问题讲清楚。"],["kl_tjb104","在智慧观摩课堂完成拓扑连线，让不同课堂里的知识彼此照亮；把这一笔传下去。"],["kl_gym","回到同一座体育馆，把2026年的开学与2024年的毕业放在一起，看两届学生在这里交接。","graduation"]]},"wenquan":{"n":"温泉 · 青春成长","d":"从新校园的开学第一天，走到毕业。","line":"开学 · 迁校 · 宿舍 · 上课 · 阅读 · 科研 · 艺术 · 毕业","st":[["wq_stadium","坐上田径场的看台，翻开2026级新生开学的现场影像，开始温泉一程。"],["wq_history","由往日旧影回望2014年的迁校记忆，理解新校园如何打开更广阔的学习空间。"],["wq_dorm","在9号学生公寓安顿新生活，打开行李，为明天做好准备。"],["wq_qixue","从学生公寓出发，走进日常的一堂课，记下今天真正想弄明白的问题。"],["wq_library_archive","课后走进黄文弼图书馆，从考察手记中体会求知与学术传承。"],["wq_science_a","从微观观察到科研接力，看看生命科学如何用证据守护生命。"],["wq_arts","从一扇彩窗到一张简历，逛逛九个互动展位。"],["wq_auditorium","坐进昆仑讲堂，回望《红流》的先辈故事，写下毕业寄语，把这份光带走。"]]},"student":{"n":"青春成长","d":"从求学的来路，走向毕业后的担当。","line":"开学 · 百年师范 · 宿舍 · 上课 · 阅读 · 实验 · 艺术活动 · 毕业","st":[["kl_gym","开学第一天，给未来的自己留一句话。"],["kl_gate2008","从校名的题写者开始，再沿着第一师范的一截铅笔和一张地图，回望今天求学机会的来路。"],["wq_dorm","跨过两座校园，走进9号学生公寓，把生活安顿下来。"],["wq_qixue","从宿舍出发，坐进齐学楼的一堂日常课，留一条今天的课堂记录。"],["wq_library_archive","课后去黄文弼图书馆。把刚才没有想明白的问题，带进阅览室。"],["wq_science_a","从阅览室到实验室，把求真的方法变成守护生命的行动。看看两代科研团队怎样接力。"],["wq_arts","逛逛天光下的九个展位，选一组属于今天的颜色。"],["wq_auditorium","在温泉昆仑讲堂回望《红流》的舞台与先辈故事，再写下自己的毕业寄语，把这份教育的光带走。"]]},"teacher":{"n":"教育传承","d":"从百年师范的旧课堂，走到另一块黑板。","line":"百年师范 · 教师研修 · 议课厅 · 智慧观摩 · 薪火红流 · 远方课堂","st":[["kl_gate2008","门上的校名由谁题写？先找这段来路，再翻看2008年旧照与第一师范的旧课堂。"],["kl_main509","翻开509的研修手记，看看老师也在学什么。"],["kl_wenshi_ai","翻开议课厅的现场摘页：一位教师怎样把一个新问题讲清楚？"],["kl_tjb104","跟随2022年观摩课，完成网络拓扑连线，看看小组实践如何同步呈现在另一间教室。"],["wq_auditorium","来到温泉昆仑讲堂，回望2024年《红流》首演和迪化师范的先辈故事，再把知识传向远方课堂。"],["far_classroom","把刚才课堂中的探索精神带到更远的课堂。"]]},"campus":{"n":"校园求知","d":"追着一张旧照，收一册校园手记。","line":"往日旧影 · 馆前书页 · 显微观察 · 校园艺术","st":[["wq_history","先对准旧照片里的地平线，找一处至今认得出的地方。"],["wq_library_archive","读一读馆名里的三个字：黄文弼。再把一段考察出处夹进手记。"],["wq_science_a","借一枚透镜换个尺度，从一颗囊泡的去向，走向新疆北鲵的科研保护。"],["wq_arts","回到人的尺度，用展厅里的颜色做一张属于你的校园印象。"]]}};
 ROUTES203.relay={
  n:'一笔相传',d:'从一笔校名出发，留一个问题给远方的同学。',line:'老校门 · 图书馆 · 北鲵馆 · 远方课堂',
  st:[['kl_gate2008','2002年，谁为学校写下了这六个字？沿金色边线，读一读门前的故事。'],
@@ -5323,7 +5464,7 @@ for(const [k,t] of [['K','昆仑校区'],['W','温泉校区']]){const b=document
    if(id==='kl_gate2008'&&!seen('heritage23')&&!g.history23?.proof().visited.kl_firstnormal23)return ['heritage23','走进百年师范记忆','storyHeritage23'];
    if(id==='kl_gym'||id==='kl_main509'){if(!s.indoor&&has('scInto16'))return ['enter','走进现场','scInto16'];if(s.indoor&&id==='kl_gym'){if(stop().moment==='graduation'){if(!s.roomEvidence?.gradReady)return ['gradReady','前往授位台','scUse16'];if(!s.roomEvidence?.gradTassel)return ['gradTassel','拨穗 · 毕业','scUse16'];if(!s.roomEvidence?.gradNote&&!seen('gradNote'))return ['gradNote','写下毕业寄语（选填）','scReset16'];return null}if(has('scUse16')&&!seen('seat')&&!g.openingSeatConfirmed203?.())return ['seat','选择一处座席','scUse16'];if(has('scReset16')&&!seen('wish'))return ['wish','写下入学愿望','scReset16'];}if(s.indoor&&id==='kl_main509'&&has('scUse16')&&!seen('read'))return ['read','翻阅研修手记','scUse16'];if(!seen('record')&&has('scAct15'))return ['record','查看这一站的印记','scAct15'];}
    else if(id==='kl_wenshi_ai'){if(!seen('record'))return ['record','翻开议课厅的现场摘页','stay15'];}
-   else if(id==='kl_tjb104'||id==='wq_arts'){if(!s.indoor&&has('scInto16'))return ['enter',id==='wq_arts'?'走进展厅':'走进智慧课堂','scInto16'];if(s.indoor&&!seen('activity')&&has('scUse16'))return ['activity',id==='wq_arts'?'逛六场活动':'完成拓扑连线','scUse16'];if(!seen('record')&&has('scAct15'))return ['record',id==='wq_arts'&&s.indoor?'做一张配色卡':'查看现场印记','scAct15'];}
+   else if(id==='kl_tjb104'||id==='wq_arts'){if(!s.indoor&&has('scInto16'))return ['enter',id==='wq_arts'?'走进展厅':'走进智慧课堂','scInto16'];if(s.indoor&&!seen('activity')&&has('scUse16'))return ['activity',id==='wq_arts'?'逛九个展位':'完成拓扑连线','scUse16'];if(!seen('record')&&has('scAct15'))return ['record',id==='wq_arts'&&s.indoor?'做一张配色卡':'查看现场印记','scAct15'];}
    else if(id==='wq_history'&&!seen('history'))return ['history','往日旧影 · 回望2014','archiveAction'];
    else if(id==='wq_library_archive'){if(s.field===id)return ['reading','走进阅览室','scNext15'];if(s.state===1&&!g.libraryEvidence235?.proof()?.completed)return ['book','整理桌上的考察手记','stay15'];}
    else if(id==='wq_science_a'){if(s.state===3&&!seen('northGallery238')&&g.northGallery238?.available())return ['northGallery238','进入科技楼 · 一楼','storyNorthGallery238'];if(s.state===3)return null;if(s.state===4&&!seen('optic'))return ['optic','进入显微镜观察','storyOptic'];if(s.state===4&&!g.scienceRelaySeen23)return ['scienceRelay','翻开科研观察册 · 守护生命','storyScienceRelay'];}
@@ -5372,7 +5513,17 @@ for(const [k,t] of [['K','昆仑校区'],['W','温泉校区']]){const b=document
  function start(){if(finished||phase==='idle')g.postcard205?.start(route203);if(finished){index=0;used.clear();completeCampus203.clear();routePositions236.clear();campusChoice203=false;pendingCampus203=null;journeyCrossed203=false;finished=false;phase='idle'}if(active&&!paused)return true;active=true;paused=false;phase='arriving';last=0;miss=0;render();return true;}
  function stopStory(){paused=true;active=false;root.hidden=true;return true;}
  function tick(now=performance.now()){if(!active||paused||finished)return;let s=snap();if(s.stickOn||s.armed){stopStory();return}if(s.board||s.menuUp)return;actualRoomDone233(s);render(s);if(phase==='at'){const id=stop().id;if(id==='kl_gate2008'&&s.modal==='archive')used.add(stamp('archive'));if(id==='kl_wenshi_ai'&&s.modal==='paper')used.add(stamp('record'));if(route203==='relay'&&id==='wq_library_archive'&&s.modal==='library'&&document.getElementById('libraryName262')?.open)used.add(stamp('gift'));if(id==='wq_library_archive'&&g.libraryEvidence235?.proof()?.completed)used.add(stamp('book'));if(id==='wq_history'&&s.hist)used.add(stamp('history'));if(id==='wq_science_a'&&s.optics)used.add(stamp('optic'));if(id==='wq_auditorium'&&s.hall==='inside')used.add(stamp('ceremony'));if(id==='far_classroom'&&s.epilogue)used.add(stamp('far'));}if(busy(s)){wasMotion202=true;return}if(wasMotion202){wasMotion202=false;last=0}if(phase==='at')return;if(now-last<420)return;last=now;
-  if(phase==='arriving'){let r=arrive(stop(),s,borrow203?.stage==='visit'||directResume203);if(r==='arrived'){seenExplore203.add(stop().id);g.postcard205?.arrive(journeyCrossed203?'full':route203,stop().id);directResume203=false;if(borrow203)detourLog203.push({type:'at',id:stop().id,index});phase='at';miss=0;render(s)}else if(r===false){if(++miss===3)report?.('无法继续这段导览，请尝试回正视角。');if(miss>6){phase='blocked';render(s)}}else miss=0;}
+  if(phase==='arriving'){let r=arrive(stop(),s,borrow203?.stage==='visit'||directResume203);if(r==='arrived'){
+ const followThrough265=!borrow203&&!directResume203&&(route203==='kunlun'||route203==='wenquan');
+ seenExplore203.add(stop().id);g.postcard205?.arrive(journeyCrossed203?'full':route203,stop().id);directResume203=false;if(borrow203)detourLog203.push({type:'at',id:stop().id,index});phase='at';miss=0;
+ if(followThrough265){
+   const next=primary203(s),key=next?.[0];
+   if((key==='enter'||key==='reading'||key==='northGallery238'||key==='ceremony')&&g.walkInside265?.(stop().id,key)){
+     if(key==='northGallery238')used.add(stamp(key));
+     render(snap());return
+   }
+ }
+ render(s)}else if(r===false){if(++miss===3)report?.('无法继续这段导览，请尝试回正视角。');if(miss>6){phase='blocked';render(s)}}else miss=0;}
   else if(phase==='leaving'){let r=leave(stop(),s,!!borrow203);if(r==='left'){if(pendingCampus203){const next=pendingCampus203,i=pendingCampusIndex236??0;pendingCampusIndex236=null;carryCampus236(next,i,false);return}if(borrow203?.stage==='exit-main'){borrow203.stage='visit';phase='arriving';last=miss=0;render(s);return}if(borrow203?.stage==='visit'&&earnExplore203().has(borrow203.target.id))completedExploreSet203().add(borrow203.target.id);if(borrow203?.nextTarget){borrow203.target=borrow203.nextTarget;borrow203.nextTarget=null;phase='arriving';last=miss=0;render(s);return}if(borrow203?.continueMain){const to=STOPS[index+1];detourLog203.push({type:'continue-main',from:stop().id,to:to.id,index});borrow203=null;index++;directResume203=true;phase='arriving';last=miss=0;render(s);return}if(borrow203?.returnOrigin){detourLog203.push({type:'return-origin',from:stop().id,to:STOPS[index].id,index});borrow203=null;directResume203=true;phase='arriving';last=miss=0;render(s);return}if(borrow203){detourLog203.push({type:'continue',from:stop().id,to:STOPS[index+1]?.id||'end',index});borrow203=null;directResume203=true}if(index>=STOPS.length-1||stopAfterGraduation203){finished=true;phase='done';finish(route203,stop().id);root.hidden=true;}else{index=nextMainIndex203();phase='arriving';last=0;miss=0;}render(s)}else if(r===false){if(++miss===3)report?.('请先从当前房间出来，再继续。');if(miss>6){phase='blockedLeave';render(s)}}else miss=0;}
   if(phase==='at'){const id=stop().id;if(id==='kl_gate2008'&&s.modal==='archive')used.add(stamp('archive'));if(id==='kl_wenshi_ai'&&s.modal==='paper')used.add(stamp('record'));if(route203==='relay'&&id==='wq_library_archive'&&s.modal==='library'&&document.getElementById('libraryName262')?.open)used.add(stamp('gift'));if(id==='wq_library_archive'&&g.libraryEvidence235?.proof()?.completed)used.add(stamp('book'));if(id==='wq_history'&&s.hist)used.add(stamp('history'));if(id==='wq_science_a'&&s.optics)used.add(stamp('optic'));if(id==='wq_auditorium'&&s.hall==='inside')used.add(stamp('ceremony'));if(id==='far_classroom'&&s.epilogue)used.add(stamp('far'));}previous=s;
  }
@@ -5619,7 +5770,7 @@ function setup(){if(el)return;const board=$('#board16'),host=board?.querySelecto
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
 window.postcard205={start,arrive,sample,board,mark,history,proof,close,recordGymMoment,captureNow:captureActual253,chosenMemories:selected253,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
-})();</script><script type="module" src="./assets/scene-05.js?r=5ef4e2a76fbe"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
+})();</script><script type="module" src="./assets/scene-05.js?r=c7579e32e56f"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
 (()=>{const panel=document.getElementById("still"),retry=document.getElementById("retry");let legacy=false,previous=null,blocked=new Set();function visibleFrame(){try{return !window.frameElement||getComputedStyle(window.frameElement).opacity!=="0"}catch{return true}}function protect(){for(const e of document.body.children){if(e===panel||["SCRIPT","STYLE","LINK","TEMPLATE"].includes(e.tagName)||e.inert)continue;e.inert=true;blocked.add(e)}}function sync(){if(!panel.hidden){if(!visibleFrame())return;if(panel.open||legacy)return;previous=document.activeElement;try{panel.showModal();return}catch{}legacy=true;document.body.classList.add("xgNoDialog");protect();retry.focus();return}if(panel.open){panel.close();return}if(legacy){legacy=false;document.body.classList.remove("xgNoDialog");for(const e of blocked)e.inert=false;blocked.clear();if(previous?.isConnected)previous.focus({preventScroll:true});previous=null}}for(const phase of ["keydown","keyup"]){window.addEventListener(phase,e=>{if(!panel.hidden&&(panel.open||legacy)&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation()}},true)}panel.addEventListener("cancel",e=>e.preventDefault());panel.addEventListener("close",()=>{if(!panel.hidden)sync()});new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["hidden"]});new MutationObserver(()=>{if(legacy)protect()}).observe(document.body,{childList:true});})();
 function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=async e=>{const b=e.currentTarget;if(window.xgStartupError==='required-script'){b.disabled=true;document.getElementById('stillDetail').textContent='正在重新获取校园素材…';const ok=await window.xgRetryStartupAssets();b.disabled=false;if(!ok){window.xgShowRequiredFailure();return}}location.reload()};window.xgShowRequiredFailure();// A stalled initial download may finish after the advisory timeout. Undo only
 // the fallback this timer displayed; a failed or still-lost renderer keeps it.
@@ -5671,7 +5822,7 @@ function perform(){
 function queue(){if(!pending){pending=true;requestAnimationFrame(perform)}}
 function init(){if(!document.body)return;const mo=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.target===document.body||ids.includes(r.target.id)||['archive15','v15nb','hallDoc16','sources','head'].includes(r.target.id)))queue()});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','aria-hidden']});document.addEventListener('click',()=>queueMicrotask(perform),true);document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')queueMicrotask(perform)},true);addEventListener('resize',queue);addEventListener('orientationchange',queue);addEventListener('pageshow',queue);if(window.visualViewport)window.visualViewport.addEventListener('resize',queue);window.tc17Layout=perform;window.tc17Proof=()=>({last,visible:ids.map($).filter(visible).filter(x=>x.dataset.top17==='1').map(n=>{let r=n.getBoundingClientRect();return{id:n.id,rect:[r.left,r.top,r.width,r.height],hit:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('button,[id]')?.id}})});queue()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();</script><script async id="music225-engine" src="./assets/scene-06.js?r=0c9985f0619f"></script><!-- V23 historical memories; documented narrative, original illustrations, no imagined photographs. -->
+})();</script><script async id="music225-engine" src="./assets/scene-06.js?r=769208918f18"></script><!-- V23 historical memories; documented narrative, original illustrations, no imagined photographs. -->
 <style id="history23-style">
 #history23[hidden]{display:none!important}
 #history23{position:fixed;inset:0;z-index:2147482990;display:grid;place-items:center;background:#172e29df;backdrop-filter:blur(5px);color:#403c32;padding:clamp(8px,2.5vw,28px);padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-y;font-family:system-ui,"Microsoft YaHei",sans-serif}

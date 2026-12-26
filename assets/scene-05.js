@@ -617,9 +617,26 @@ function wenLens16(src,dst,kind,pp,cp,ca,first,final){
 
 
 
+// From the lectern already on the upper landing, slide to the open centre aisle.
+// Stay level through the arch. Real camera height 5.40 passes the verified lintel.
+function libraryGlide265(start,initial,dest,aim){
+ const a=L.worldToLocal(start.clone()),b=L.worldToLocal(dest.clone());
+ if(Math.abs(a.x)>5.8||Math.abs(a.z-8.52)>1.73)return null;
+ const forward=wp(L,0,5.4,-4).sub(wp(L,0,5.4,0)).normalize(),q0=initial.clone();
+ const q1=gaze263(start,start.clone().add(forward),true);
+ const q2=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(dest,aim,V(0,1,0)));
+ return u=>{
+   const cross=sstep(.06,.495,u),walk=sstep(.285,1,u);
+   const x=a.x*(1-cross)+b.x*walk, z=a.z+(b.z-a.z)*walk;
+   const y=a.y+(5.40-a.y)*sstep(.12,.55,u)+(b.y-5.4)*sstep(.855,1,u);
+   const p=wp(L,x,y,z);
+   const q=u<.5?blendGaze263(q0,q1,sstep(.02,.41,u)):blendGaze263(q1,q2,sstep(.76,1,u));
+   return u>=1?[dest,aim]:[p,p.clone().addScaledVector(V(0,0,-1).applyQuaternion(q),10)]
+ }
+}
 function go(next,kind='chapter'){if(state===3&&next===4&&kind!=='reset')return window.northGallery238?.open();if(state===4&&next===3&&window.northGallery238?.hasStairsLink())return window.northGallery238.exitLabWindow242();if(next<0||next>=states.length)return;if(kind==='reset'&&next===state&&indoor16.active){indoor16.reset(state);setText(state,false);refresh();return}indoor16.exit();let p=C.position.clone(),a=target.clone(),[dest,aim]=CP(next);if(flight)flight=null;let pp=[],aa=[],time=2.8,g16=null; hideTransportInfo();
 if(kind==='reset'){time=1.05;pp=[p,p.clone().lerp(dest,.56).add(V(0,[0,1,3].includes(state)?3:.07,0)),dest];aa=[a,aim]}
-else if(next===1&&state===0&&window.v15DoorApproach){window.v15DoorApproach=false;time=3.5;pp=[p,room.outside,room.entry,room.pass,dest];aa=[a,room.entry,room.pass,aim]}
+else if(next===1&&state===0&&window.v15DoorApproach){window.v15DoorApproach=false;time=3.98;pp=[p,wp(L,0,5.45,8.3),room.pass,dest];aa=[a,room.pass,room.insideAim,aim]}
 else if(next===1 && state===0){time=6.5;pp=[p,plus(p,0,Math.max(12,105-p.y),0),wp(L,22,67,95),wp(L,4,22,38),room.outside,room.entry,room.pass,dest];aa=[a,wp(L,0,18,-6),door,room.entry,room.pass,room.insideAim,aim]}
 else if(next===2 && state===1){time=2.1;pp=[p,p.clone().lerp(dest,.6).add(V(0,.12,0)),dest];aa=[a,aim]}
 else if(next===3 && state===2){time=8.0;let rr=campusRoads.trajectory;pp=[p,...room.exitWay,wp(L,-16,31,24),wp(L,-61,56,-2),rr[4].clone().setY(62),rr[7].clone().setY(57),rr[10].clone().setY(41),wp(A,-9,24,51),dest];aa=[a,room.entry,room.outside,wp(L,-3,16,-23),wp(A,0,17,0),wp(A,0,14,0),aim]}
@@ -632,7 +649,14 @@ pp=[p,wp(A,x-3,y+4,z+15),wp(A,x+.24,y+.12,z+3.5),wp(A,x,y,z+.5),wp(A,x,y,z-.68),
 else if(next===3 && state===4){time=3.3;const [x,y,z]=detail.local.scienceWindow;pp=[p,wp(A,x,y,z-.5),wp(A,x,y,z+.5),wp(A,x+.75,y+.5,z+6),dest];aa=[a,wp(A,x,y,z-1.7),scienceTarget,aim]}
 else if(next===0||next===1||next===2){time=state===4?6:4.4;let way=state===4?[scienceTarget.clone(),wp(A,10,8,25),wp(A,8,43,51)]:[];if(next===2){pp=[p,wp(A,-1,45,55),wp(L,-65,55,-14),wp(L,6,24,26),wp(book,.5,3,3),dest];aa=[a,wp(A,0,12,0),wp(L,0,20,-7),bookW,aim]}else if(state===2&&next===1){pp=[p,wp(book,.5,3,3),wp(L,4,15,22),dest];aa=[a,bookW,aim]}else{pp=[p,...way,p.clone().lerp(dest,.60).setY(Math.max(90,p.y*.9,dest.y*.7)),dest];aa=[a,a.clone().lerp(aim,.5),aim]}}
 else{pp=[p,dest];aa=[a,aim]}
-flight={next,kind,t0:performance.now(),duration:time*1000*(reduce?.29:1),cp:g16?.cp||smoothCurve(pp),ca:g16?.ca||smoothCurve(aa),dest,aim};const wl16=wenLens16(state,next,kind,pp,flight.cp,flight.ca,a,aim);if(wl16)Object.assign(flight,wl16);Object.assign(flight,window.makePacedPair202(T,flight.cp,flight.ca));flight.t0=performance.now();el('next').textContent='暂停飞行';el('back').disabled=true;el('home').disabled=false;el('pin').hidden=true;el('copy').textContent=kind==='reset'?'回到这一站的推荐视角。':'镜头从当前位置出发。可随时暂停或直接抵达。';el('home').textContent='直接抵达';dirty=true}
+flight={next,kind,t0:performance.now(),duration:time*1000*(reduce?.29:1),cp:g16?.cp||smoothCurve(pp),ca:g16?.ca||smoothCurve(aa),dest,aim};const wl16=wenLens16(state,next,kind,pp,flight.cp,flight.ca,a,aim);if(wl16)Object.assign(flight,wl16);Object.assign(flight,window.makePacedPair202(T,flight.cp,flight.ca));
+ if(state===0&&next===1&&pp.length===4){
+   const reading=libraryGlide265(p,C.quaternion,dest,aim);
+   if(reading&&story20?.guided203?.()&&['kunlun','wenquan'].includes(story20?.proof()?.route)){
+     flight.duration*=1.14;flight.door265=u=>reading(Math.max(0,(u*1.14-.14)))
+   }else flight.door265=reading
+ }
+ flight.t0=performance.now();el('next').textContent='暂停飞行';el('back').disabled=true;el('home').disabled=false;el('pin').hidden=true;el('copy').textContent=kind==='reset'?'回到这一站的推荐视角。':'镜头从当前位置出发。可随时暂停或直接抵达。';el('home').textContent='直接抵达';dirty=true}
 function stopFlight(){if(!flight)return;let goal=flight.next;let hop=flight;flight=null;setOrb(C.position.clone(),target.clone());setText(state,false);el('home').textContent='回正视角';el('copy').textContent='已停在沿途。拖动环视，或继续这段飞行。';el('next').textContent='继续飞行';el('next').dataset.resume=goal;refresh()}
 function clearResume(){delete el('next').dataset.resume}
 function act(ev){if(ev?.isTrusted&&ev.currentTarget===el('next')&&(document.body.classList.contains('shell19Active')||window.story20?.guided203?.()))return;if(atPanel||transit||optic.active()||epsOpen)return;if(flight){stopFlight();return}if(el('next').dataset.resume!=null){let n=+el('next').dataset.resume;clearResume();go(n);return}if(state===4){if(seenMic)window.recordScience18?.();else startOptical();return}if(state===6){startTransit();return}if(state===0&&window.v15Doorway?.())return;go(state===5?6:state+1)}
@@ -664,7 +688,7 @@ let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud
  function glideTime202(job,now,origin){let c=job.glide202;if(!c||c.origin!==origin)c=job.glide202={origin,last:origin,elapsed:0};let t=Math.max(c.last,now);c.elapsed+=Math.min(50,Math.max(0,t-c.last));c.last=t;return c.elapsed}
  let recover252=null,lastWorld252=null,lastLens252=null;
 function frame(now){requestAnimationFrame(frame);if(recover252)return;if(window.xgActivities?.paint(now))return;if(window.northGallery238?.frame(now))return;cap215Frame(now);if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
-if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
+if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);if(f.door265)setCam(...f.door265(u));else setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
 if(false&&state===4&&!flight&&observing&&now-lastCell>(reduce?1100:110)){paintCell((now-stageClock)/1000);lastCell=now;dirty=true}
 if(dirty){refresh();R.render(scene,C);nDraw++;dirty=false}}
 function size(){R.setPixelRatio(window.qualityRatio209?window.qualityRatio209():(window.v15Quality==="low"?.72:Math.min(devicePixelRatio||1,mini?1.20:1.52)));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;if(!window.hallOwnsViewportLens250?.())C.fov=innerWidth<650?50:44;C.updateProjectionMatrix();if(plaqueLens)framePlaque(true);if(indoor16.active&&!flight&&!optic.active())indoor16.resize();dirty=true}
@@ -883,7 +907,7 @@ const bn=document.createElement('button');bn.type='button';bn.textContent=g.name
 window.makeCourtyardK(T,kg);
 window.buildKunlunWings(T,kg,kOr);
 sites15.wq_library_archive={...nod15,reg:'W',name:'黄文弼（bì）图书馆',id:'wq_library_archive'};
-const labels15={kl_canteen:"课间相约，给同学留个座位。",wq_canteen:"在清餐厅旁，把新学期的第一餐写进手记。",wq_xingyuan:"跨文化 · 知蹊学术 · 翻开这一处校园印记。",wq_zhixue:"让课堂参与进来 · 翻开这一处校园印记。",wq_admin:"一堂好课的背后 · 翻开这一处校园印记。",kl_dorm231:'窗前一张书桌，安顿第一天的校园生活。',wq_dorm:'打开行李，一张小桌开始有了自己的故事。',wq_qixue:'推门进去，找回一堂平常的课。',wq_arts:'在穹顶下，遇见六场校园活动。',wq_auditorium:'在帽穗与卷轴旁，翻开属于毕业季的一页。',kl_main509:'看一次师资培训如何成为校园记忆。',kl_tjb104:'在双屏课堂中完成路由交换的拓扑连线。',kl_gym:'从昆仑体育馆的迎新座席开启大学生活。',wq_library_archive:'左页读命名，右页看四次考察。'};
+const labels15={kl_canteen:"课间相约，给同学留个座位。",wq_canteen:"在清餐厅旁，把新学期的第一餐写进手记。",wq_xingyuan:"跨文化 · 知蹊学术 · 翻开这一处校园印记。",wq_zhixue:"让课堂参与进来 · 翻开这一处校园印记。",wq_admin:"一堂好课的背后 · 翻开这一处校园印记。",kl_dorm231:'窗前一张书桌，安顿第一天的校园生活。',wq_dorm:'打开行李，一张小桌开始有了自己的故事。',wq_qixue:'推门进去，找回一堂平常的课。',wq_arts:'在穹顶下，遇见九个互动展位。',wq_auditorium:'在帽穗与卷轴旁，翻开属于毕业季的一页。',kl_main509:'看一次师资培训如何成为校园记忆。',kl_tjb104:'在双屏课堂中完成路由交换的拓扑连线。',kl_gym:'从昆仑体育馆的迎新座席开启大学生活。',wq_library_archive:'左页读命名，右页看四次考察。'};
 function travelCampus230(){return kg.visible?'K':wenNear.visible?'W':null}
 function actualCampus230(){return transit?travelCampus230():region(state)}
 function vis15(){let k=actualCampus230();zone15.K.visible=k==='K';zone15.W.visible=k==='W';}
@@ -1058,7 +1082,7 @@ const north208=(()=>{
  const D={"groups":[{"id":"courtyard-A","parts":[{"c":[175.93,-452.86],"u":[0.773674,-0.633584],"w":63.24,"d":10.83},{"c":[203.82,-427.44],"u":[0.763125,-0.64625],"w":59.76,"d":12.97}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-B","parts":[{"c":[241.77,-508.66],"u":[0.792099,-0.610393],"w":52.31,"d":11.57},{"c":[265.1,-480.26],"u":[0.782757,-0.622327],"w":50.47,"d":11.28}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-C","parts":[{"c":[281.2,-541.5],"u":[0.777146,-0.62932],"w":30.0,"d":12.5},{"c":[305.2,-550.65],"u":[0.99989,-0.014835],"w":34.45,"d":11.7},{"c":[319.5,-521.5],"u":[0.773508,-0.633786],"w":45.44,"d":11.55}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-D","parts":[{"c":[362.15,-484.36],"u":[0.7943,-0.607526],"w":43.73,"d":12.55},{"c":[384.33,-452.02],"u":[0.783463,-0.621438],"w":43.49,"d":13.15}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-E","parts":[{"c":[300.49,-430.51],"u":[0.776945,-0.629569],"w":61.85,"d":13.94},{"c":[321.4,-401.79],"u":[0.776895,-0.62963],"w":60.15,"d":14.02}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-F","parts":[{"c":[229.45,-382.6],"u":[0.774393,-0.632705],"w":60.33,"d":13.39},{"c":[253.75,-353.85],"u":[0.774393,-0.632705],"w":61.29,"d":13.92}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-G","parts":[{"c":[420.05,-423.85],"u":[0.776013,-0.630717],"w":62.12,"d":13.71},{"c":[440.92,-399.39],"u":[0.785641,-0.618683],"w":62.1,"d":13.63}],"height":18.4,"group":"北苑宿舍区 · 院落"},{"id":"courtyard-H","parts":[{"c":[490.46,-479.74],"u":[0.790265,-0.612765],"w":56.22,"d":13.41},{"c":[511.9,-453.9],"u":[0.796319,-0.604877],"w":65.38,"d":12.78}],"height":18.4,"group":"北苑宿舍区 · 院落"}],"facilities":[{"id":"student-service","label":"大学生服务中心（区域）","height":9.8,"parts":[{"c":[279.9,-299.3],"u":[0.866025,-0.5],"w":54.9,"d":32.4},{"c":[286.08,-321.2],"u":[0.866025,-0.5],"w":27.3,"d":15.6}]},{"id":"han-dining","label":"汉餐厅（区域）","height":9.0,"parts":[{"c":[366.88,-386.8],"u":[0.786396,-0.617722],"w":27.9,"d":14.58},{"c":[368.04,-341.78],"u":[0.786396,-0.617722],"w":64.66,"d":19.82},{"c":[326.4,-345.9],"u":[0.786396,-0.617722],"w":19.36,"d":24.16}]},{"id":"northeast-support","label":"北苑东北配套楼","height":9.8,"parts":[{"c":[418.25,-521.57],"u":[0.775496,-0.631353],"w":42.65,"d":15.1},{"c":[440.51,-502.41],"u":[0.775496,-0.631353],"w":56.42,"d":16.9},{"c":[397.2,-531.9],"u":[0.775496,-0.631353],"w":19.43,"d":8.18}]}],"stade":{"mid":[117.239,-280.6665],"u":[0.53244438,0.84646499],"v":[0.84646499,-0.53244438]},"scope":"院落与生活区位置依据主创现场照片、公开校园图及 OpenStreetMap 绘制。","blue":[{"c":[212.71,-535.99],"u":[0.795156,-0.606405],"w":33.41,"d":12.25},{"c":[246.44,-555.45],"u":[0.795156,-0.606405],"w":31.08,"d":11.91}]}, data=window.V15AnchorData.campuses.wenquan,B=window.V15_BOUNDS.W.blockers,G=new T.Group();
  G.name='温泉·北苑院落与体育看台';wenNear.add(G);
  const old=B.findIndex(q=>q.id===923015898);if(old<0)throw Error('North courtyard compound not found');B.splice(old,1);
- const M={wall:0xc8b79c,wallLight:0xd6c5a6,roof:0xd6c8b1,roofDark:0xbcad95,trim:0xe1d4ba,glass:0x778f8e,shadow:0x5f6961,seat:0x7a969e,tread:0xc3bba6,track:0xb78e78,turf1:0x789c68,turf2:0x86a877,line:0xd7d8b9,pave:0xc7c0a9,court:0x9aad82};
+ const M={wall:0xc8b79c,wallLight:0xd6c5a6,roof:0xd6c8b1,roofDark:0xbcad95,trim:0xe1d4ba,glass:0x778f8e,shadow:0x5f6961,seat:0x548395,bench:0x3f6472,pool:0x6998a1,tread:0xc3bba6,track:0xb78e78,turf1:0x789c68,turf2:0x86a877,line:0xd7d8b9,pave:0xc7c0a9,court:0x9aad82};
  const mats={},by={},planes={},unit=new T.BoxGeometry(1,1,1),base=.24;
  const mid=D.stade.mid,u=D.stade.u,v=D.stade.v, S=(t,s)=>[mid[0]+u[0]*t+v[0]*s,mid[1]+u[1]*t+v[1]*s];
  const rot=(direction)=>new T.Quaternion().setFromAxisAngle(V(0,1,0),-Math.atan2(direction[1],direction[0]));
@@ -1368,7 +1392,36 @@ const north208=(()=>{
  // Seven visible rows in the lightweight model, split into stepped sections, with warm pale stair aisles.
  for(let k=0;k<8;k++){let s=-3.4-k*1.72,h=2.7+k*.56;sb('tread',-4,s,157,h,1.76,base+h*.5);
    section('tier-'+k,-4,s,157,1.76,base+h);
-   for(let [t,w] of [[-65,30],[-30,32],[6,34],[43,32]])sb('seat',t,s-.08,w,.18,.88,base+h+.09);
+   for(let [t,w] of [[-65,30],[-30,32],[6,34],[43,32]]){
+     // Broad banks from the air, individual seats and row edges on the way in.
+     const count=Math.round(w/.68)|1,pitch=w/count;
+     sb('bench',t,s-.07,w,.108,.76,base+h+.054);
+     for(let m=0;m<count;m++){
+       const x=t-w*.5+pitch*(m+.5),tone=((m>>3)+k)%4===2?'pool':'seat';
+       sb(tone,x,s-.08,pitch-.037,.074,.78,base+h+.143);
+       sb(tone,x,s-.464,pitch-.047,.258,.056,base+h+.302)
+     }
+     sb('trim',t,s+.798,w,.018,.092,base+h+.009)
+   }
+   for(let x of [-48,-12.5,25,67]){
+     const width=x===67?4.4:2.84;
+     sb('trim',x,s+.54,width,.022,.103,base+h+.011);
+     if(k>0){sb('tread',x,s+1.30,width,.293,.842,base+h-.411);sb('trim',x,s+1.672,width,.018,.086,base+h-.257)}
+   }
+ }
+ // A level landing in the open, unseated right aisle, behind the fourth row.
+ sb('tread',61.55,-11.55,4.46,1.38,3.86,5.641);
+ sb('trim',61.55,-9.622,4.455,.069,.026,6.28);
+ section('aisle-landing',61.55,-11.55,4.46,3.86,6.331);
+ // Glazing on the spectator side of the three rear halls. Leave both open aisles clear.
+ for(const [t,w,s] of [[-54,38,-18],[-5,42,-16.5],[48,39,-17.5]]){
+   sb('trim',t,s+.08,w,.135,.16,7.2);
+   for(let x=t-w*.5+1.4;x<t+w*.5-1;x+=2.64){
+     if((t===-5&&x<-16)||Math.abs(x-13)<2.8)continue;
+     sb('shadow',x,s+.046,2.18,1.19,.085,7.93);
+     sb('glass',x,s+.092,2.065,1.078,.031,7.93);
+     sb('trim',x,s+.121,.043,1.18,.064,7.93)
+   }
  }
  for(let t=-80;t<74;t+=9)sb('shadow',t,-2.42,2.3,1.35,.12,1.2);
  // Roof / canopy above the central dais and entrance towers, taken from the public standing photograph.
@@ -2129,7 +2182,7 @@ const roads217=(()=>{
  * Only paint small physical H ground markers at existing public campus entrance approach locations.
  * Camera/drone transitions are handled by route module; no new collision, boundary, door, or navigation state. */
 const landingExterior22=(()=>{
- const data={"wq_qixue":{"id":"wq_qixue","campus":"W","ground":[110.17378856023088,-0.039000000000007105,98.9607512149575],"hover":[110.17378856023088,2.169999999999993,98.9607512149575],"approach":[110.17378856023088,9.619999999999992,98.9607512149575],"aim":[114.1055,1.65,91.3095],"radius":1.65,"doorOut":[107.88323441794326,1.65,94.51627579920267],"viaApproach":null,"distanceToDoor":5.03,"existingTargetIndex":0,"roadDistance":266.41904619667287,"surface":"ShapeGeometry","surfaceSpread":0,"coord":null,"score":5.5,"approachHeading":2.6669145412977535,"source":"数字校园 · 起降点"},"wq_arts":{"id":"wq_arts","campus":"W","ground":[-110.5270259,0.2500000063180923,-123.5518146],"hover":[-110.5270259,2.4590000063180923,-123.5518146],"approach":[-110.5270259,9.909000006318092,-123.5518146],"aim":[-100.6506375,1.65,-129.2813588],"radius":1.65,"doorOut":[-106.7055261,1.65,-125.7687638],"viaApproach":null,"distanceToDoor":4.49,"existingTargetIndex":0,"roadDistance":196.74630566923557,"surface":"OSM garden","surfaceSpread":0.0010000020265579224,"coord":null,"score":6.3309518948453,"approachHeading":2.096473981912498,"source":"数字校园 · 起降点"},"wq_auditorium":{"id":"wq_auditorium","campus":"W","ground":[73.63387336026823,-0.038999999999992895,-67.00673029585562],"hover":[73.63387336026823,2.170000000000007,-67.00673029585562],"approach":[73.63387336026823,9.620000000000006,-67.00673029585562],"aim":[69.1305,1.7,-58.717],"radius":1.65,"doorOut":[76.09460232462237,1.7,-62.65416634296663],"viaApproach":null,"distanceToDoor":5.02,"existingTargetIndex":0,"roadDistance":110.528261975327,"surface":"ShapeGeometry","surfaceSpread":0,"coord":null,"score":5.5,"approachHeading":-0.49764399551236116,"source":"数字校园 · 起降点"},"kl_main509":{"id":"kl_main509","campus":"K","ground":[-9158.72538622459,0.14100000000000001,-3300.4798818799727],"hover":[-9158.72538622459,2.35,-3300.4798818799727],"approach":[-9158.72538622459,9.799999999999999,-3300.4798818799727],"aim":[-9165.2965,1.65,-3306.0315],"radius":1.65,"doorOut":[-9163.571122421701,1.65,-3299.2474693240447],"viaApproach":null,"distanceToDoor":5.05,"existingTargetIndex":0,"roadDistance":48.420428682964896,"surface":"ExtrudeGeometry","surfaceSpread":0,"coord":null,"score":5.5,"approachHeading":-2.272294065061789,"source":"数字校园 · 起降点"},"kl_gym":{"id":"kl_gym","campus":"K","ground":[-9306.689356883788,0.14100000000000001,-3135.3901484649687],"hover":[-9306.689356883788,2.35,-3135.3901484649687],"approach":[-9306.689356883788,9.799999999999999,-3135.3901484649687],"aim":[-9316.101999999999,1.65,-3152.6355000000003],"radius":1.65,"doorOut":[-9314.422481267538,1.65,-3145.8399708206566],"viaApproach":null,"distanceToDoor":13.02,"existingTargetIndex":0,"roadDistance":7.272205481233839,"surface":"ExtrudeGeometry","surfaceSpread":0,"coord":null,"score":15.5,"approachHeading":-2.6419739094007575,"source":"数字校园 · 起降点"},"kl_tjb104":{"id":"kl_tjb104","campus":"K","ground":[-9073.719968794163,0.14100000000000001,-3349.2716722544687],"hover":[-9073.719968794163,2.35,-3349.2716722544687],"approach":[-9073.719968794163,9.799999999999999,-3349.2716722544687],"aim":[-9067.397,1.65,-3343.439],"radius":1.65,"doorOut":[-9068.825134351455,1.65,-3350.2917682197926],"viaApproach":null,"distanceToDoor":5.05,"existingTargetIndex":0,"roadDistance":36.70267979191251,"surface":"ExtrudeGeometry","surfaceSpread":0,"coord":null,"score":5.5,"approachHeading":0.8257112088807879,"source":"数字校园 · 起降点"},"kl_wenshi_ai":{"id":"kl_wenshi_ai","campus":"K","ground":[-9247.742308000034,0.14100000000000001,-3284.5120159999597],"hover":[-9247.742308000034,2.35,-3284.5120159999597],"approach":[-9247.742308000034,9.799999999999999,-3284.5120159999597],"aim":[-9256.862308000034,2.79,-3273.5120159999597],"radius":1.65,"doorOut":[-9247.742308000034,2.79,-3273.5120159999597],"viaApproach":null,"distanceToDoor":11.01,"existingTargetIndex":0,"roadDistance":10.697876075613461,"surface":"ExtrudeGeometry","surfaceSpread":0,"coord":null,"score":12,"approachHeading":-0.6922293208877877,"source":"数字校园 · 起降点"},"wq_science_a":{"id":"wq_science_a","campus":"W","ground":[-180.231050673,0.177,-81.233051305],"hover":[-180.231050673,2.39,-81.233051305],"approach":[-180.231050673,9.84,-81.233051305],"aim":[-173.285863509,1.7,-86.499148082],"radius":1.65,"doorOut":[-176.097061809,1.82,-84.868300412],"viaApproach":null,"distanceToDoor":8.716,"existingTargetIndex":0,"roadDistance":4.2,"surface":"科技楼正门石质前庭","surfaceSpread":0,"coord":null,"score":12.291594578792296,"approachHeading":2.2195482056455993,"source":"科技楼公共门厅前庭"},"wq_library_archive":{"id":"wq_library_archive","campus":"W","ground":[-8.8338296,0.1910000059604645,-2.3699016],"hover":[-8.8338296,2.4000000059604645,-2.3699016],"approach":[-8.8338296,9.850000005960464,-2.3699016],"aim":[-24.1983343,6.4,-18.8905552],"radius":1.65,"doorOut":[-16.9222446,4.7,-6.3482859],"viaApproach":null,"distanceToDoor":9.3,"existingTargetIndex":0,"roadDistance":209.9629865338751,"surface":"BufferGeometry","surfaceSpread":0,"coord":null,"score":6.3309518948453,"approachHeading":-2.3924383939483986,"source":"数字校园 · 起降点"},"wq_stadium":{"id":"wq_stadium","campus":"W","ground":[141.488452324,0.3079999897480011,-245.12041643799998],"hover":[141.488452324,2.516999989748001,-245.12041643799998],"approach":[141.488452324,9.966999989748,-245.12041643799998],"aim":[131.36473104360002,6.65,-238.75238165319996],"radius":1.65,"doorOut":[131.36473104360002,8.81,-238.75238165319996],"viaApproach":"approach","distanceToDoor":13.51,"existingTargetIndex":0,"roadDistance":56.777515169527206,"surface":"北苑地面-track","surfaceSpread":0,"coord":{"t":43,"s":1.6},"score":11.959999982593922,"approachHeading":-1.009310623672033,"source":"数字校园 · 起降点"}};
+ const data={"wq_qixue":{"id":"wq_qixue","campus":"W","ground":[105.66099671006585,-0.03699999999999999,95.66155287034648],"hover":[105.66099671006585,2.172,95.66155287034648],"approach":[105.66099671006585,9.622,95.66155287034648],"aim":[114.1055,1.65,91.3095],"radius":1.65,"doorOut":[107.88323441794326,1.65,94.51627579920267],"viaApproach":null,"distanceToDoor":2.55,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":2.0466650553149326,"source":"数字校园 · 起降点"},"wq_arts":{"id":"wq_arts","campus":"W","ground":[-110.5270259,0.2500000063180923,-123.5518146],"hover":[-110.5270259,2.4590000063180923,-123.5518146],"approach":[-110.5270259,9.909000006318092,-123.5518146],"aim":[-100.6506375,1.65,-129.2813588],"radius":1.65,"doorOut":[-106.7055261,1.65,-125.7687638],"viaApproach":null,"distanceToDoor":4.49,"existingTargetIndex":0,"roadDistance":196.74630566923557,"surface":"OSM garden","surfaceSpread":0.0010000020265579224,"coord":null,"score":6.3309518948453,"approachHeading":2.096473981912498,"source":"数字校园 · 起降点"},"wq_auditorium":{"id":"wq_auditorium","campus":"W","ground":[76.8345381966135,-0.027999999999999997,-63.07249026690684],"hover":[76.8345381966135,2.181,-63.07249026690684],"approach":[76.8345381966135,9.631,-63.07249026690684],"aim":[69.1305,1.7,-58.717],"radius":1.65,"doorOut":[76.09460232462237,1.7,-62.65416634296663],"viaApproach":null,"distanceToDoor":0.98,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":-1.0562433108559233,"source":"数字校园 · 起降点"},"kl_main509":{"id":"kl_main509","campus":"K","ground":[-9162.437302870247,0.135,-3294.789392022703],"hover":[-9162.437302870247,2.3440000000000003,-3294.789392022703],"approach":[-9162.437302870247,9.794,-3294.789392022703],"aim":[-9165.2965,1.65,-3306.0315],"radius":1.65,"doorOut":[-9163.571122421701,1.65,-3299.2474693240447],"viaApproach":null,"distanceToDoor":4.65,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":-2.8925435510445032,"source":"数字校园 · 起降点"},"kl_gym":{"id":"kl_gym","campus":"K","ground":[-9311.09943348974,0.135,-3132.3945309443834],"hover":[-9311.09943348974,2.3440000000000003,-3132.3945309443834],"approach":[-9311.09943348974,9.794,-3132.3945309443834],"aim":[-9316.101999999999,1.65,-3152.6355000000003],"radius":1.65,"doorOut":[-9314.422481267538,1.65,-3145.8399708206566],"viaApproach":null,"distanceToDoor":13.87,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":-2.8992976243718878,"source":"数字校园 · 起降点"},"kl_tjb104":{"id":"kl_tjb104","campus":"K","ground":[-9069.580005365795,0.388,-3353.913945707397],"hover":[-9069.580005365795,2.5970000000000004,-3353.913945707397],"approach":[-9069.580005365795,10.047,-3353.913945707397],"aim":[-9067.397,1.65,-3343.439],"radius":1.65,"doorOut":[-9068.825134351455,1.65,-3350.2917682197926],"viaApproach":null,"distanceToDoor":3.82,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":0.20546172289810022,"source":"数字校园 · 起降点"},"kl_wenshi_ai":{"id":"kl_wenshi_ai","campus":"K","ground":[-9243.162308000034,0.32099999999999995,-3273.5120159999597],"hover":[-9243.162308000034,2.5300000000000002,-3273.5120159999597],"approach":[-9243.162308000034,9.98,-3273.5120159999597],"aim":[-9256.862308000034,2.79,-3273.5120159999597],"radius":1.65,"doorOut":[-9247.742308000034,2.79,-3273.5120159999597],"viaApproach":null,"distanceToDoor":4.59,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":-1.5707963267948966,"source":"数字校园 · 起降点"},"wq_science_a":{"id":"wq_science_a","campus":"W","ground":[-180.231050673,0.177,-81.233051305],"hover":[-180.231050673,2.39,-81.233051305],"approach":[-180.231050673,9.84,-81.233051305],"aim":[-173.285863509,1.7,-86.499148082],"radius":1.65,"doorOut":[-176.097061809,1.82,-84.868300412],"viaApproach":null,"distanceToDoor":8.716,"existingTargetIndex":0,"roadDistance":4.2,"surface":"科技楼正门石质前庭","surfaceSpread":0,"coord":null,"score":12.291594578792296,"approachHeading":2.2195482056455993,"source":"科技楼公共门厅前庭"},"wq_library_archive":{"id":"wq_library_archive","campus":"W","ground":[-13.133659972373712,0.193,0.18234396091679805],"hover":[-13.133659972373712,2.402,0.18234396091679805],"approach":[-13.133659972373712,9.852,0.18234396091679805],"aim":[-20.68573927241379,5.45,-12.835666572413793],"radius":1.65,"doorOut":[-16.9222446,4.7,-6.3482859],"viaApproach":null,"distanceToDoor":7.89,"existingTargetIndex":0,"surface":"入口铺装","approachHeading":-2.6159149888818507,"source":"数字校园 · 起降点"},"wq_stadium":{"id":"wq_stadium","campus":"W","ground":[140.2342809545,6.3660000000000005,-222.4168472765],"hover":[140.2342809545,8.81,-222.4168472765],"approach":[140.2342809545,16.26,-222.4168472765],"aim":[131.36473104360002,6.65,-238.75238165319996],"radius":1.65,"doorOut":[131.36473104360002,8.81,-238.75238165319996],"viaApproach":null,"distanceToDoor":18.59,"existingTargetIndex":0,"surface":"看台东侧走道","approachHeading":-2.6441701094624035,"source":"数字校园 · 起降点"}};
  window.landing22Pads=Object.assign(window.landing22Pads||{},data);
  const groups={},objects={},Y=V(0,1,0),mm=new T.Matrix4();
  const baseGeo=new T.CylinderGeometry(1,1,1,48,1),boxGeo=new T.BoxGeometry(1,1,1),circleGeo=new T.RingGeometry(.86,1,48);circleGeo.rotateX(-Math.PI/2);
@@ -2208,7 +2261,8 @@ const stadium211=(()=>{
    if(P.distanceTo(high)<.04)return 'left';
    // The same physically clear vertical column is used before another notebook visit/from-here launch.
    if(P.distanceTo(focus)>.08||!physical)return false;
-   const aim=high.clone().addScaledVector(o.dd,12);const a=ap19.plan({startP:P,startQ:C.quaternion.clone(),external:P,inside:[],destP:high,destAim:aim});
+   const current=C.getWorldDirection(V());current.y=0;current.normalize();
+   const aim=high.clone().addScaledVector(current,12);const a=ap19.plan({startP:P,startQ:C.quaternion.clone(),external:P,inside:[],destP:high,destAim:aim});
    if(!a)return false;
    // Lift from the seat without ever looking at the vertical travel vector.
    // Resolve a yaw and pitch at each frame with world up; no quaternion roll.
@@ -3869,7 +3923,14 @@ window.avenueW=(x,z,r,k='W')=>(k==='W'&&campusRoads.clear(x,z,r))||fieldAtelier.
  tr.instanceMatrix.needsUpdate=true;le.instanceMatrix.needsUpdate=true;if(nativeGrove17?.shadow)nativeGrove17.shadow.instanceMatrix.needsUpdate=true;
 }
 const core16=window.makeV16Core(T,L,A,detail,room),grounds16=window.makeV17Ground(T,zone15.W,zone15.K,{low:window.v15Quality==='low',groundY:.2});
-for(const [id,k] of Object.entries(key16)){const site=sites15[id];interiors16[id]=site.site16.room;site.hit.userData.v16Door=id}
+for(const [id,k] of Object.entries(key16)){const site=sites15[id];interiors16[id]=site.site16.room;
+ const landing=window.landing22Pads?.[id];
+ if(landing){
+   const face=site.site16.face,eye=V(...landing.hover);
+   if(id==='kl_gym')eye.copy(face.doorMid).addScaledVector(face.dir,10.85).setY(landing.hover[1]);
+   face.facadeEye.copy(eye);face.facadeLook.copy(face.doorMid).setY(eye.y);
+   site.focus.copy(eye);site.look.copy(face.facadeLook)
+ }site.hit.userData.v16Door=id}
 function makeSite16(g,k,key){
  const par=zone15[k],klRoom=['training509','gym2024'].includes(key),face=((klRoom||key==='qixue'||key==='dorm207')?window.makeKLFacade20:window.makeV16Facade)(T,par,{key,world:V(...g.center),footprintWorld:g.footprint,modelHeight:g.modelHeight,osmId:g.id,campus:k}),room16=(key==='dorm207'?window.makeDorm207:key==='qixue'?window.makeQiRoom203:klRoom?window.makeKLRoom20:window.makeV16Rooms)(T,par,face,key),pick=new T.Mesh(new T.BoxGeometry(Math.max(3,face.openingWidth||4.0),4,.32),new T.MeshBasicMaterial({opacity:0,transparent:true,colorWrite:false,depthWrite:false}));
  const holder=new T.Group();holder.name='入口拾取 · '+g.name;par.add(holder);let ground=face.dock22?.port||face.ground||face.doorMid.clone().add(V(0,-1.65,0));holder.position.copy(par.worldToLocal(ground.clone()));const out22=face.dock22?.out||face.dir;holder.rotation.y=Math.atan2(out22.x,out22.z);pick.position.y=2;pick.name=g.name+'门口';holder.add(pick);holder.updateWorldMatrix(true,true);
@@ -3880,64 +3941,205 @@ function phase16(){return active16()&&cam16.id===field15.id?cam16.phase:'outside
 window.artPaletteNote246=()=>field15?.id==='wq_arts'&&phase16()==='inside'?q16('wq_arts')?.room?.getState?.():null;
 window.xgActivities=(()=>{
  const events=[{"id":"heart","title":"《心象》里的共同创作","place":"温泉校区大学生活动中心一楼","date":"2026年10月9日至10日","text":"如果把今天的心情画下来，你会选什么颜色？心理学院的16名研究生参与策划了《心象》主题展。观众试着用绘画、拼贴和舞动表达心情，最后在同一幅画上留下自己的笔触。","label":"共绘心光","caption":"观众一同创作《共绘心光》，在留言板上写下心声","page":"https://www.xjnu.edu.cn/info/1073/78082.htm","byline":"心理学院","photo":"./assets/events/heart.jpg?r=c1d86b0652ea","sourceMore":"https://xl.xjnu.edu.cn/info/1039/4011.htm"},{"id":"craft","title":"工作坊里的彩色小窗","place":"温泉校区大学生活动中心","date":"2024年11月24日","text":"展台上的小窗透出彩色的光，凑近看就能发现窗框里细细的花纹。自治区中小学生艺术展演的手工艺作品在这里亮相。参观者可以听讲解，也可以亲手试一试传统手艺。","label":"手艺体验","caption":"参观者围在展台前，听讲解员介绍手工作品","page":"https://www.xjnu.edu.cn/info/1069/2361.htm","byline":"宣传部","photo":"./assets/events/craft.jpg?r=28fe102c36c7"},{"id":"exchange","title":"两所学校，一间展厅","place":"温泉校区大学生活动中心一楼","date":"2026年4月15日","text":"展台上铺着一件蓝白相间的衣裳。顺着讲解往下看，还有书法、剪纸和扎染。新疆师范大学和新疆和田学院的同学们把作品带到同一间展厅，大家可以近距离看看彼此的手艺。","label":"两校联展","caption":"参观者在展台前听同学介绍展品","page":"https://xcb.xjnu.edu.cn/info/1127/12922.htm","byline":"校团委","photo":"./assets/events/exchange.png?r=d9a84fcd59fb","sourceMore":"https://www.xjhtc.edu.cn/info/1183/13871.htm"},{"id":"service","title":"课堂之外的成绩单","place":"温泉校区大学生活动中心","date":"2025年11月1日","text":"做过志愿者、参加过社会实践，这些经历能记进成绩单吗？第二课堂成绩单管理服务中心在这里揭牌，帮助同学们记录课外成长。同期成立的学生服务与素质发展中心还提供学业和生涯指导。","label":"第二课堂","caption":"两个中心的牌匾在揭牌仪式上亮相","page":"https://www.xjnu.edu.cn/info/1069/63662.htm","byline":"校团委","photo":"./assets/events/service.jpg?r=b9fae2ad83c5"},{"id":"resume","title":"面对面改简历","place":"温泉校区大学生活动中心笃创空间、251室","date":"2026年10月19日","text":"怎样把一段实习经历写清楚，让人一眼看出你做了什么？第五届简历设计大赛初筛当天，评审老师和同学们坐在一起，一对一点评参赛简历，指出哪些地方还可以改。","label":"简历点评","caption":"评审老师与同学面对面讨论简历的修改方向","page":"https://www.xjnu.edu.cn/info/1073/78412.htm","byline":"招生就业处","photo":"./assets/events/resume.jpg?r=8aae379e8914"},{"id":"jobs","title":"把求职问题带到招聘会","place":"温泉校区大学生活动中心笃创空间","date":"2023年3月12日","text":"面试之前，你会先问哪一个问题？在笃创空间，塔里木职业技术学院和阿拉尔市职业技术学校带来15个岗位。毕业生面对面了解岗位要求，8名同学在面试后签下三方协议。","label":"专场招聘","caption":"毕业生在笃创空间听招聘学校介绍岗位","page":"https://www.xjnu.edu.cn/info/1073/60522.htm","byline":"学生就业指导办公室","photo":"./assets/events/jobs.jpeg?r=ccdba4145a78"}];
- const order=['craft','service','exchange','resume','heart','jobs'];events.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+ events.push(...[{"id":"fan","title":"一把折扇，几种秋色","place":"温泉校区大学生活动中心","date":"2024年11月24日","text":"在自治区中小学生艺术实践工作坊里，漆扇也是一门手艺。想象扇面从水中慢慢提起，原本漂在水面的纹路就留在了扇上。你想带走一抹山青，还是一片叶黄？","label":"折扇试色","caption":"艺术实践工作坊展示现场","page":"https://www.xjnu.edu.cn/info/1069/2361.htm","photo":"./assets/events/fan.jpg?r=c09ab492cec6","byline":"宣传部","sourceMore":"https://jyt.xinjiang.gov.cn/edu/tsjy/202412/499f0a9db6d24716942202d24ed691e4.shtml"},{"id":"journey","title":"第一次逛大学，去哪里？","place":"温泉校区大学生活动中心","date":"2024年4月12日","text":"28名社区青少年和新师师生结对。一起参观大活后，他们按兴趣分头去图书馆、体育馆等地。如果今天由你带路，你想先听见翻书声，还是球落在地板上的声音？","label":"结对研学","caption":"“筑梦乐学”研学活动现场","page":"https://www.xjnu.edu.cn/info/1073/28711.htm","photo":"./assets/events/journey.png?r=e6d566aeed6a","byline":"历史与社会学院"},{"id":"rhythm","title":"如果心情有节拍","place":"温泉校区大学生活动中心一楼","date":"2026年10月9日至10日","text":"在《心象》展的音乐与舞动展区，观众试着用动作表达感受。你也可以给眼前的木片一个节拍。等最后一片停下来，再轻轻敲一次。","label":"听见心情","caption":"《心象》展的互动体验现场","page":"https://www.xjnu.edu.cn/info/1073/78082.htm","photo":"./assets/events/rhythm.jpg?r=7e4edc7e4e9d","byline":"心理学院","sourceMore":"https://xl.xjnu.edu.cn/info/1039/4011.htm"}]);const order=["fan","craft","service","journey","exchange","rhythm","heart","resume","jobs"];events.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
  const room=()=>q16('wq_arts')?.room,local=(p)=>room().group.localToWorld(V(...p));
  const config={
-   heart:[[-3.491,2.184,-21.29],[-4.501,1.835,-26.041],5.778,4.018,'为纸雕换色','新的颜色留在了纸雕上。','我给纸雕留下一组色彩。'],
-   craft:[[-2.544,1.984,-5.721],[-6.583,1.863,-9.483],4.931,3.882,'点亮彩窗','关掉灯光','我点亮了工作坊里的一扇彩窗。'],
-   exchange:[[-2.158,2.074,-15.326],[-6.573,1.817,-18.358],5.283,3.956,'翻转蓝白花纹','换回浅底花纹','我在联展里观察蓝白相间的花纹。'],
-   service:[[2.526,1.973,-5.683],[6.583,1.836,-9.483],5.093,3.999,'看看能做什么','再看揭牌','我发现，志愿服务和社会实践也能记进第二课堂成绩单。'],
-   resume:[[2.182,1.973,-15.348],[6.573,1.852,-18.358],5.152,3.977,'试改一段经历','对照原来的写法','我把一句笼统的经历改成具体行动。'],
-   jobs:[[3.216,2.052,-20.95],[4.514,1.857,-26.363],5.639,4.022,'看看可以怎么问','翻回展板','我为一次面对面的交流准备了问题。']
+   fan:[[-17.0356,1.95,-13.3408],[-19,1.833,-8.3],5.06,4.05,"提起一把秋色","再试一抹山青","我在扇面上留下一片秋色。"],
+   craft:[[-2.7501,1.95,-9.1042],[-8.1,1.833,-8.3],5.1,4.05,'点亮彩窗','关掉灯光','我点亮了工作坊里的一扇彩窗。'],
+   service:[[2.7501,1.95,-9.1042],[8.1,1.833,-8.3],5.12,4.05,'看看能做什么','再看揭牌','我发现，志愿服务和社会实践也能记进第二课堂成绩单。'],
+   journey:[[17.0356,1.95,-13.3408],[19,1.833,-8.3],5.06,4.05,"点亮去图书馆的路","改走体育馆这条路","我为研学伙伴点亮了一条校园路线。"],
+   exchange:[[-17.557,1.95,-19.386],[-19,1.833,-24.6],5.28,4.05,'翻转蓝白花纹','换回浅底花纹','我在联展里观察蓝白相间的花纹。'],
+   rhythm:[[-8.7183,1.95,-19.2468],[-9.5,1.833,-24.6],5.1,4.05,"敲一段节奏","听听另一个节拍","我在《心象》展上敲响了一段节奏。"],
+   heart:[[0.0,1.95,-18.62],[0,1.833,-24.6],5.96,4.05,'为纸雕换色','新的颜色留在了纸雕上。','我给纸雕留下一组色彩。'],
+   resume:[[8.7183,1.95,-19.2468],[9.5,1.833,-24.6],5.17,4.05,'试改一段经历','对照原来的写法','我把一句笼统的经历改成具体行动。'],
+   jobs:[[17.557,1.95,-19.386],[19,1.833,-24.6],5.61,4.05,'看看可以怎么问','翻回展板','我为一次面对面的交流准备了问题。']
  };
  const root=document.createElement('dialog');root.id='xgActivities';root.setAttribute('aria-labelledby','xgTimesTitle');
- root.innerHTML='<header><div><small>温泉校区　·　大学生活动中心</small><h2 id="xgTimesTitle">课余，去哪儿？</h2></div><button type="button" data-return>回到展厅 ×</button></header><div class="xa-view" aria-label="拖动环顾展厅，点展品切换"></div><section class="xa-article"><small class="xa-loc"></small><h3></h3><button type="button" class="xa-photo" aria-label="放大现场照片"><img alt=""><span>看大图 ↗</span></button><p class="xa-text"></p><button type="button" class="xa-try"></button><div role="status" class="xa-saved"></div><div class="xa-links"><a target="_blank" rel="noopener noreferrer">学校报道 ↗</a><a target="_blank" rel="noopener noreferrer" hidden>相关报道 ↗</a></div></section><nav aria-label="六场活动"></nav><section class="xa-zoom" hidden><button type="button" class="xa-close">收起照片 ×</button><img alt=""><p></p></section>';
+ root.innerHTML='<header><div><small>温泉校区　·　大学生活动中心</small><h2 id="xgTimesTitle">课余，去哪儿？</h2></div><button type="button" data-return>回到展厅 ×</button></header><div class="xa-view" aria-label="拖动环顾展厅，点展品切换"></div><section class="xa-article"><small class="xa-loc"></small><h3></h3><button type="button" class="xa-photo" aria-label="放大现场照片"><img alt=""><span>看大图 ↗</span></button><p class="xa-text"></p><button type="button" class="xa-try"></button><div role="status" class="xa-saved"></div><div class="xa-links"><a target="_blank" rel="noopener noreferrer">学校报道 ↗</a><a target="_blank" rel="noopener noreferrer" hidden>相关报道 ↗</a></div></section><nav aria-label="九个展位"></nav><section class="xa-zoom" hidden><button type="button" class="xa-close">收起照片 ×</button><img alt=""><p></p></section>';
  document.body.append(root);
  const get=q=>root.querySelector(q),view=get('.xa-view'),article=get('.xa-article'),image=get('.xa-photo img'),save=get('.xa-saved'),tabbar=get('nav'),exit=get('[data-return]'),magnify=get('.xa-zoom'),full=get('.xa-zoom img');
  const glass=new T.PerspectiveCamera(),slides=new Map(),look=new T.Quaternion(),to=new T.Quaternion(),camStart=new T.Quaternion();
  let current=null,transition=null,pan=null,dirtyView=true,lastSize='',fitted=null,showPic=false,before=null,previous='',loadId=0;
  const motionOff=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const roomState=()=>room()?.group?.xgExhibition;
- const stops=[
-  {name:'入口',p:[0,2.06,-1.98],a:[0,3.98,-15.15]},
-  {name:'中段',p:[0,1.931,-10.584],a:[0,3.267,-24.587]},
-  {name:'尽头',p:[0,1.94,-19.132],a:[0,2.114,-26.312]},
-  {name:'穹顶',p:[0,1.888,-3.08],a:[-6.799,13.823,-20.058]}
+const stops=[
+   {name:'入口',p:[0,1.94,-2.25],a:[0,3.75,-19.8]},
+   {name:'左侧',p:[-10.82,1.94,-16.33],a:[-26.1,2.59,-16.53]},
+   {name:'右侧',p:[10.82,1.94,-16.33],a:[26.1,2.59,-16.53]},
+   {name:'天光',p:[-9.63,1.94,-15.43],a:[6.04,13.931,-17.92]}
  ];
  const trip=document.createElement('div'),home=document.createElement('button');
- trip.className='xa-walk';trip.setAttribute('role','group');trip.setAttribute('aria-label','沿着中间的过道逛展厅');
- home.type='button';home.className='xa-home';home.textContent='回到过道';
- exit.before(home);tabbar.before(trip);exit.textContent='结束参观';
- let aisle=0;
- const isAisle=()=>current?.id==='hall';
+ trip.className='xa-walk';trip.setAttribute('role','group');trip.setAttribute('aria-label','沿玻璃穹顶横向逛展');
+ home.type='button';home.className='xa-home';home.textContent='回到原位';
+ exit.before(home);tabbar.before(trip);exit.textContent='回到门厅';
+ let aisle=0,returnPose267=null,padPointer267=null,padVec267={x:0,z:0},time267=0,solids267=null,vertices267=null,lastPad267=null,route267=[];
+ const trail267=[],pressed267=new Set();
+ const isAisle=()=>current?.id==='hall',here267=()=>room().group.worldToLocal(glass.position.clone());
+ const xy267=p=>[p.x,p.z],cp267=(x,z)=>[x,z],distance267=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const pad267=document.createElement('div'),tip267=document.createElement('span');
+ pad267.className='xa-stick';pad267.setAttribute('aria-label','左摇杆，沿地面移动。键盘可按 W A S D。');
+ pad267.setAttribute('role','group');pad267.innerHTML='<span class="xa-dial"><i></i></span>';
+ const knob267=pad267.querySelector('i');tip267.className='xa-tip';
+ tip267.textContent=matchMedia('(pointer:coarse)').matches?'左手走动 · 右手环顾 · 点展品走近':'WASD 走动 · 拖动环顾 · 点展品走近';
+ root.append(pad267,tip267);
  for(let i=0;i<stops.length;i++){
-   const n=document.createElement('button');n.dataset.stop=i;n.type='button';n.textContent=i===3?'抬头看穹顶':stops[i].name;
-   n.onclick=()=>walk(i);trip.append(n)
+   const b=document.createElement('button');b.dataset.stop=i;b.type='button';b.textContent=stops[i].name;
+   b.onclick=()=>walk(i);trip.append(b)
  }
- function gotoCam(eye,aim){
-   const p=local(eye),a=local(aim);
+ // Walkable ground is continuous. Rotated panels, benches and planters use their own footprints.
+ function buildWalk267(){
+   solids267=[];vertices267=[];
+   const box=(x,z,a,l,r,b,t)=>{
+     const cs=Math.cos(a),sn=Math.sin(a),e=.33;
+     l-=e;r+=e;b-=e;t+=e;
+     solids267.push({x,z,cs,sn,l,r,b,t});
+     for(const u of [l-.089,r+.089])for(const v of [b-.089,t+.089])vertices267.push([x+u*cs+v*sn,z-u*sn+v*cs]);
+   };
+   for(const [k,[x,z,a,w]] of Object.entries(roomState().plan)){
+     box(x,z,a,-w/2,w/2,-1.652,-1.018);
+     const c=k==='heart'?1.167:k==='jobs'?2.058:1.737;
+     box(x,z,a,-c,c,-1.083,k==='heart'?2.098:k==='jobs'?1.438:.842)
+   }
+   for(const s of [-1,1]){
+     for(let z of [-4.4,-15.7,-27.7])box(s*28.63,z,0,-.81,.81,-.81,.81);
+     for(let z of [-10.46,-22.4])box(s*25.3,z,0,-.342,.342,-1.423,1.423);
+   }
+   vertices267=vertices267.filter(p=>clear267(p,p));
+ }
+ const inner267=p=>Math.abs(p[0])<30.42&&p[1]>-32.57&&p[1]<-1.209;
+ function clear267(p,q){
+   if(!inner267(p)||!inner267(q))return false;
+   for(const s of solids267){
+     const x=p[0]-s.x,z=p[1]-s.z,dx=q[0]-p[0],dz=q[1]-p[1];
+     const u=s.cs*x-s.sn*z,v=s.sn*x+s.cs*z,du=s.cs*dx-s.sn*dz,dv=s.sn*dx+s.cs*dz;
+     if(Math.min(u,u+du)>s.r||Math.max(u,u+du)<s.l||Math.min(v,v+dv)>s.t||Math.max(v,v+dv)<s.b)continue;
+     let t0=0,t1=1;
+     if(Math.abs(du)>1e-8){
+       const a=(s.l-u)/du,b=(s.r-u)/du;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))
+     }
+     if(Math.abs(dv)>1e-8){
+       const a=(s.b-v)/dv,b=(s.t-v)/dv;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))
+     }
+     if(t0<=t1)return false
+   }
+   return true
+ }
+ function routeTo267(a,b){
+   if(clear267(a,b))return [a,b];
+   const nodes=[a,b,...vertices267],closed=[],cost=nodes.map(()=>Infinity),prev=[];cost[0]=0;
+   for(let i=0;i<nodes.length;i++){
+     let pick=-1,z=Infinity;
+     for(let k=0;k<nodes.length;k++)if(!closed[k]&&cost[k]<Infinity){
+       const w=cost[k]+distance267(nodes[k],b);
+       if(w<z){pick=k;z=w}
+     }
+     if(pick===-1)break;
+     if(pick===1){let k=1,path=[b];while(k!==0){k=prev[k];path.unshift(nodes[k])}return path}
+     closed[pick]=true;
+     for(let k=1;k<nodes.length;k++)if(!closed[k]){
+       const v=cost[pick]+distance267(nodes[pick],nodes[k]);
+       if(v+.00001<cost[k]&&clear267(nodes[pick],nodes[k])){cost[k]=v;prev[k]=pick}
+     }
+   }
+   return null
+ }
+ function reset267(){
+   pressed267.clear();padVec267.x=padVec267.z=0;time267=0;
+   const k=padPointer267;padPointer267=null;
+   if(k!==null&&pad267.hasPointerCapture(k))try{pad267.releasePointerCapture(k)}catch{}
+   pad267.classList.remove('xa-pushed');knob267.style.transform='translate(0,0)';
+   if(pan){const h=pan.id;pan=null;if(view.hasPointerCapture(h))try{view.releasePointerCapture(h)}catch{}}
+ }
+ function keysOK267(){return root.open&&isAisle()&&!showPic&&!transition&&root.matches(':modal')&&!window.way266?.covered?.()}
+ function adjust267(e){
+   const rect=pad267.getBoundingClientRect(),x=e.clientX-rect.left-rect.width*.5,z=e.clientY-rect.top-rect.height*.5;
+   const radius=.326*rect.width,dist=Math.hypot(x,z),fac=Math.min(1,(Math.max(0,dist-3)/(radius-3)))/Math.max(.00001,dist);
+   padVec267.x=x*fac;padVec267.z=z*fac;
+   knob267.style.transform='translate('+(padVec267.x*radius)+'px,'+(padVec267.z*radius)+'px)';
+ }
+ pad267.addEventListener('pointerdown',e=>{
+   if(!keysOK267()||padPointer267!==null||e.button!==0)return;
+   e.preventDefault();e.stopPropagation();padPointer267=e.pointerId;
+   try{pad267.setPointerCapture(e.pointerId)}catch{}pad267.classList.add('xa-pushed');adjust267(e)
+ });
+ pad267.addEventListener('pointermove',e=>{if(padPointer267===e.pointerId){e.preventDefault();adjust267(e)}});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])pad267.addEventListener(type,e=>{
+    if(padPointer267===e.pointerId){padPointer267=null;padVec267.x=padVec267.z=0;knob267.style.transform='translate(0,0)';pad267.classList.remove('xa-pushed')}
+ });
+ addEventListener('keyup',e=>{pressed267.delete(e.code)},true);
+ addEventListener('blur',reset267);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset267()});
+ function moveFeet267(now){
+   const dt=Math.min(.065,Math.max(0,(now-(time267||now-16))/1000));time267=now;
+   if(transition||!isAisle()||document.hidden||window.way266?.covered?.())return;
+   const key=x=>+pressed267.has('Key'+x);
+   let x=padVec267.x+key('D')-key('A'),z=padVec267.z+key('S')-key('W');
+   if(Math.hypot(x,z)<.003)return;
+   const m=dt*3.85/Math.max(1,Math.hypot(x,z));
+   const localQ=room().group.getWorldQuaternion(new T.Quaternion()).invert().multiply(look);
+   const forward=V(0,0,-1).applyQuaternion(localQ);forward.y=0;forward.normalize();
+   const dx=(-forward.z*x-forward.x*z)*m,dz=(forward.x*x-forward.z*z)*m;
+   let p=xy267(here267()),q=cp267(p[0]+dx,p[1]+dz);
+   if(!clear267(p,q)){
+      let best=0,candidate=p;
+      const tangents=[[1,0],[0,1]];
+      for(const s of solids267)if(Math.hypot(p[0]-s.x,p[1]-s.z)<4.7)tangents.push([s.cs,-s.sn],[s.sn,s.cs]);
+      for(const [tx,tz] of tangents){
+        const run=tx*dx+tz*dz,slide=[p[0]+run*tx,p[1]+run*tz];
+        if(Math.abs(run)>best&&clear267(p,slide)){candidate=slide;best=Math.abs(run)}
+      }
+      q=candidate
+   }
+   if(q===p)return;
+   if(lastPad267!==-1){lastPad267=-1;for(const b of trip.children)b.setAttribute('aria-pressed','false');tip267.classList.add('xa-soft')}
+   glass.position.copy(local([q[0],1.94,q[1]]));dirtyView=true;
+ }
+ function gotoCam(eye,aim,fixedQ=null){
+   reset267();
+   if(!solids267)buildWalk267();
+   const p=local(eye),a=fixedQ?null:local(aim);
    camStart.copy(glass.quaternion);
-   to.setFromRotationMatrix(new T.Matrix4().lookAt(p,a,V(0,1,0)));look.copy(to);
-   const span=glass.position.distanceTo(p);
-   transition={t:performance.now(),ms:motionOff()?0:Math.max(510,Math.min(1890,span*65+265),camStart.angleTo(to)*437),p0:glass.position.clone(),p,q0:camStart.clone(),q:to.clone(),projection:glass.projectionMatrix.clone()};
+   if(fixedQ)to.copy(fixedQ);else to.setFromRotationMatrix(new T.Matrix4().lookAt(p,a,V(0,1,0)));
+   look.copy(to);
+   const s=here267(),start=xy267(s);
+   route267=routeTo267(start,[eye[0],eye[2]]);
+   if(!route267){dirtyView=true;lastSize='';transition=null;look.copy(glass.quaternion);return}
+   let dist=0;
+   const knots=route267.map((v,k)=>{if(k)dist+=distance267(v,route267[k-1]);return dist});
+   const sample=(v,pos)=>{
+      const d=v*dist;let i=1;
+      while(i<knots.length-1&&knots[i]<d)i++;
+      const u=(d-knots[i-1])/Math.max(1e-8,knots[i]-knots[i-1]),b=route267[i-1],c=route267[i];
+      pos.copy(local([b[0]+u*(c[0]-b[0]),s.y+(eye[1]-s.y)*v,b[1]+u*(c[1]-b[1])]))
+   };
+   transition={t:performance.now(),ms:motionOff()?0:Math.max(550,Math.min(2380,dist*57+435),camStart.angleTo(to)*467),p0:glass.position.clone(),p,q0:camStart.clone(),q:to.clone(),projection:glass.projectionMatrix.clone(),sample};
    dirtyView=true;lastSize='';window.xgScoreCue?.('page')
  }
  function viewMode(open){
    root.classList.toggle('xa-hall',open);article.hidden=open;trip.hidden=!open;home.hidden=open;
+   pad267.hidden=tip267.hidden=!open;
    get('h2').textContent=open?'沿着天光逛展厅':'课余，去哪儿？';
-   get('header small').textContent=open?'点展品走近，拖动画面环顾':'温泉校区　·　大学生活动中心'
+   get('header small').textContent=open?'大学生活动中心　·　九个展位':'温泉校区　·　大学生活动中心'
  }
- function walk(i=0){
+ function walk(i=0,original=null){
    if(!root.open||showPic)return;
-   const s=stops[i];current={id:'hall'};pan=null;++loadId;viewMode(true);
-   if(i!==3)aisle=i;
-   for(let n of trip.children)n.setAttribute('aria-pressed',String(+n.dataset.stop===i));
+   const s=stops[i]||stops[0];current={id:'hall'};pan=null;++loadId;viewMode(true);
+   aisle=stops[i]?i:0;lastPad267=original?.pad??aisle;
+   for(let n of trip.children)n.setAttribute('aria-pressed',String(+n.dataset.stop===lastPad267));
    for(let n of tabbar.children){
      n.setAttribute('aria-pressed','false');n.classList.toggle('xa-seen',!!readNote(n.dataset.moment))
    }
-   gotoCam(s.p,s.a);
+   if(original)gotoCam(original.p,null,original.q);else gotoCam(s.p,s.a);
+   returnPose267=null;trail267.length=0;
  }
- home.onclick=()=>{walk(aisle);trip.children[aisle].focus({preventScroll:true})};
+ function resume267(){walk(aisle,returnPose267);if(trip.children[aisle])trip.children[aisle].focus({preventScroll:true})}
+ function undo267(){
+   if(showPic){seePic(false);return true}
+   if(!isAisle()){const prev=trail267.pop();if(prev)moment(prev,true);else resume267();return true}
+   if(lastPad267!==0||aisle!==0){walk(0);return true}
+   close();return true
+ }
+ home.onclick=resume267;
  const readNote=id=>window.lightTrail235?.snapshot()?.some(a=>a.id==='wq_arts:tour:'+id);
  function label(){
    if(!current)return;
@@ -3950,16 +4152,19 @@ window.xgActivities=(()=>{
  function seePic(on){
    if(on&&(!current||isAisle()||image.hidden||!image.naturalWidth))return;
    showPic=on;magnify.hidden=!on;
-   for(const n of [get('header'),view,article,tabbar,trip])n.inert=on;
+   for(const n of [get('header'),view,article,tabbar,trip,pad267])n.inert=on;
    if(on){
      const cap=current.caption+'　/　'+current.byline+' 供图';
      full.alt=current.caption;full.src=current.photo;get('.xa-zoom p').textContent=cap;
      get('.xa-close').focus({preventScroll:true})
    }else if(root.open)get('.xa-photo').focus({preventScroll:true});
  }
- function moment(id){
+ function moment(id,retrace=false){
    const item=events.find(a=>a.id===id);if(!item||!root.open)return;
-   const cc=config[id];current=item;previous=id;pan=null;aisle=Math.floor(events.indexOf(item)/2);viewMode(false);
+   if(isAisle()){
+       const pos=here267();returnPose267={p:pos.toArray(),q:glass.quaternion.clone(),pad:lastPad267}
+   }else if(current&&current.id!==id&&!retrace){trail267.push(current.id);if(trail267.length>28)trail267.shift()}
+   const cc=config[id];current=item;previous=id;pan=null;viewMode(false);
    get('.xa-loc').textContent=item.date+'　·　'+item.place.replace('温泉校区大学生活动中心','') .replace(/^$/,'大学生活动中心');
    get('h3').textContent=item.title;get('.xa-text').textContent=item.text;
    const url=get('.xa-links a'),more=get('.xa-links a+a');
@@ -3979,9 +4184,9 @@ window.xgActivities=(()=>{
  function reveal(){
    if(!current||isAisle()||!root.open||showPic)return;
    const item=current,id=item.id,b=!slides.get(id);
-   slides.set(id,b);roomState().turns[id]?.(b);roomState().explored=true;
+   if(id==='rhythm')window.xgScoreCue?.(b?'bars267a':'bars267b');slides.set(id,b);roomState().turns[id]?.(b);roomState().explored=true;
    window.lightTrail235?.mark({id:'wq_arts:tour:'+id,campus:'W',title:item.label,action:config[id][6],detail:item.date+'，'+item.title+'。'+item.text,source:{url:item.page,title:'新疆师范大学 · '+item.title}});
-   dirtyView=true;window.xgScoreCue?.('page');label();
+   dirtyView=true;if(id!=='rhythm')window.xgScoreCue?.('page');label();
    get('.xa-try').scrollIntoView({block:'nearest'})
  }
  for(const item of events){
@@ -4006,10 +4211,12 @@ window.xgActivities=(()=>{
    const size=innerWidth+'x'+innerHeight+':'+root.clientHeight;
    if(size!==lastSize){lastSize=size;fit();dirtyView=true}
    if(showPic)return true;
+   moveFeet267(now);
+   if(roomState()?.animate267?.(now,motionOff()))dirtyView=true;
    if(!dirtyView&&!transition)return true;
    if(transition){
      const j=transition,u=j.ms?Math.max(0,Math.min(1,(now-j.t)/j.ms)):1,t=u*u*(3-2*u);
-     glass.position.lerpVectors(j.p0,j.p,t);glass.quaternion.slerpQuaternions(j.q0,j.q,t);
+     j.sample(t,glass.position);glass.quaternion.slerpQuaternions(j.q0,j.q,t);
      for(let i=0;i<16;i++)glass.projectionMatrix.elements[i]=j.projection.elements[i]+(fitted.elements[i]-j.projection.elements[i])*t;
      if(u===1)transition=null
    }else {glass.projectionMatrix.copy(fitted);glass.quaternion.copy(look)}
@@ -4028,7 +4235,7 @@ window.xgActivities=(()=>{
  function close(){
    if(!root.open)return;
    if(showPic)seePic(false);
-   ++loadId;pan=null;root.close();document.body.classList.remove('xg-arts-open');transition=null;current=null;
+   reset267();++loadId;returnPose267=null;trail267.length=0;aisle=0;pan=null;root.close();document.body.classList.remove('xg-arts-open');transition=null;current=null;
    dirty=true;C.updateMatrixWorld(true);if(before?.isConnected)before.focus?.({preventScroll:true});
    if(usable16()&&field15.id==='wq_arts'){R.setViewport(0,0,innerWidth,innerHeight);R.render(scene,C)}
  }
@@ -4037,9 +4244,10 @@ window.xgActivities=(()=>{
  get('.xa-try').onclick=reveal;get('.xa-photo').onclick=()=>seePic(true);get('.xa-close').onclick=()=>seePic(false);
  magnify.onclick=e=>{if(e.target===magnify)seePic(false)};
  addEventListener('keydown',e=>{
-    if(!root.open)return;
+    if(!root.open||window.way266?.covered?.())return;
     e.stopImmediatePropagation();
-    if(e.key==='Escape'){e.preventDefault();if(showPic)seePic(false);else close();return}
+    if(['KeyW','KeyS','KeyA','KeyD'].includes(e.code)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(keysOK267()){e.preventDefault();pressed267.add(e.code)}return}
+    if(e.key==='Escape'){e.preventDefault();undo267();return}
     if(!showPic&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const next=((isAisle()?(e.key==='ArrowLeft'?0:-1):events.indexOf(current))+(e.key==='ArrowLeft'?events.length-1:1))%events.length;
       moment(events[next].id);tabbar.children[next].focus({preventScroll:true});return}
     if(!showPic&&isAisle()&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();walk(Math.max(0,Math.min(2,aisle+(e.key==='ArrowUp'?1:-1))));trip.children[aisle].focus({preventScroll:true});return}
@@ -4050,7 +4258,7 @@ window.xgActivities=(()=>{
  },true);
  view.addEventListener('pointerdown',e=>{
    if(pan){pan.drag=true;return}
-   if(!e.isPrimary||e.button!==0||transition||showPic)return;
+   if((!e.isPrimary&&padPointer267===null)||e.button!==0||transition||showPic)return;
    pan={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};try{view.setPointerCapture(e.pointerId)}catch{}e.preventDefault()
  });
  const move=e=>{
@@ -4082,15 +4290,15 @@ window.xgActivities=(()=>{
       let w=object.getWorldPosition(V()).project(cam);
       coords[name]=[Math.round(innerWidth*(1+w.x)*.5),Math.round(innerHeight*(1-w.y)*.5)]
     }
-    return {active:root.open,id:current?.id||null,aisle,photo:!isAisle()&&!image.hidden&&image.naturalWidth>0,zoom:showPic,moving:!!transition,coords,visible:q.fittings.visible}
+    return {active:root.open,id:current?.id||null,aisle,photo:!isAisle()&&!image.hidden&&image.naturalWidth>0,zoom:showPic,moving:!!transition,coords,visible:q.fittings.visible,local:room().group.worldToLocal(cam.position.clone()).toArray(),quat:cam.quaternion.toArray(),ground:solids267?clear267(xy267(here267()),xy267(here267())):true,walk:!!padPointer267,via:route267,layout:q.plan}
  };
- return {paint,open,close,proof,active:()=>root.open}
+ return {paint,open,close,proof,back:undo267,release:reset267,active:()=>root.open}
 })();
 function title16(id){return id==='wq_arts'?'活动中心 · 校园展厅':'智慧课堂 · 同步观摩'}
 function show16(){const valid=active16()&&field15.mode==='at',inside=valid&&phase16()==='inside',outside=valid&&phase16()==='outside';el('scInto16').hidden=!outside;el('scOut16').hidden=!inside;el('scUse16').hidden=!inside;el('scReset16').hidden=!inside||field15.id!=='kl_tjb104';el('roomToast16').hidden=!inside;document.body.classList.toggle('inside16',!!inside);if(gymMomentButton236)gymMomentButton236.hidden=true;if(!valid)return;
  if(['wq_dorm','kl_dorm231'].includes(field15.id)){const old=field15.id==='kl_dorm231',isOpen=!!q16(field15.id).room.getState().opened;el('facade15').hidden=true;el('scInto16').textContent=q16(field15.id).room.dock22?'飞入窗口':'走进宿舍';el('scUse16').textContent=isOpen?'翻开学期手记':'打开行李箱';el('scOut16').textContent=q16(field15.id).room.dock22?'从桌面起飞':'原路出门';el('scNext15').hidden=inside;el('scReset16').hidden=true;el('scAct15').textContent='查看公寓资料';el('scEyebrow15').textContent=(old?'昆仑':'温泉')+'　/　学生公寓';el('scTitle15').textContent=old?(inside?'老校区的房间':'8号公寓'):(inside?'新的房间':'9号学生公寓');el('scDesc15').textContent=old?(inside?'打开行李箱，把第一本笔记放到桌上。窗外是昆仑城区。':'走进老校区，和伙伴开始新的求学生活。'):(inside?'打开行李箱，把学期的第一本手记放到桌上。':'来到新校区，先安顿好自己的生活。');el('fieldLeave15').textContent=inside?'走出宿舍':'回到校园视角';if(inside){const st=q16(field15.id).room.getState();el('roomToast16').textContent=st.opened?'点桌上的学期手记':'点一下行李箱，安顿下来';if(st.bookExplored)el('roomToast16').hidden=true}return;}if(field15.id==='wq_qixue'){el('facade15').hidden=true;el('scInto16').textContent='走进教室';el('scUse16').textContent='写一句课堂随记';el('scOut16').textContent='原路出门';el('scNext15').hidden=inside;el('scReset16').hidden=true;el('scAct15').textContent='翻开课堂手记';el('scEyebrow15').textContent='温泉　/　齐学楼';el('scTitle15').textContent=inside?'平常的一课':'齐学楼';el('scDesc15').textContent=inside?'推开椅子，给今天这一课记下一句。':'课桌之间，留着一条走向黑板的过道。';el('fieldLeave15').textContent=inside?'走出教室':'回到校园视角';if(inside)el('roomToast16').textContent='点黑板，也可以打开课堂随记';return;}if(['kl_main509','kl_gym'].includes(field15.id)){let gym=field15.id==='kl_gym';el('facade15').hidden=true;el('scInto16').textContent=gym?'走进体育馆 →':'走进研修空间 →';el('scUse16').textContent=gym?'选择另一处座席':'翻阅研修手记';el('scOut16').textContent='原路出门';el('scReset16').hidden=!inside||!gym;el('scReset16').textContent='写下入学愿望';el('scNext15').hidden=inside;el('scAct15').textContent=gym?'查看2024毕业旧档':'查看研修资料';el('scEyebrow15').textContent=gym?'昆仑　/　体育馆':'昆仑　/　教学主楼';el('scTitle15').textContent=gym?(inside?'2026 · 开学典礼':'昆仑体育馆'):(inside?'509 · 青年教师研修手记':'昆仑教学主楼');el('scDesc15').textContent=inside?(gym?'选择蓝色座席，写下自己的入学愿望。':'翻开研修手记，看看老师们怎样备好一堂课。'):(gym?'走进体育馆，回想初来校园。':'从主楼入口走进去，翻开509研修室桌上的手记。');el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';if(inside)el('roomToast16').textContent=gym?'选择一处蓝色座席':'点击讲台中央的金色书页';if(gym){gymMomentUi236(inside);return}if(inside&&!gym&&q16(field15.id).room.getState().readOnce)el('roomToast16').hidden=true;return}
- el('scReset16').textContent='擦净';let art=field15.id==='wq_arts';el('facade15').hidden=true;el('scInto16').textContent=art?'走进展厅 →':'走进课堂 →';el('scUse16').textContent=art?'逛六场活动':'演示拓扑连线';el('scOut16').textContent='原路出门';el('scNext15').hidden=inside;el('scAct15').textContent=art&&inside?'做一张配色卡':'打开现场手记';el('scEyebrow15').textContent=art?'温泉校区':'昆仑　/　田家炳楼';
- el('scTitle15').textContent=inside?title16(field15.id):art?'大学生活动中心':'田家炳楼';el('scDesc15').textContent=inside?(art?'顺着天光往里走，左手边有一扇等你点亮的彩窗。':'点击演示，或拖动连接终端、交换机和路由器，另一端同步呈现过程。'):(art?'走进拱门，找一扇彩窗、一块蓝布或一张简历，看看校园里发生过的六场活动。':'田家炳相信教育是希望。走进2022年智慧教室观摩课，体验今天的分组实践与同步教学。');el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';if(inside){el('roomToast16').textContent=art?'点展品走近 · 拖动环顾':'两间课堂，同一项实践';}}
+ el('scReset16').textContent='擦净';let art=field15.id==='wq_arts';el('facade15').hidden=true;el('scInto16').textContent=art?'走进展厅 →':'走进课堂 →';el('scUse16').textContent=art?'逛九个展位':'演示拓扑连线';el('scOut16').textContent='原路出门';el('scNext15').hidden=inside;el('scAct15').textContent=art&&inside?'做一张配色卡':'打开现场手记';el('scEyebrow15').textContent=art?'温泉校区':'昆仑　/　田家炳楼';
+ el('scTitle15').textContent=inside?title16(field15.id):art?'大学生活动中心':'田家炳楼';el('scDesc15').textContent=inside?(art?'顺着天光往里走，左手边有一扇等你点亮的彩窗。':'点击演示，或拖动连接终端、交换机和路由器，另一端同步呈现过程。'):(art?'走进拱门，找一扇彩窗、一块蓝布或一张简历，看看校园里发生过的九个展位。':'田家炳相信教育是希望。走进2022年智慧教室观摩课，体验今天的分组实践与同步教学。');el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';if(inside){el('roomToast16').textContent=art?'点展品走近 · 拖动环顾':'两间课堂，同一项实践';}}
 window.gymMoment236Proof=()=>q16('kl_gym')?.room?.getState()?.moment||'opening';const gymMomentButton236=document.createElement('button');gymMomentButton236.id='gymMoment236';gymMomentButton236.type='button';gymMomentButton236.hidden=true;el('scInto16').after(gymMomentButton236);gymMomentButton236.onclick=()=>{if(!active16()||field15.id!=='kl_gym'||phase16()!=='outside'||cam16.leg||story20?.guided203?.())return;const r=q16('kl_gym').room;r.changeMoment(r.getState().moment==='graduation'?'opening':'graduation');dirty=true;show16();doTravel16(true)};
  function gymMomentUi236(inside){const r=q16('kl_gym').room,g=r.getState(),grad=g.moment==='graduation';if(inside)window.postcard205?.recordGymMoment(grad?'graduation':'opening');gymMomentButton236.hidden=inside||!!story20?.guided203?.();gymMomentButton236.textContent=grad?'初见 · 2026开学典礼 →':'告别 · 2024毕业典礼 →';el('scInto16').textContent=grad?'告别 · 2024毕业典礼 →':'初见 · 2026开学典礼 →';if(!grad){el('scAct15').textContent='查看2026开学资料';return}el('scTitle15').textContent=inside?'2024 · 毕业典礼':'昆仑体育馆';el('scDesc15').textContent=inside?'回到同一座体育馆，翻开2024年6月5日的毕业影像。':'同一地点，两份纪念。2024毕业与2026开学来自不同年份的档案。';el('scUse16').textContent=g.gradTassel?'已完成拨穗':g.gradReady?'拨穗 · 毕业':'前往授位台';el('scUse16').disabled=!!g.gradTassel;el('scReset16').textContent='写下毕业寄语';el('scReset16').hidden=!inside;el('scAct15').hidden=true;el('roomToast16').textContent=g.gradTassel?'毕业了 · 留一句话':g.gradReady?'点学位帽上的金色帽穗':'前往授位台';}
  function gymGradUse236(hit){const r=q16('kl_gym').room,g=r.getState();if(!g.gradReady){const a=r.gradPose,P=C.position.clone(),A=target.clone(),face=q16('kl_gym').face,axis=P.clone().addScaledVector(face.basis.right,-P.clone().sub(face.ground).dot(face.basis.right)),p=window.makeV16GuidedPath(T,[P,axis,a.aisle.clone(),a.eye.clone()],[A,a.look.clone(),a.look.clone(),a.look.clone()],{corner:.10,weight:.55,minPitch:-.85,maxPitch:.5});r.markGradReady();cam16.leg={p:p.cp,a:p.ca,start:performance.now(),dur:reduce?650:1700,to:'inside',pEnd:a.eye.clone(),aEnd:a.look.clone()};el('sceneCard15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent='前往授位台';dirty=true;return true}if(!g.gradTassel&&r.interact(hit||{object:r.gradCap})?.gradTassel){window.lightTrail235?.mark({id:'kl_gym:graduation',campus:'K',title:'昆仑体育馆 · 2024毕业',action:'拨穗、告别',detail:'象征性完成一次毕业拨穗。'});dirty=true;show16();return true}return false}
@@ -4108,9 +4316,15 @@ const storyRoomFov244=id=>{if(!['kl_main509','kl_tjb104'].includes(id))return nu
 const artFov241=()=>Math.min(111,Math.max(68,2*Math.atan(Math.tan(.75)/C.aspect)*180/Math.PI));const dormFov234=()=>innerWidth<innerHeight?58:66,baseFov234=()=>innerWidth<650?50:44;function dormAim234(r){let p=innerWidth<innerHeight,st=r.getState(),v=Math.max(0,Math.min(1,((st.progress||0)-.20)/.80));v=v*v*(3-2*v);return (p?r.portraitAim234:r.look).clone().lerp(p?r.portraitUnpackedAim234:r.unpackedAim234,v);}function syncDormFraming234(){if(!usable16()||!cam16.aim)return;const r=q16(field15.id)?.room;if(!r?.wideRoom234)return;const a=dormAim234(r);if(a.distanceToSquared(cam16.aim.a)>1e-9){cam16.aim.a.copy(a);paintHeld16()}}function roomLens234(v){if(Math.abs(C.fov-v)>.001){C.fov=v;C.updateProjectionMatrix();}}
 function doTravel16(enter){if(field15?.id==='wq_arts'&&enter){const v=q16(field15.id)?.room?.group?.xgExhibition;if(v)v.fittings.visible=true}if(!active16()||field15.mode!=='at'||cam16.leg)return;let id=field15.id,site=q16(id),r=site.room,f=site.face,finalAim=aimRoom16(r,id);if(enter&&phase16()==='inside'||!enter&&phase16()!=='inside')return;
  const P=C.position.clone(), A0=target.clone(), pp=enter?[P,r.approach.clone(),r.door.clone(),r.inner.clone(),r.focus.clone()]:[P,r.inner.clone(),r.door.clone(),r.approach.clone(),f.facadeEye.clone()],aa=enter?[A0,f.doorMid.clone().add(V(0,.65,0)),r.inner.clone().add(V(0,.2,0)),r.look.clone(),finalAim]:[A0,r.look.clone(),f.doorMid.clone().add(V(0,.60,0)),f.facadeLook.clone()];
- cam16.id=id;cam16.phase=enter?'entering':'exiting';cam16.panX=cam16.panY=0;cam16.press=null;const g16=window.makeV16RoomGuide(T,r,f,P,A0,enter,finalAim);cam16.leg={p:g16.cp,a:g16.ca,start:performance.now(),dur:(r.dock22?.valid?(enter?7200:4200):(enter?3700:3100))*(reduce?.35:1),to:enter?'inside':'outside',wideRoom234:!!r.wideRoom234,artsRoom241:id==='wq_arts',storyRoom244:storyRoomFov244(id)!==null?id:null,bookExitLens509:!enter&&id==='kl_main509'?C.fov:null,pEnd:r.dock22?.valid?g16.cp.getPoint(1):pp.at(-1),aEnd:r.dock22?.valid?g16.ca.getPoint(1):aa.at(-1)};el('sceneCard15').hidden=true;el('roomToast16').hidden=true;el('fieldLeave15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent=r.dock22?(enter?'穿过窗户 · 飞向桌面':'从H垫起飞 · 返回窗外'):(enter?'沿门廊进入　·　直接到达':'沿门廊退出　·　直接到达');dirty=true;}
-function drawTravel16(now){let f=cam16.leg;if(!f)return false;if(!field15||field15.id!==cam16.id){clear16();return false}let u=Math.min(1,glideTime202(f,now,f.start)/f.dur),v=u*u*(3-2*u);if(f.wideRoom234||f.artsRoom241||f.storyRoom244){let z=f.to==='inside'?Math.max(0,Math.min(1,(u-.45)/.34)):Math.max(0,Math.min(1,1-u/.45));z=z*z*(3-2*z);roomLens234(baseFov234()+((f.bookExitLens509??(f.storyRoom244?storyRoomFov244(f.storyRoom244):f.artsRoom241?artFov241():dormFov234()))-baseFov234())*z);}if(f.bookLens509)roomLens234(f.bookLens509.from+(f.bookLens509.to-f.bookLens509.from)*v);setCam(f.p.getPoint(v),f.a.getPoint(v));if(u>=1){if(f.artsRoom241&&f.to==='outside'){const v=q16('wq_arts').room.group.xgExhibition;if(v)v.fittings.visible=false}cam16.phase=f.to;cam16.leg=null;cam16.panX=cam16.panY=0;cam16.press=null;cam16.aim={p:f.pEnd.clone(),a:f.aEnd.clone()};field15.focus.copy(f.pEnd);field15.look.copy(f.aEnd);setCam(f.pEnd,f.aEnd);el('sceneCard15').hidden=false;el('fieldLeave15').hidden=false;el('flightHint16').hidden=true;display15();show16()}R.render(scene,C);dirty=false;return true}
-function clear16(){if(cam16.id==='wq_arts'){window.xgActivities?.close();const v=q16(cam16.id)?.room.group.xgExhibition;if(v)v.fittings.visible=false}if(gymMomentButton236)gymMomentButton236.hidden=true;el('scUse16').disabled=false;el('scAct15').hidden=false;glowHide232();if(['wq_dorm','kl_dorm231','wq_arts','kl_main509','kl_tjb104'].includes(cam16.id))roomLens234(baseFov234());cam16.id=null;cam16.phase='outside';cam16.leg=null;cam16.aim=null;cam16.press=null;cam16.panX=cam16.panY=0;el('roomToast16').hidden=true;el('flightHint16').hidden=true;b15().remove('inside16');for(let s of ['scInto16','scOut16','scUse16','scReset16'])el(s).hidden=true}
+ cam16.id=id;cam16.phase=enter?'entering':'exiting';cam16.panX=cam16.panY=0;cam16.press=null;const g16=window.makeV16RoomGuide(T,r,f,P,A0,enter,finalAim);cam16.leg={p:g16.cp,a:g16.ca,start:performance.now(),dur:(r.dock22?.valid?(enter?8350:5800):(enter?3700:3100))*(reduce?.35:1),to:enter?'inside':'outside',wideRoom234:!!r.wideRoom234,artsRoom241:id==='wq_arts',storyRoom244:storyRoomFov244(id)!==null?id:null,bookExitLens509:!enter&&id==='kl_main509'?C.fov:null,pEnd:r.dock22?.valid?g16.cp.getPoint(1):pp.at(-1),aEnd:r.dock22?.valid?g16.ca.getPoint(1):aa.at(-1)};el('sceneCard15').hidden=true;el('roomToast16').hidden=true;el('fieldLeave15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent=r.dock22?(enter?'穿过窗户 · 飞向桌面':'从H垫起飞 · 返回窗外'):(enter?'沿门廊进入　·　直接到达':'沿门廊退出　·　直接到达');dirty=true;}
+function drawTravel16(now){let f=cam16.leg;if(!f)return false;if(!field15||field15.id!==cam16.id){clear16();return false}let u=Math.min(1,glideTime202(f,now,f.start)/f.dur),v=u*u*(3-2*u);if(f.wideRoom234||f.artsRoom241||f.storyRoom244){let z=f.to==='inside'?Math.max(0,Math.min(1,(u-.45)/.34)):Math.max(0,Math.min(1,1-u/.45));z=z*z*(3-2*z);roomLens234(baseFov234()+((f.bookExitLens509??(f.storyRoom244?storyRoomFov244(f.storyRoom244):f.artsRoom241?artFov241():dormFov234()))-baseFov234())*z);}if(f.bookLens509)roomLens234(f.bookLens509.from+(f.bookLens509.to-f.bookLens509.from)*v);let pos=f.p.getPoint(v),aim=f.a.getPoint(v);
+ if(f.artsRoom241&&f.to==='inside'){
+   const end=f.aEnd.clone().sub(f.pEnd),look=end.clone().setY(0).normalize();
+   look.y=end.y/Math.hypot(end.x,end.z)*sstep(.68,.995,u);
+   aim=pos.clone().addScaledVector(look,11);
+ }
+ setCam(pos,aim);if(u>=1){if(f.artsRoom241)displays265();cam16.phase=f.to;cam16.leg=null;cam16.panX=cam16.panY=0;cam16.press=null;cam16.aim={p:f.pEnd.clone(),a:f.aEnd.clone()};field15.focus.copy(f.pEnd);field15.look.copy(f.aEnd);setCam(f.pEnd,f.aEnd);el('sceneCard15').hidden=false;el('fieldLeave15').hidden=false;el('flightHint16').hidden=true;display15();show16()}R.render(scene,C);dirty=false;return true}
+function clear16(){if(cam16.id==='wq_arts'){window.xgActivities?.close()}if(gymMomentButton236)gymMomentButton236.hidden=true;el('scUse16').disabled=false;el('scAct15').hidden=false;glowHide232();if(['wq_dorm','kl_dorm231','wq_arts','kl_main509','kl_tjb104'].includes(cam16.id))roomLens234(baseFov234());cam16.id=null;cam16.phase='outside';cam16.leg=null;cam16.aim=null;cam16.press=null;cam16.panX=cam16.panY=0;el('roomToast16').hidden=true;el('flightHint16').hidden=true;b15().remove('inside16');for(let s of ['scInto16','scOut16','scUse16','scReset16'])el(s).hidden=true}
 function usable16(){return phase16()==='inside'&&field15?.mode==='at'&&!nb15.isOpen&&!cam16.leg}
 function use16(hit=null){if(!usable16())return;if(field15.id==='wq_arts'&&!hit)return window.xgActivities.open();if(field15.id==='wq_arts'&&hit?.object?.userData?.action==='palette-cycle')return window.xgActivities.open('heart');if(field15.id==='wq_arts'&&hit?.object?.userData?.exhibit)return window.xgActivities.open(hit.object.userData.exhibit);if(field15.id==='kl_gym'&&q16('kl_gym').room.getState().moment==='graduation')return gymGradUse236(hit);if(field15.id==='kl_gym'&&!hit)return chooseOpenSeat203();const r=q16(field15.id).room;let q=hit;if(!q){let obj=([ 'wq_dorm','kl_dorm231'].includes(field15.id)&&r.getState().opened?r.bookTarget:null)||r.targets.find(x=>x.userData?.action==='cycle'||x.userData?.action==='draw'||x.userData?.action==='write')||r.targets[0];q={object:obj,uv:new T.Vector2(.50,.50)}}let prev235=r.getState?.()||{},x=r.interact(q);if(!x)return;if(field15.id==='wq_arts'&&(r.getState?.()?.paletteChanges||0)>(prev235.paletteChanges||0))window.lightTrail235?.mark({id:'wq_arts:colour',campus:'W',title:'大学生活动中心',action:'共绘心光 · 留一组色彩',detail:'以《心象》展览的共同创作为灵感，为原创纸雕选择一组色彩。',source:{title:'心理学院《心象》主题展报道',url:'https://xl.xjnu.edu.cn/info/1039/4011.htm'}});if(field15.id==='kl_main509'&&r.getState?.()?.readOnce===true){window.lightTrail235?.mark({id:'kl_main509:page',campus:'K',title:'教学主楼509',action:'翻阅教师研修手记',detail:'翻阅2023年青年教师能力提升培训手记。',source:{title:'青年教师能力提升培训',url:'https://cei.xjnu.edu.cn/info/1231/1311.htm'}});if(r.getState().page===2)window.lightTrail235?.mark({id:'kl_main509:mentor',campus:'K',title:'前辈的服务履历',action:'翻到校史人物页',detail:'潘进桢1979年到校，后来曾任高校师资培训中心主任，人物回忆见2024年9月9日校工会博雅轩座谈。',source:{title:'致敬老一辈教育工作者座谈会',url:'https://www.xjnu.edu.cn/info/1069/3651.htm'}})}if(x.book){if(dormBook234.open(field15.id,r)){cam16.actions++;dirty=true}return}glowDone232(field15.id,q.object);if(field15.id==='kl_gym')openSeat203Show=true;cam16.actions++;if(['wq_dorm','kl_dorm231'].includes(field15.id)){feedback16(x.unpack?'把学期的第一本手记放在桌上。':'把这份新生活，再收进箱里。');el('scUse16').textContent=x.unpack?'翻开学期手记':'打开行李箱';input19?.refresh();shell19?.refresh?.();return}if(field15.id==='wq_qixue'){note15('wq_qixue',true);return}const z=r.getState?.()||{};if(['kl_main509','kl_gym'].includes(field15.id)){if(x.pose&&C.position.distanceTo(x.pose.eye)>.25){let a=x.pose,P=C.position.clone(),A=target.clone(),face=q16(field15.id).face,axis=P.clone().addScaledVector(face.basis.right,-P.clone().sub(face.ground).dot(face.basis.right)),pp=[P,axis,a.aisle.clone(),a.eye.clone()],aa=[A,a.look.clone(),a.look.clone(),a.look.clone()],g=window.makeV16GuidedPath(T,pp,aa,{corner:.10,weight:.55,minPitch:-.85,maxPitch:.5});cam16.leg={p:g.cp,a:g.ca,start:performance.now(),dur:reduce?650:1700,to:'inside',bookLens509:field15.id==='kl_main509'?{from:C.fov,to:bookClose509Fov(a.eye,a.look)}:null,pEnd:a.eye.clone(),aEnd:a.look.clone()};el('sceneCard15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent=field15.id==='kl_gym'?'直接就座':'查看书页'}feedback16(field15.id==='kl_gym'?'已选 '+x.seatLabel:['研修手记','研修进行时','前辈的服务履历','回到教学实践'][x.page]||'研修手记已翻页');return}
  feedback16(field15.id==='wq_arts'?'这组色彩已留在纸雕上':'拓扑演示已同步到议课厅');}
@@ -4199,7 +4413,13 @@ const v17Print=window.makePrint17?.(T,zone15);
 const v17Hero=window.makeHero17?.(T,L,A,detail);
 const v17Inside=window.makeV17Interior?.(T,{hall,room,detail,interiors16,optic,scene});
 
-function frame17(){fieldAtelier.update();const near=actualCampus230(),k=near||region(state),far=!!transit&&!near,low=window.v15Quality==='low';place18?.update(C,k,low,far);v17Hero?.update?.(C,near==='W'&&!epsOpen&&!optic.active(),low);v17Print?.update?.(C,k,low,far);grounds16.update?.(C,low);nativeGrove17?.setLow?.(low);v17Inside?.update?.(C,k,low,far);}
+function displays265(){
+ const site=sites15.wq_arts?.site16;if(!site)return;
+ const v=site.room?.group?.xgExhibition;if(!v)return;
+ const gate=site.face.doorMid,near=actualCampus230()==='W'&&C.position.y<40&&C.position.distanceToSquared(gate)<4900;
+ v.fittings.visible=!!(near||cam16.id==='wq_arts'&&cam16.phase!=='outside')
+}
+function frame17(){displays265();fieldAtelier.update();const near=actualCampus230(),k=near||region(state),far=!!transit&&!near,low=window.v15Quality==='low';place18?.update(C,k,low,far);v17Hero?.update?.(C,near==='W'&&!epsOpen&&!optic.active(),low);v17Print?.update?.(C,k,low,far);grounds16.update?.(C,low);nativeGrove17?.setLow?.(low);v17Inside?.update?.(C,k,low,far);}
 
 const wel=el('welcomeX'),iv=el('introMovie'),menu=el('menuX');let menuWasOpen=false;
  el('pickFree').querySelector('small').textContent='点手记选地点，自动飞过去；也可以自己操控。手机推荐横屏，电脑用键鼠。';
@@ -4452,7 +4672,12 @@ function hallSelectLens20(active){const to=active?(innerWidth<innerHeight?96:55)
 // The seat-selection panorama owns its lens while visible. Resize the canvas and aspect normally, but do not reset that lens to the exterior default before recomputing its composition.
 window.hallOwnsViewportLens250=()=>hallActive20()&&hallSeat20==='select'&&hallPhase20==='inside';
 addEventListener('resize',()=>requestAnimationFrame(()=>{if(window.hallOwnsViewportLens250())hallSelectLens20(true)}));
-function startInside20(index='select'){if(!hallActive20())return false;const s=index==='select'?ar20.select:ar20.seats[index]||ar20.seats[1],tr=ar20.enter(C.position,C.quaternion,s.index);if(!tr)return false;hallPhase20='entering';if(index==='select')hallSelectLens20(true);startMotion19(tr,false,()=>{hallSeat20=s.index;if(typeof s.index==='number')hallPrevious20=s.index;hallPhase20='inside';settleHall20(s.p,s.a);hallSelectLens20(s.index==='select');notifyHall20('host20Enter')});return true}
+function aisleLens265(track,p,a,beg,end){
+ // The audience looks ahead at the stage. Side-stepping into a row never turns to the aisle wall.
+ const focus=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(p,a,V(0,1,0)));
+ softAim265(track,C.quaternion,focus,beg,end,Math.min(3.85,.68+track.total/9.15))
+}
+function startInside20(index='select'){if(!hallActive20())return false;const s=index==='select'?ar20.select:ar20.seats[index]||ar20.seats[1],tr=ar20.enter(C.position,C.quaternion,s.index);if(!tr)return false;hallPhase20='entering';if(index==='select')hallSelectLens20(true);aisleLens265(tr,s.p,s.a,.48,.98);startMotion19(tr,false,()=>{hallSeat20=s.index;if(typeof s.index==='number')hallPrevious20=s.index;hallPhase20='inside';settleHall20(s.p,s.a);hallSelectLens20(s.index==='select');notifyHall20('host20Enter')});return true}
 function enterHall20(){if(!hallActive20()||hallPhase20!=='outside'||window.approach19Active?.()||field15.mode!=='at')return false;
  function atDoor(){hallPhase20='outside';settleHall20(ar20.names.doorOut,ar20.names.doorMid);let snapshot=anchorFlight18?.snapshot,alreadyDocked=dockContext22?.id==='wq_auditorium'&&dockContext22?.mode==='guide'&&dockContext22?.phase==='interact',far=!alreadyDocked&&(!snapshot||snapshot.position[1]>9||V(...snapshot.position).distanceTo(ar20.names.doorOut)>20);
   if(far&&(story20?.guided203?.()||hallEvents271.selected()==='graduation')&&typeof window.onHandoff20==='function'){const tr=ar20.approachHandoff(C.position,C.quaternion);if(tr){tr.duration=.65;hallPhase20='entering';startMotion19(tr,false,()=>{settleHall20(ar20.hand.p,ar20.hand.a);handoff20State={t:performance.now(),duration:reduce?180:850};window.onHandoff20?.(0)});return true}}
@@ -4461,9 +4686,9 @@ function enterHall20(){if(!hallActive20()||hallPhase20!=='outside'||window.appro
  if(C.position.distanceTo(ar20.names.doorOut)>.08){let tr=hallGuideTrack20(C.position.clone(),C.quaternion.clone(),ar20.names.doorMid);if(!tr){noticeFix19('请先从讲堂外侧靠近入口。');return false;}hallPhase20='entering';startMotion19(tr,false,atDoor);return true;}return atDoor();
 }
 function seatHall20(index){if(!hallActive20()||hallPhase20!=='inside'||window.approach19Active?.())return false;if(index===hallSeat20)return true;
- let dst=index==='cap'?ar20.cap:index==='select'?ar20.select:ar20.seats[index];if(!dst)return false;let tr=ar20.exchange(C.position,C.quaternion,hallSeat20,index);if(!tr)return false;hallPhase20='moving';hallSelectLens20(index==='select');startMotion19(tr,false,()=>{if(typeof index==='number')hallPrevious20=index;hallSeat20=index;hallPhase20='inside';settleHall20(dst.p,dst.a);hallSelectLens20(index==='select');notifyHall20('host20Enter')});return true;
+ let dst=index==='cap'?ar20.cap:index==='select'?ar20.select:ar20.seats[index];if(!dst)return false;let tr=ar20.exchange(C.position,C.quaternion,hallSeat20,index);if(!tr)return false;hallPhase20='moving';hallSelectLens20(index==='select');aisleLens265(tr,dst.p,dst.a,.075,.93);startMotion19(tr,false,()=>{if(typeof index==='number')hallPrevious20=index;hallSeat20=index;hallPhase20='inside';settleHall20(dst.p,dst.a);hallSelectLens20(index==='select');notifyHall20('host20Enter')});return true;
 }
-function exitHall20(){if(!hallActive20()||hallPhase20!=='inside'||window.approach19Active?.())return false;let tr=ar20.exit(C.position,C.quaternion,hallSeat20);if(!tr)return false;hallPhase20='exiting';hallSelectLens20(false);startMotion19(tr,false,()=>{hallPhase20='outside';hallSeat20=hallPrevious20=1;settleHall20(ar20.names.doorOut,ar20.names.doorMid);notifyHall20('host20Exit')});return true;}
+function exitHall20(){if(!hallActive20()||hallPhase20!=='inside'||window.approach19Active?.())return false;let tr=ar20.exit(C.position,C.quaternion,hallSeat20);if(!tr)return false;hallPhase20='exiting';hallSelectLens20(false);aisleLens265(tr,ar20.names.doorOut,ar20.names.doorMid,.04,.57);startMotion19(tr,false,()=>{hallPhase20='outside';hallSeat20=hallPrevious20=1;settleHall20(ar20.names.doorOut,ar20.names.doorMid);notifyHall20('host20Exit')});return true;}
 window.aud20={enter:enterHall20,seat:seatHall20,cap:()=>seatHall20('cap'),exit:exitHall20,returnSeat:()=>seatHall20(hallPrevious20),active:()=>hallActive20(),inside:()=>hallActive20()&&hallPhase20==='inside',phase:()=>hallActive20()?hallPhase20:'outside',proof:()=>({phase:hallActive20()?hallPhase20:'outside',busy:!!handoff20State||!!window.approach19Active?.(),active:hallActive20(),seatIndex:hallSeat20,camera:C.position.toArray(),target:target.toArray(),...ar20.proof(C),error:R.getContext().getError()})};
 window.aud20Proof=window.aud20.proof;
 
@@ -4585,7 +4810,7 @@ function dockSteadyGaze22(tr){const from=new T.Euler().setFromQuaternion(tr.quat
 function dockExterior22(id,from,heading,to,look,style='move',strict=false,downQ=null,steady=false){return planGuide202(()=>{const S=localSafety19(id,region(state)==='K');if(strict&&!S.safe.segment(from,to))return null;let tr=ap19.plan({startP:from,startQ:heading,external:to,destP:to,destAim:look,bounds:S.bounds,boxes:S.boxes});if(!tr?.exteriorSafe)return null;if(downQ&&tr.quats.length>1)tr.quats[tr.quats.length-1]=downQ.clone();guideView201(tr);if(downQ&&steady)dockSteadyGaze22(tr);const nominal=style==='land'?Math.max(.92,tr.total/7+.38):style==='local'?Math.max(.85,Math.min(3.6,tr.total/17+.36)):Math.max(1.18,Math.min(5.4,tr.total/31+.4));tr.duration=guideDuration202(tr,nominal);return tr})}
 function dockHold22(ctx,done){const tr={points:[C.position.clone()],quats:[C.quaternion.clone()],cum:[0],total:0,duration:(ctx.automatic225||ctx.guided229) ? .20 : .72};ctx.phase='docked';ctx.stage='hold';dockEvent22(ctx,'pad-contact',{hoverError:C.position.distanceTo(V(...ctx.pad.hover))});startMotion19(tr,false,done)}
 function dockStep22(ctx,phase,stage,track,reverse,done){ctx.phase=phase;ctx.stage=stage;let e=dockEvent22(ctx,stage+'-start',{reverse,safe:track.exteriorSafe!==false,startExpected:(reverse?track.points.at(-1):track.points[0]).toArray()});e.startError=C.position.distanceTo(V(...e.startExpected));let actual=reverse?ap19.reverse(track,C.position,C.quaternion):track;
- if(reverse&&phase==='returning'&&ctx.pad){const subj=ctx.exitSubject263||subject263(ctx.id),p=V(...ctx.pad.hover),padQ=gaze263(p,subj),start=C.quaternion.clone(),direction=p.clone().sub(subj);direction.y=0;direction.normalize();actual.levelQ233=(eye,u)=>{const delta=eye.clone().sub(subj),out=delta.dot(direction),q=out>.35?gaze263(eye,subj,false,padQ):padQ;return blendGaze263(start,q,sstep(0,.40,u))}}
+ if(reverse&&ctx.pad)reverseLens265(ctx,phase,stage,track,actual);
  startMotion19(actual,reverse,()=>{let end=reverse?track.points[0]:track.points.at(-1);dockEvent22(ctx,stage+'-end',{reverse,endError:C.position.distanceTo(end)});done()})}
 /* Virtual H5 camera autopilot lifecycle: land, stationary level, enter; return, rise nearby, release.
    Manual near-point and guided itineraries keep their previous return semantics. */
@@ -4626,7 +4851,7 @@ function autoDockReturn225(f,plan,onEnd){const d=f.dock22,ctx=dockContext22={...
 window.autoNav225Proof=()=>({version:225,last:autoLocal225Last,events:autoLocal225Events.slice(),active:dockContext22?.automatic225===true,stage:dockContext22?.stage||null,position:C.position.toArray(),manual:stick.isActive()});
 
 function dockPlanEntry22(id,snapshot){const pad=dockPad22(id);if(!pad)return externalApproach19(id,snapshot);if(pad.campus!==region(state))return null;
- const src=C.position.clone(),srcQ=C.quaternion.clone(),up=V(...pad.approach),low=V(...pad.hover),aim=subject263(id)||V(...pad.aim),look=aim,upperQ=gaze263(up,aim),landingPose=gaze263(low,aim);
+ const src=C.position.clone(),srcQ=C.quaternion.clone(),up=V(...pad.approach),low=V(...pad.hover),aim=subject263(id)||V(...pad.aim),look=aim,upperQ=gaze263(up,aim),landingPose=gaze263(low,aim,true);
  const S=planGuide202(()=>localSafety19(id,pad.campus==='K'));if(!S.safe(up)||!S.safe(low)||!S.safe.segment(up,low))return null;
  let air=null,landingFrom=src,landingQ=srcQ;
  // Already above the pad? Do not rise just to descend again.
@@ -4634,13 +4859,19 @@ function dockPlanEntry22(id,snapshot){const pad=dockPad22(id);if(!pad)return ext
  if(!direct){air=dockExterior22(id,src,srcQ,up,look,'move',false,upperQ);if(!air)return null;landingFrom=air.points.at(-1);landingQ=air.quats.at(-1)}
  let land=dockExterior22(id,landingFrom,landingQ,low,aim,'land',true,landingPose);if(!land)return null;holdSubject263(land,aim,landingQ);
  const automatic225=snapshot?.autoPilot225===true,guided229=snapshot?.guideCamera229===true,level225=landingPose;let pose={p:land.points.at(-1),q:level225||land.quats.at(-1)},prefix=null;if(pad.viaApproach==='approach'){prefix=dockExterior22(id,pose.p,pose.q,up,aim,'local',true);if(!prefix)return null;pose={p:prefix.points.at(-1),q:prefix.quats.at(-1)}}
- let inside;if(id==='wq_science_a'){const a=aim.clone(),dq=gaze263(pose.p,a),tr=autoTurnTrack225(pose.p,pose.q,dq);tr.destAim=a;tr.exteriorLength=0;inside={route:tr,dest:pose.p.clone(),aim:a,slot:3};}else inside=planGuide202(()=>externalApproach19(id,snapshot,pose));if(!inside?.route?.exteriorSafe)return null;
+ let inside;if(id==='wq_science_a'||sites15[id]?.site16&&sites15[id].focus.distanceTo(pose.p)<.001){
+   const a=aim.clone().setY(pose.p.y),tr=autoTurnTrack225(pose.p,pose.q,level225);
+   tr.destAim=a;tr.exteriorLength=0;tr.threshold265=true;tr.duration=.05;
+   inside={route:tr,dest:pose.p.clone(),aim:a,slot:id==='wq_science_a'?3:null};
+ }else inside=planGuide202(()=>externalApproach19(id,snapshot,pose));if(!inside?.route?.exteriorSafe)return null;
  guideView201(inside.route);inside.route.duration=guideDuration202(inside.route,Math.min(4.6,Math.max(.92,inside.route.total/24+.35)));
  inside.dock22={id,pad,air,land,automatic225,guided229,level225,entry:inside.route,entryParts:[prefix,inside.route].filter(Boolean),returnPose:snapshot?.position?{position:snapshot.position.slice(),yaw:snapshot.yaw,pitch:snapshot.pitch}:null,source:src.toArray()};return inside
 }
 function dockStartArrival22(id,q,mode,onEnd){const p=q.dock22;if(!p){dockContext22=null;startMotion19(q.route,false,()=>{if(q.postAlign229){guideCameraLog229('arrival-align',{id,stationary:true});startMotion19(q.postAlign229,false,onEnd)}else onEnd()});return}const ctx=dockContext22={...p,mode,phase:'approaching',stage:'air'};const parts=p.entryParts||[p.entry],enter=(i=0)=>dockStep22(ctx,'entering',i===parts.length-1?'scene-entry':'scene-link',parts[i],false,()=>{if(i+1<parts.length)return enter(i+1);const arrived=()=>{ctx.phase='interact';ctx.stage='at';dockEvent22(ctx,'scene-arrived');onEnd()};if(q.postAlign229)dockStep22(ctx,'entering','scene-align',q.postAlign229,false,arrived);else arrived()});const land=()=>dockStep22(ctx,'approaching','lower',p.land,false,()=>dockHold22(ctx,()=>enter()));if(p.air)dockStep22(ctx,'approaching','approach',p.air,false,land);else land()}
 function dockGuideRecord22(id,q,tr){let z=guide20_1Record(id,tr,'approach');let d=q.dock22;if(d){let list=[d.air,d.land,...(d.entryParts||[tr])].filter(Boolean);z.start=list[0].points[0].toArray();z.points=list.flatMap((t,i)=>t.points.slice(i?1:0).map(v=>v.toArray()));z.length=list.reduce((a,t)=>a+t.total,0);z.external=list.reduce((a,t)=>a+(t.exteriorLength||0),0);z.externalSafe=list.every(t=>t.exteriorSafe);z.pad=d.pad.hover}return z}
-function dockFreeReturn22(f,onEnd){if(f.auto225&&f.takeoffPlan225){autoDockReturn225(f,f.takeoffPlan225,onEnd);return}const d=f.dock22;if(!d){startMotion19(ap19.reverse(f.route19,C.position,C.quaternion),true,onEnd);return}const ctx=dockContext22={...d,mode:'free',phase:'returning',stage:'scene-exit'};const done=()=>{dockEvent22(ctx,'original-pose',{positionError:C.position.distanceTo(V(...d.source))});dockLast22={id:ctx.id,mode:'free',stage:'departed',position:C.position.toArray(),source:d.source};dockContext22=null;onEnd()};const air=()=>d.air?dockStep22(ctx,'departing','return-flight',d.air,true,done):done();const launch=()=>dockStep22(ctx,'departing','lift',d.land,true,air);const parts=(d.entryParts||[d.entry]).slice().reverse();const back=(i=0)=>dockStep22(ctx,'returning',i?'scene-link-exit':'scene-exit',parts[i],true,()=>i+1<parts.length?back(i+1):dockHold22(ctx,launch));back()}
+function dockFreeReturn22(f,onEnd){if(f.auto225&&f.takeoffPlan225){autoDockReturn225(f,f.takeoffPlan225,onEnd);return}const d=f.dock22;if(!d){const route=f.route19,back=ap19.reverse(route,C.position,C.quaternion);
+ if(route.first265)softAim265(back,C.quaternion,route.first265,.07,.95,.91);
+ startMotion19(back,true,onEnd);return}const ctx=dockContext22={...d,mode:'free',phase:'returning',stage:'scene-exit'};const done=()=>{dockEvent22(ctx,'original-pose',{positionError:C.position.distanceTo(V(...d.source))});dockLast22={id:ctx.id,mode:'free',stage:'departed',position:C.position.toArray(),source:d.source};dockContext22=null;onEnd()};const air=()=>d.air?dockStep22(ctx,'departing','return-flight',d.air,true,done):done();const launch=()=>dockStep22(ctx,'departing','lift',d.land,true,air);const parts=(d.entryParts||[d.entry]).slice().reverse();const back=(i=0)=>dockStep22(ctx,'returning',i?'scene-link-exit':'scene-exit',parts[i],true,()=>i+1<parts.length?back(i+1):dockHold22(ctx,launch));back()}
 function dockRetreat22(s,expected=null){const ctx=dockContext22;if(!ctx||expected&&ctx.id!==expected)return null;if(ctx.phase==='departed'){dockLast22={id:ctx.id,mode:ctx.mode,stage:'departed',position:C.position.toArray(),pad:ctx.pad.hover};dockContext22=null;return 'left'}if(ctx.phase!=='interact')return 'moving';
  if(s.field){const q=storyLeaveField20(s);if(q!=='left')return q}else if([1,2,4,6].includes(s.state)){return guideExitSlot20_1()?'moving':false}
  if(ctx.id==='wq_science_a'&&s.state===3&&C.position.distanceTo(V(...ctx.pad.hover))<.14){
@@ -4651,7 +4882,8 @@ function dockRetreat22(s,expected=null){const ctx=dockContext22;if(!ctx||expecte
  let prefix=null,fromPad=from,fromPadQ=fromQ;if(pad.viaApproach==='approach'){prefix=dockExterior22(ctx.id,from,fromQ,up,aim,'local',false,downQ);if(!prefix)return false;fromPad=prefix.points.at(-1);fromPadQ=prefix.quats.at(-1)}let back=dockExterior22(ctx.id,fromPad,fromPadQ,hover,aim,'local',!!prefix,downQ,!!prefix);if(!back)return false;if(ctx.mode==='guide'){if(prefix)guideDirectional229(prefix,{});guideDirectional229(back,{})}
  // Back away without swinging the camera along the outward travel vector.
  if(prefix)holdSubject263(prefix,subject,fromQ);
- holdSubject263(back,subject,prefix?prefix.quats.at(-1):fromQ,false,downQ);
+ const backQ=prefix?prefix.quats.at(-1):fromQ;
+ softAim265(back,backQ,downQ,0,.86,.65);
  const lift=dockExterior22(ctx.id,back.points.at(-1),back.quats.at(-1),up,up.clone().addScaledVector(V(0,0,-1).applyQuaternion(downQ),12),'land',true,downQ,true);if(!lift)return false;lift.levelQ233=()=>downQ.clone();
  storyReleaseExterior201();storyRebase201();hideTransportInfo();
  const launch=()=>{const go=()=>dockStep22(ctx,'departing','lift',lift,false,()=>{ctx.phase='departed';ctx.stage='departed';dockEvent22(ctx,'departed');dirty=true});if(C.quaternion.angleTo(downQ)>.0001)dockStep22(ctx,'docked','takeoff-level',autoTurnTrack225(C.position.clone(),C.quaternion.clone(),downQ),false,go);else go()};
@@ -4664,8 +4896,8 @@ function startMotion19(track,reverse,onEnd){
 }
 window.approach19Frame=(now)=>{
  let f=flightMotion19.job;if(!f)return false;let u=Math.max(0,Math.min(1,glideTime202(f,now,f.started)/f.dur)),z=f.reverse?ap19.sampleReverse(f.track,u):ap19.sample(f.track,ap19.ease(u));
- if(f.track.levelQ233)z.q=f.track.levelQ233(z.p,ap19.ease(u));
- C.position.copy(z.p);C.quaternion.copy(z.q);C.up.set(0,1,0);C.updateMatrixWorld(true);target.copy(z.p).add(C.getWorldDirection(V()).multiplyScalar(12));
+ if(f.track.levelQ233)z.q=f.track.levelQ233(z.p,ap19.ease(u),u);
+ C.position.copy(z.p);C.quaternion.copy(z.q);C.up.set(0,1,0);C.updateMatrixWorld(true);displays265();target.copy(z.p).add(C.getWorldDirection(V()).multiplyScalar(12));
  let step=z.p.distanceTo(f.last);if(f.firstStep===null&&step>1e-6)f.firstStep=step;let dt=Math.max(.001,(now-f.lastTime)/1000);f.peak=Math.max(f.peak,step/dt);f.last.copy(z.p);f.lastTime=now;
  R.render(scene,C);dirty=false;
  if(u>=1){flightMotion19.last={reverse:f.reverse,start:f.first,end:z.p.toArray(),firstStep:f.firstStep,lastStep:step,elapsed:f.dur/1000,maxSpeed:f.peak};flightMotion19.job=null;f.onEnd();dirty=true;}
@@ -4844,14 +5076,14 @@ function makeGuideTiming202(tr){if(!tr||tr.total<.1||tr.timing202)return tr;cons
  // Every original turn remains a sampling station; subdivide long straight legs to bound acceleration.
  let nodes=[0],caps=[0],vCruise=52,acc=44,sideAcc=24;
  function cornerCap(i){if(i<=0||i>=P.length-1)return 0;let a=P[i].clone().sub(P[i-1]),b=P[i+1].clone().sub(P[i]),la=a.length(),lb=b.length();if(la<1e-7||lb<1e-7)return 5;let cos=a.dot(b)/(la*lb),th=Math.acos(Math.max(-1,Math.min(1,cos)));if(th<.005)return vCruise;let rr=Math.max(.10,Math.min(la,lb)/(2*Math.sin(th*.5)));return Math.min(vCruise,Math.sqrt(sideAcc*rr));}
- for(let i=1;i<c.length;i++){let len=c[i]-c[i-1],n=Math.max(1,Math.ceil(len/2));for(let j=1;j<=n;j++){nodes.push(c[i-1]+len*j/n);caps.push(j===n?cornerCap(i):vCruise)}}
+ for(let i=1;i<c.length;i++){let len=c[i]-c[i-1],n=Math.max(c.length===2?2:1,Math.ceil(len/2));for(let j=1;j<=n;j++){nodes.push(c[i-1]+len*j/n);caps.push(j===n?cornerCap(i):vCruise)}}
  let v=caps.slice();for(let i=1;i<v.length;i++)v[i]=Math.min(v[i],Math.sqrt(v[i-1]*v[i-1]+2*acc*(nodes[i]-nodes[i-1])));for(let i=v.length-2;i>=0;i--)v[i]=Math.min(v[i],Math.sqrt(v[i+1]*v[i+1]+2*acc*(nodes[i+1]-nodes[i])));
  let times=[0];for(let i=1;i<v.length;i++){let ds=nodes[i]-nodes[i-1],u=v[i]+v[i-1];times.push(times.at(-1)+(u>1e-7?2*ds/u:2*Math.sqrt(ds/acc)));}
  tr.timing202={nodes,v,times,duration:times.at(-1)};return tr;
 }
 function inverseEase202(e){let a=0,b=1;for(let i=0;i<20;i++){let t=(a+b)*.5;if(t*t*(3-2*t)<e)a=t;else b=t}return(a+b)*.5}
 function guideProgress202(tr,e){if(!tr?.timing202||e<=0||e>=1)return e;let {nodes,v,times,duration}=tr.timing202,t=inverseEase202(e)*duration,i=0;while(i<times.length-2&&times[i+1]<t)i++;let dt=times[i+1]-times[i],h=Math.max(0,Math.min(dt,t-times[i])),a=dt?(v[i+1]-v[i])/dt:0,dist=nodes[i]+v[i]*h+.5*a*h*h;return Math.max(nodes[i],Math.min(nodes[i+1],dist))/tr.total;}
-function guideDuration202(tr,nominal){makeGuideTiming202(tr);return Math.max(nominal,tr.timing202?.duration||0,tr.gaze202?.duration||0)}
+function guideDuration202(tr,nominal){if(tr.threshold265)return .05;makeGuideTiming202(tr);return Math.max(tr.minTime265||0,nominal,tr.timing202?.duration||0,tr.gaze202?.duration||0)}
 window.guideTiming202Proof=tr=>({duration:tr.timing202?.duration||0,nodes:tr.timing202?.nodes.length||0});
 
 // Bound real-time heading acceleration without changing camera position or endpoint orientation.
@@ -4896,19 +5128,127 @@ function guideFinishTurn229(tr,localDock=false){
  if(localDock){const p=tr.points.at(-1);let prev=null;for(let i=tr.points.length-2;i>=0;i--){const a=tr.points[i],dx=p.x-a.x,dz=p.z-a.z;if(Math.hypot(dx,dz)>=.75){prev=a;break}if(p.distanceTo(a)>4)break}if(!prev||Math.hypot(p.x-prev.x,p.z-prev.z)<Math.abs(p.y-prev.y)*.45)return null;}
  const final=tr.quats.at(-1).clone(),travel=tangentQ229(tr,tr.total,final);if(travel.angleTo(final)<35*cameraRad229)return null;tr.quats[tr.quats.length-1]=travel.clone();const turn=autoTurnTrack225(tr.points.at(-1),travel,final);return localDock?guideStationaryTurn239(turn):turn
 }
-function guidePrepare229(q){const d=q.dock22;if(!d){q.preAlign229=guideDirectional229(q.route,{prealign:true,pad:true});return}
- const subject=subject263(d.id),finalLand=gaze263(d.land.points.at(-1),subject);
- // Keep a travel heading on long legs. The final approach acquires its subject before
- // descent, instead of looking down at H then turning on touchdown.
- if(d.air){const air=d.air,upper=gaze263(air.points.at(-1),subject);air.quats[air.quats.length-1]=upper.clone();q.preAlign229=guideDirectional229(air,{prealign:true,pad:true});holdSubject263(d.land,subject,upper);}
- d.level225=finalLand;if(!d.automatic225)d.guided229=true;
- const parts=d.entryParts||[d.entry];
- for(let i=0;i<parts.length;i++){const t=parts[i],start=i?parts[i-1].quats.at(-1):finalLand;
-   if(t.stationary225){t.quats[0]=start.clone();continue}
-   if(!t.stadiumPhysicalTail&&d.id!=='kl_wenshi_ai'){holdSubject263(t,subject,start,false,t.quats.at(-1));}
-   else guideDirectional229(t,{startQ:start});
+// Coupled landing and threshold lens. The same lens is used for route, journal and pilot.
+// The measured exterior path remains authoritative. Change only its timing and the gaze.
+function angles265(q){
+ const e=new T.Euler().setFromQuaternion(q,'YXZ');return [e.y,e.x];
+}
+function pose265(yaw,pitch){return new T.Quaternion().setFromEuler(new T.Euler(pitch,yaw,0,'YXZ'))}
+function clock265(e,u){return u??(e<=0?0:e>=1?1:inverseEase202(e))}
+function softAim265(t,from,to,beg=0,end=1,min=.01){
+ const start=from.clone(),finish=to.clone(),a=angles265(start),b=angles265(finish);
+ // Do not bank the lens on a nearly opposite heading, or spin as a subject passes behind us.
+ const yaw=unwrap229(a[0],b[0])-a[0],pitch=b[1]-a[1];
+ const time=1.53*Math.hypot(yaw,pitch)/(cameraRad229*72*(end-beg));
+ t.minTime265=Math.max(time,min);t.duration=Math.max(t.minTime265,t.duration||0);
+ if(!t.reverse){t.quats[0]=start;t.quats[t.quats.length-1]=finish}
+ t.levelQ233=(_,e,u)=>{
+    let r=sstep(beg,end,clock265(e,u));return r===0?start.clone():r===1?finish.clone():pose265(a[0]+yaw*r,a[1]+pitch*r)
+ };
+}
+function turn265(t){if(t)softAim265(t,t.quats[0],t.quats.at(-1),0,1,.42);return t}
+function flare265(t){
+ const timing=t.timing202;if(!timing||t.total<2)return;
+ const {nodes,v,times}=timing;
+ // More time to acquire the H on the final metres. No change to any route point.
+ for(let i=v.length-2;i>=0;i--){
+   const ds=nodes[i+1]-nodes[i],brake=t.total-nodes[i+1]<14?11.5:44;
+   v[i]=Math.min(v[i],Math.sqrt(v[i+1]*v[i+1]+2*brake*ds));
  }
-
+ for(let i=1;i<v.length;i++){const s=v[i]+v[i-1],ds=nodes[i]-nodes[i-1];times[i]=times[i-1]+(s>1e-7?2*ds/s:2*Math.sqrt(ds/11.5))}
+ timing.duration=times.at(-1);
+}
+function flightLens265(tr,destination,landing){
+ if(!tr)return null;
+ if(tr.total<.7){softAim265(tr,tr.quats[0],destination,0,1,.52);return null}
+ guideView201(tr);
+ flare265(tr);
+ const src=tr.quats[0].clone(),heading=tangentQ229(tr,0,src),close=tr.total<13;
+ const pre=!close&&src.angleTo(heading)>18*cameraRad229?turn265(autoTurnTrack225(tr.points[0],src,heading)):null;
+ const begin=pre?heading:src,A=angles265(begin),B=angles265(destination);
+ const N=270,paths=[],R=cameraRad229;
+ let yaw=A[0];
+ for(let i=0;i<=N;i++){
+   const u=i/N,s=guideProgress202(tr,ap19.ease(u))*tr.total,t=tangentAngles229(tr,s,yaw);
+   yaw=unwrap229(yaw,t[0]);paths.push([yaw,t[1]]);
+ }
+ const Tm=Math.max(.86,tr.timing202?.duration||0,Math.min(tr.duration||0,5.4),landing?1.93:.95);
+ // Acquire the door bearing well before the steepest tilt. Ignore tiny tangent reversals at a stop.
+ const hand=paths[Math.max(0,Math.round(N*(1-Math.min(.74,(landing?1.7:.85)/Tm))))];
+ let finalYaw=unwrap229(hand[0],B[0]);
+ if(close||Math.abs(finalYaw-A[0])>Math.PI*1.35)finalYaw=unwrap229(A[0],B[0]);
+ const duration=Math.max(Tm,(landing?.28:.1)+Math.hypot(finalYaw-A[0],B[1]-A[1])/(55*R));
+ const rollIn=Math.min(.30,.52/duration);
+ const settle=Math.min(1,((landing?1.8:1.28)+Math.abs(hand[0]-finalYaw)/(63*R))/duration);
+ const frames=[];
+ for(let i=0;i<=N;i++){
+   const u=i/N,base=paths[i],f=close?0:sstep(0,rollIn,u);
+   let y=A[0]+(base[0]-A[0])*f,p=A[1]+(base[1]-A[1])*f;
+   const ay=sstep(1-settle,1-(landing?.36:Math.min(.35,duration*.15))/duration,u);
+   const ap=landing?sstep(1-Math.min(1,1.80/duration),1,u):sstep(1-Math.min(.76,1.24/duration),1,u);
+   frames.push([y+(finalYaw-y)*ay,p+(B[1]-p)*ap])
+ }
+ // Bounded slew in both axes. The triangular kernel removes one-frame tangent changes.
+ for(let axis=0;axis<2;axis++){
+    const step=(axis===0?72:64)*R*duration/N;
+    for(let i=N-1;i>0;i--)frames[i][axis]=clamp(frames[i+1][axis]-step,frames[i][axis],frames[i+1][axis]+step);
+    for(let i=1;i<N;i++)frames[i][axis]=clamp(frames[i-1][axis]-step,frames[i][axis],frames[i-1][axis]+step);
+ }
+ const rad=Math.max(3,Math.min(30,Math.round(.30/duration*N)));
+ const samples=frames.map((pair,i)=>{
+   let weight=0,y=0,p=0;
+   for(let j=-rad;j<=rad;j++){let f=frames[clamp(0,i+j,N)],w=rad+1-Math.abs(j);weight+=w;y+=w*f[0];p+=w*f[1]}
+   const a=sstep(0,rad*1.4,i),b=sstep(N-rad*1.4,N,i);
+   return[(A[0]+(y/weight-A[0])*a)*(1-b)+finalYaw*b,(A[1]+(p/weight-A[1])*a)*(1-b)+B[1]*b]
+ });
+ let time=duration;
+ for(let i=1;i<=N;i++)time=Math.max(time,N*Math.hypot(samples[i][0]-samples[i-1][0],samples[i][1]-samples[i-1][1])/(82*R));
+ tr.quats[0]=begin.clone();tr.quats[tr.quats.length-1]=destination.clone();
+ tr.duration=tr.minTime265=time;tr.gaze202={samples,duration:time};tr.camera229=true;
+ tr.levelQ233=(_,e,u)=>{
+   const at=N*clock265(e,u),i=Math.min(N-1,Math.floor(at)),s=at-i,a=samples[i],b=samples[i+1];
+   return pose265(a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s)
+ };
+ return pre
+}
+function reverseLens265(ctx,phase,stage,track,actual){
+ const p=V(...ctx.pad.hover),subject=ctx.exitSubject263||subject263(ctx.id),level=gaze263(p,subject,true);
+ if(phase==='returning')softAim265(actual,C.quaternion,level,0,.83,track.threshold265?.05:.63);
+ if(stage==='lift'){
+   const last=ctx.air?level:track.first265||level;
+   softAim265(actual,C.quaternion,last,0,1,.72);
+   if(ctx.air)actual.duration=Math.max(1.52,actual.minTime265)
+ }
+ if(stage==='return-flight'){
+   const from=C.quaternion.clone(),to=track.first265||track.quats[0];
+   softAim265(actual,from,to,.06,.94,.93)
+ }
+}
+function guidePrepare229(q){
+ const d=q.dock22;
+ if(!d){q.route.first265=q.route.quats[0].clone();q.preAlign229=flightLens265(q.route,q.route.quats.at(-1).clone(),false);return}
+ const subject=subject263(d.id),land=d.land,low=land.points.at(-1),high=land.points[0];
+ const horizontal=gaze263(low,subject,true),angle=angles265(horizontal)[0],R=cameraRad229;
+ const down=pose265(angle,-83*R);
+ land.first265=land.quats[0].clone();let initial=down;
+ if(d.air){
+   d.air.first265=d.air.quats[0].clone();
+   q.preAlign229=flightLens265(d.air,down,true)
+ }else{
+   // Re-engaging from the centre of the pad never forces a climb or a second look down.
+   const height=high.y-low.y,radial=Math.hypot(high.x-low.x,high.z-low.z);
+   initial=height>3.4&&radial<1.8?down:horizontal;
+   if(land.first265.angleTo(initial)>.002)q.preAlign229=turn265(autoTurnTrack225(high,land.first265,initial))
+ }
+ const takeLook=initial===down;
+ softAim265(land,initial,horizontal,.10,.80,takeLook?2.64:.7);
+ d.level225=horizontal;if(!d.automatic225)d.guided229=true;
+ const parts=d.entryParts||[d.entry];
+ for(let i=0;i<parts.length;i++){
+   const t=parts[i],start=i?parts[i-1].quats.at(-1):horizontal;
+   const end=t.threshold265?horizontal:t.quats.at(-1).clone(),book=d.id==='wq_library_archive',field=d.id==='wq_stadium';
+   softAim265(t,start,end,book?.44:field?.1:.12,1,t.threshold265?.05:book?3.64:field?4.04:Math.max(.91,Math.min(4.15,.71+t.total/6.1)))
+ }
 }
 /* The original cross-city curve reached legacy aerial-overview coordinates and drove laterally at roof height.
  * Use the same verified named gateway for arrival and departure, with a fully checked vertical column.
@@ -4997,7 +5337,7 @@ function guideExitSlot20_1(){
  if(backLook244){tr.quats=tr.quats.map(()=>backLook244.clone());tr.levelQ233=()=>backLook244.clone()}
  if(opening){const roomLook=CP(4)[1];tr.levelQ233=eye=>{const depth=eye.clone().sub(opening).dot(dir);if(depth<-.8)return blendGaze263(gaze263(eye,roomLook,true,backLook244),backLook244,sstep(-3,-.8,depth));if(depth<=.35)return backLook244;return blendGaze263(backLook244,gaze263(eye,opening,true,backLook244),sstep(.35,1.6,depth))};const start=tr.levelQ233(p);tr.levelQ233=(inner=>((eye,u)=>blendGaze263(start,inner(eye),sstep(0,.22,u))))(tr.levelQ233);tr.quats[0]=start;tr.quats[tr.quats.length-1]=tr.levelQ233(ext,1);if(dockContext22?.id===id)dockContext22.exitSubject263=opening.clone();if(anchorFlight18?.id===id&&anchorFlight18.dock22)anchorFlight18.dock22.exitSubject263=opening.clone()}
 
- const pre=backLook244&&q.angleTo(tr.quats[0])>.001?guideStationaryTurn239(autoTurnTrack225(p,q,tr.quats[0])):null;
+ const pre=backLook244&&q.angleTo(tr.quats[0])>.001?turn265(autoTurnTrack225(p,q,tr.quats[0])):null;
  const depart=()=>{indoor16.exit();hideTransportInfo();startMotion19(tr,false,()=>{z.completed=true;z.arrival=C.position.toArray();state=slot;setOrb(ext,aim);setText(slot,false);refresh();dirty=true;})};
  if(pre){guideView201(pre);guideCameraLog229('door-exit-align',{id,stationary:true,angle:pre.quats[0].angleTo(pre.quats.at(-1))/cameraRad229});startMotion19(pre,false,()=>{guideCameraLog229('door-exit-aligned',{id,stationary:true});depart()})}else depart();return true;
 }
@@ -5089,7 +5429,7 @@ function guideHistoryArrival231(st,s){
  for(const {p,a,site} of candidates){
   const tr=dockExterior22(site,origin,heading,p,a,'move');
   if(!tr?.exteriorSafe)continue;
-  const tail=null,head=guideDirectional229(tr,{prealign:true,pad:true}),rec={id:st.id,from:origin.toArray(),to:p.toArray(),aim:a.toArray(),length:tr.exteriorLength,safe:tr.exteriorSafe,points:tr.points.map(x=>x.toArray()),completed:false};historyTravel231Log.push(rec);if(historyTravel231Log.length>48)historyTravel231Log.shift();
+  const tail=null,head=flightLens265(tr,tr.quats.at(-1).clone(),false),rec={id:st.id,from:origin.toArray(),to:p.toArray(),aim:a.toArray(),length:tr.exteriorLength,safe:tr.exteriorSafe,points:tr.points.map(x=>x.toArray()),completed:false};historyTravel231Log.push(rec);if(historyTravel231Log.length>48)historyTravel231Log.shift();
   if(st.id==='kl_gate2008')setPlaqueLens(p,a);const arrived=()=>{setOrb(p,a);rec.arrival=C.position.toArray();rec.completed=true;dirty=true;};
   const run=()=>startMotion19(tr,false,()=>tail?startMotion19(tail,false,arrived):arrived());
   if(head)startMotion19(head,false,run);else run();return 'moving';
@@ -5193,6 +5533,17 @@ function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(p
 function freeReturn203(){if(!remoteSite203||remoteNav203)return false;remoteNav203={id:remoteSite203,campus:region(state),phase:'launch-exit',next:0,failed:0};freeTickSoon203();return true}
 window.freeNotesMoving203=()=>!!remoteNav203;window.freeNotesProof203=()=>({at:remoteSite203,phase:remoteNav203?.phase||null,trace:freeLog203.map(x=>({...x}))});
 el('jCancel').addEventListener('click',()=>{if(remoteNav203){remoteNav203=null;remoteSite203=null}});
+window.walkInside265=(id,key)=>{
+ if(!story20?.guided203?.()||flight||transit||stickOn||activeApproach19()||cam16.leg||anchorFlight18||menuUp||window.boardHold16)return false;
+ if(key==='northGallery238'&&id==='wq_science_a'&&state===3)return !!window.northGallery238?.open();
+ if(field15?.id!==id||field15.mode!=='at')return false;
+ if(key==='enter'&&active16()&&phase16()==='outside'){doTravel16(true);return !!cam16.leg}
+ if(key==='ceremony'&&id==='wq_auditorium')return enterHall20();
+ if(key==='reading'&&id==='wq_library_archive'){
+   field15=null;ui15(false);window.v15DoorApproach=true;go(1);return !!flight
+ }
+ return false
+};
 function storyPerform20(id,st,s){
  if(/^storyGrad(?:Seat|Speech|Degree|Tassel|Save|Note)233$/.test(id)){if(st.id!=='wq_auditorium'||!aud20.inside()||!grad20.isOpen()||aud20.proof().busy)return false;const phase=grad20.state().phase;if(id==='storyGradSeat233'&&phase==='seat')return grad20.selectSeat('middle');if(id==='storyGradSpeech233'&&phase==='warm')return grad20.transition('speech');if(id==='storyGradDegree233'&&phase==='speech')return grad20.transition('tassel');if(id==='storyGradTassel233'&&phase==='tassel'&&!capWanted20&&aud20.proof().seatIndex==='cap')return grad20.finishTassel();if(id==='storyGradSave233'&&phase==='note')return grad20.save();if(id==='storyGradNote233'&&phase==='note'){el('c20Wish')?.focus();return true}return false}
  if(id==='storyHeritage23')return window.history23?.open('kl_firstnormal23')??false;
@@ -10339,7 +10690,7 @@ const birds=mount('bird','鸟类展区 · 林间的栖枝',[8.965,0,2.661],-Math
  }
  function open(){if(!canOpen())return false;const plan=prepEntry();if(!plan){noticeFix19('主门入口附近暂无安全航线，请保持当前停泊点。');return false}
  origin=previewOrigin237();link={origin,plan};saved=window.lightTrail235?.snapshot().some(x=>x.id==='wq_science_a:bei_ni');selected=null;answer=false;card.hidden=true;attach();showPhase('entering');setDoor(0);
- walk(plan.outside, W(.05,1.72,14.15),()=>{
+ softWalk245(plan.outside, W(.05,plan.external.y,14.15),()=>{
    doorTarget=1;
    // Retain the real door's central column through the jamb. Only round the final elbow
    // inside the lobby, whose two segments formerly reversed direction by over 110 degrees.
