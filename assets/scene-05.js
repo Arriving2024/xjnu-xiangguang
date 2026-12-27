@@ -903,7 +903,38 @@ let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud
 // A driver/OS stall must not turn into a skipped piece of spatial animation on resume.
  // Follow normal real time at 60/30/24fps. For a single delayed frame accept at most 50ms
  // of camera travel; the endpoint and safety-tested path are unchanged.
- function glideTime202(job,now,origin){let c=job.glide202;if(!c||c.origin!==origin)c=job.glide202={origin,last:origin,elapsed:0};let t=Math.max(c.last,now);c.elapsed+=Math.min(50,Math.max(0,t-c.last));c.last=t;return c.elapsed}
+ let glideEpoch285=0,sparseEnd285=null;
+function resetGlideClock285(){glideEpoch285++;sparseEnd285=null}
+document.addEventListener('visibilitychange',resetGlideClock285);
+window.addEventListener('pagehide',resetGlideClock285);
+window.addEventListener('pageshow',resetGlideClock285);
+function glideTime202(job,now,origin){
+ let c=job.glide202;
+ if(!c||c.origin!==origin){
+  // Only carry a sustained low refresh rate into a contiguous automatic leg.
+  // Nothing accumulates between visits, across taps, or behind a hidden tab.
+  let tail=sparseEnd285,link=tail&&origin>=tail.end-18&&origin-tail.end<135&&tail.owner!==job;
+  c=job.glide202={origin,last:origin,elapsed:0,previous:link?tail.previous:0,earlier:link?tail.earlier:0,epoch:glideEpoch285,chained:!!link};
+  sparseEnd285=null
+ }
+ const t=Math.max(c.last,now),dt=t-c.last;
+ c.last=t;
+ if(document.hidden||c.epoch!==glideEpoch285){
+  c.epoch=glideEpoch285;c.previous=c.earlier=0;c.chained=false;return c.elapsed
+ }
+ if(!dt)return c.elapsed;
+ // One stalled frame cannot jump ahead. A repeated slow cadence, however,
+ // needs real progress even when the browser grants just one frame a second.
+ const span=job.dur??job.ms??job.duration??job.time;
+ const sparse=c.chained&&dt>=350&&c.previous>=350&&c.earlier>=350;
+ const step=span>0?Math.max(50,Math.min(span*(sparse?.50:.25),sparse?760:600)):50;
+ const budget=dt<=1500&&c.previous>50&&c.earlier>50?Math.min(step,c.previous*1.2,c.earlier*1.2):50;
+ c.earlier=c.previous;c.previous=dt<=1500?dt:0;
+ if(dt<350||dt>1500)c.chained=false;
+ c.elapsed+=Math.min(budget,dt);
+ if(span>0&&c.elapsed>=span&&c.earlier>=350&&c.previous>=350)sparseEnd285={owner:job,end:t,previous:c.previous,earlier:c.earlier};
+ return c.elapsed
+}
  let recover252=null,lastWorld252=null,lastLens252=null;
 function frame(now){requestAnimationFrame(frame);if(recover252)return;window.reader281?.tick(now);if(window.xgActivities?.paint(now))return;if(window.northGallery238?.frame(now))return;cap215Frame(now);if(window.flightOnboarding222Open?.()){window.practice282?.paint(now);return}if(window.capturePreview215Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
 if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);if(f.door265)setCam(...f.door265(u));else setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
@@ -1001,7 +1032,7 @@ function histRect(){
 function paintPort(r){R.setViewport(r.x,innerHeight-r.y-r.h,r.w,r.h);R.setScissor(r.x,innerHeight-r.y-r.h,r.w,r.h);C.aspect=r.w/r.h;C.updateProjectionMatrix();histOutline.style.left=r.x+'px';histOutline.style.top=r.y+'px';histOutline.style.width=r.w+'px';histOutline.style.height=r.h+'px';histBar.style.top=(r.y+r.h+(innerHeight<=480?2:8))+'px'}
 function fullPort(){R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=innerWidth<650?50:44;C.updateProjectionMatrix()}
 function cameraForHistory(){let eye=V(124,35,59),anchor=wp(L,0,44,-7),aim=anchor.clone(),c=new T.PerspectiveCamera(62,5/3,.13,6200);c.position.copy(eye);for(let i=0;i<9;i++){c.lookAt(aim);c.updateMatrixWorld();let q=anchor.clone().project(c),dist=aim.distanceTo(eye),a=dist*Math.tan(62*Math.PI/360),right=V(1,0,0).applyQuaternion(c.quaternion),up=V(0,1,0).applyQuaternion(c.quaternion);aim.addScaledVector(right,(q.x-.357)*a*5/3).addScaledVector(up,(q.y-.44)*a)}return [eye,aim]}
-function uiHist(on){document.body.classList.toggle("archiving",on);for(let n of ['head','compass','dock','src','pin','stationPin','transitAction'])el(n).style.visibility=on?'hidden':'visible';histBar.hidden=!on;histOutline.hidden=!on;if(!on){lens279.show(false);el('head').style.opacity=state===0?'1':'0';refresh()}}
+function uiHist(on){document.body.classList.toggle("archiving",on);for(let n of ['head','compass','dock','src','pin','stationPin','transitAction'])el(n).style.visibility=on?'hidden':'';histBar.hidden=!on;histOutline.hidden=!on;if(!on){lens279.show(false);el('head').style.opacity=state===0?'1':'0';refresh()}}
 function historyOpen(){if(flight||atPanel||hist||transit||epsOpen||optic.active()||state>1)return;const [ep,ea]=cameraForHistory();const here231=tour201('wq_history')&&C.position.distanceTo(ep)<.045;let route201=tour201('wq_history')&&!here231?bridgeTrack201(C.position,C.quaternion.clone(),ep,ea,'W','wq_library_archive'):null;if(route201)bridgeProof201.history.push({leg:'arrival',start:C.position.toArray(),end:ep.toArray(),length:route201.exteriorLength,checked:route201.exteriorSafe});hist={route201,stay201:here231,phase:'in',t0:performance.now(),time:here231?(reduce?180:600):route201?Math.max(reduce?800:3100,Math.max(route201.timing202?.duration||0,route201.gaze202?.duration||0)*1000*(reduce?.35:1)):(reduce?800:3100),oldP:C.position.clone(),oldA:target.clone(),ep,ea,p:C.position.clone(),a:target.clone(),once:false};lens279.show(false);histCap.textContent='回到 2014 年 11 月的温泉校区';histTurn.disabled=histBack.disabled=true;document.body.style.background='#e1e4d8';el('sr').textContent='前往历史取景方向';uiHist(true)}
 function histClose(){if(!hist||hist.phase!=='hold')return;const f=hist;const stay201=tour201('wq_history')&&f.phase==='hold';const H=C.position.clone(),A=target.clone();lens279.show(false);
  if(stay201)bridgeProof201.history.push({leg:'release',start:H.toArray(),end:H.toArray(),length:0,checked:true});
@@ -1181,19 +1212,19 @@ addEventListener('keydown',e=>{if(window.boardHold16)return;if(e.key==='Escape'&
 window.V14READY=true;window.crossProof=()=>({state,src:region(state),trip:transit?{a:transit.along,paused:transit.paused,reverse:transit.reverse,src:transit.src,dst:transit.dst,exit:transit.endP.toArray(),portal:transit.dest230?.portal||null}:null,arrivals,history:hist?.phase||null,optic:optic.getState?.(),ep:epsOpen,stick:stickOn,stickInfo:stick?.getState(),frames:crossSamples,camera:C.position.toArray(),aim:target.toArray(),roomRemoved:room.removed,station:(()=>{let p=(state>=5?btnK:btnW).hit.getWorldPosition(V()).add(V(0,.4,0)).project(C);return[(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]})(),triangle:R.info.render.triangles,renderCalls:R.info.render.calls,error:R.getContext().getError()});
 
 /* Wenquan 23.1: three verified buildings, registered into existing site/evidence system. */
-{const nodes=[{"osm":1530158498,"id":"wq_xingyuan","key":"xingyuan23","name":"行远楼","tag":"跨文化 · 知蹊学术","caption":"讲座 · 学术交流","color":"#4e716f","symbols":["语言","测评","交流"],"title":"行远楼210 · 跨文化研究","fact":"2025年11月24日，国际文化交流学院在行远楼210教室举办“知蹊学术”第二十七讲，北京语言大学吴应辉教授介绍大语言模型跨文化能力测评研究，师生随后交流讨论。","prompt":"你会如何验证大语言模型的跨文化理解能力？","options":["设计不同文化背景的测评问题","只判断回答是否流畅"],"answer":"设计不同文化背景的测评问题","meaning":"以可检验的问题推动研究与国际教育交流，是数字时代的求真能力。","date":"2025-11-24","source":"国际文化交流学院举办“知蹊学术”第二十七讲专题讲座","url":"https://gjjl.xjnu.edu.cn/info/1031/5183.htm","author":"新疆师范大学国际文化交流学院"},{"osm":1530158502,"id":"wq_zhixue","key":"zhixue23","name":"治学楼","tag":"让课堂参与进来","caption":"2023 · 多媒体教室","color":"#8a684c","symbols":["活动","合堂","讨论"],"title":"治学楼 · 课堂中的变化","fact":"学校信息管理中心介绍，治学楼（3号教学楼）于2023年建设63间多媒体教室，包括30间活动型教室和33间合堂型教室，为新校区不同形式的课程提供教学空间。","prompt":"如果要让一组同学充分参加讨论，哪种教室形式更适合？","options":["活动型教室","只面对讲台的大合堂"],"answer":"活动型教室","meaning":"教学条件的完善，让自主学习、同伴讨论和教师教学有更多可能。","date":"2023","source":"温泉校区多媒体教室","url":"https://imc.xjnu.edu.cn/info/1076/2302.htm","author":"新疆师范大学信息管理中心"},{"osm":1530158504,"id":"wq_admin","key":"admin23","name":"行政楼","tag":"一堂好课的背后","caption":"216 · 教学例会","color":"#876553","symbols":["答疑","传帮带","实习"],"title":"行政楼216 · 教学支持","fact":"2024年4月16日，学校本科教学工作例会在温泉校区行政楼216会议室召开。会议提出关注学生答疑与过程性评价，通过老带新培养教学能手，并加强学校与实习基地的协作。","prompt":"怎样把教师个人经验转化为下一代教师的能力？","options":["老教师带新教师、交流教学经验","仅凭资历判断教学水平"],"answer":"老教师带新教师、交流教学经验","meaning":"从老校舍到新教室，变化的是上课的地方，延续的是老师带新人的习惯。","date":"2024-04-16","source":"我校召开2023-2024学年第二学期本科教学工作例会","url":"https://www.xjnu.edu.cn/info/1069/6401.htm","author":"新疆师范大学"}];const recs=[{"id":"wq_xingyuan","campus":"温泉","place":"行远楼210 · 跨文化研究","location":{"status":"osm_named_footprint","osm_way":1530158498,"note":"沿建筑旁的导览标记，翻看这里发生的校园故事。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"你会如何验证大语言模型的跨文化理解能力？","options":["设计不同文化背景的测评问题","只判断回答是否流畅"],"answer":"设计不同文化背景的测评问题","writes_or_sends_externally":false},"fact":"2025年11月24日，国际文化交流学院在行远楼210教室举办“知蹊学术”第二十七讲，北京语言大学吴应辉教授介绍大语言模型跨文化能力测评研究，师生随后交流讨论。","interpretation":"以可检验的问题推动研究与国际教育交流，是数字时代的求真能力。","date":{"event":"2025-11-24"},"source":{"title":"国际文化交流学院举办“知蹊学术”第二十七讲专题讲座","url":"https://gjjl.xjnu.edu.cn/info/1031/5183.htm","author":"新疆师范大学国际文化交流学院","short_credit":"新疆师范大学国际文化交流学院 · 2025"}},{"id":"wq_zhixue","campus":"温泉","place":"治学楼 · 课堂中的变化","location":{"status":"osm_named_footprint","osm_way":1530158502,"note":"沿建筑旁的导览标记，翻看这里发生的校园故事。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"如果要让一组同学充分参加讨论，哪种教室形式更适合？","options":["活动型教室","只面对讲台的大合堂"],"answer":"活动型教室","writes_or_sends_externally":false},"fact":"学校信息管理中心介绍，治学楼（3号教学楼）于2023年建设63间多媒体教室，包括30间活动型教室和33间合堂型教室，为新校区不同形式的课程提供教学空间。","interpretation":"教学条件的完善，让自主学习、同伴讨论和教师教学有更多可能。","date":{"event":"2023"},"source":{"title":"温泉校区多媒体教室","url":"https://imc.xjnu.edu.cn/info/1076/2302.htm","author":"新疆师范大学信息管理中心","short_credit":"新疆师范大学信息管理中心 · 2023"}},{"id":"wq_admin","campus":"温泉","place":"行政楼216 · 教学支持","location":{"status":"osm_named_footprint","osm_way":1530158504,"note":"沿建筑旁的导览标记，翻看这里发生的校园故事。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"怎样把教师个人经验转化为下一代教师的能力？","options":["老教师带新教师、交流教学经验","仅凭资历判断教学水平"],"answer":"老教师带新教师、交流教学经验","writes_or_sends_externally":false},"fact":"2024年4月16日，学校本科教学工作例会在温泉校区行政楼216会议室召开。会议提出关注学生答疑与过程性评价，通过老带新培养教学能手，并加强学校与实习基地的协作。","interpretation":"从老校舍到新教室，变化的是上课的地方，延续的是老师带新人的习惯。","date":{"event":"2024-04-16"},"source":{"title":"我校召开2023-2024学年第二学期本科教学工作例会","url":"https://www.xjnu.edu.cn/info/1069/6401.htm","author":"新疆师范大学","short_credit":"新疆师范大学 · 2024"}}];nodes.push({"osm":1530158514,"id":"wq_canteen","key":"qingCanteen241","name":"清餐厅","tag":"校园生活 · 第一餐","caption":"适量取餐 · 共度日常","color":"#68816f","symbols":["主食","蔬菜","蛋白质食物"],"title":"清餐厅 · 开学第一餐","fact":"校团委2023年迎新攻略介绍温泉校区的清餐厅等就餐地点。","prompt":"从三类食物中选择你今天想吃的，做一份自己的餐盘。","options":["主食","蔬菜","蛋白质食物"],"answer":null,"meaning":"从一份餐盘开始认识新环境，按自己的食量取餐，也把共同生活的温暖写进手记。","date":"2023-02-22","source":"新师开学季 I 新生攻略之校园大揭秘","url":"https://tw.xjnu.edu.cn/info/1011/1106.htm","author":"新疆师范大学团委"});recs.push({"id":"wq_canteen","campus":"温泉","place":"清餐厅 · 开学第一餐","location":{"status":"user_annotated_osm_footprint","osm_way":1530158514,"note":"清餐厅的第一餐，从与新同学拼桌开始。"},"interaction":{"type":"choose","label":"配一份第一餐","prompt":"从三类食物中选择你今天想吃的，做一份自己的餐盘。","options":["主食","蔬菜","蛋白质食物"],"answer":null,"writes_or_sends_externally":false},"fact":"校团委2023年迎新攻略介绍温泉校区的清餐厅等就餐地点。","interpretation":"从一份餐盘开始认识新环境，按自己的食量取餐，也把共同生活的温暖写进手记。","date":{"event":"2023-02-22"},"source":{"title":"新师开学季 I 新生攻略之校园大揭秘","url":"https://tw.xjnu.edu.cn/info/1011/1106.htm","author":"新疆师范大学团委","short_credit":"校团委 · 2023"}});const geo=window.V15AnchorData,w=geo.campuses.wenquan;for(let n of nodes){let b=w.blockers.find(v=>v.id===n.osm),f=w.footprints.find(v=>v.id===n.osm);if(!b||!f)throw Error('Missing verified Wenquan footprint '+n.osm);let c=[(b.min[0]+b.max[0])/2,0,(b.min[2]+b.max[2])/2];let ll=f.sourceWGS84.slice(0,-1),center=[ll.reduce((a,p)=>a+p[0],0)/ll.length,ll.reduce((a,p)=>a+p[1],0)/ll.length];geo.landmarks.push({id:n.osm,campus:'wenquan',name:n.name,center:c,WGS84_lon_lat:center,footprint:b.footprint,AABB:[b.min[0],b.min[2],b.max[0],b.max[2]],labelAnchor:[c[0],b.max[1]+2,c[2]],modelHeight:b.max[1],referenceURL:'https://www.openstreetmap.org/way/'+n.osm,eventURL:n.url});recs.find(r=>r.id===n.id).location.wgs84_center=center;}window.V15RECORDS.push(...recs)}
+{const nodes=[{"osm":1530158498,"id":"wq_xingyuan","key":"xingyuan23","name":"行远楼","tag":"跨文化 · 知蹊学术","caption":"讲座 · 学术交流","color":"#4e716f","symbols":["语言","测评","交流"],"title":"行远楼210 · 跨文化研究","fact":"2025年11月24日，国际文化交流学院在行远楼210教室举办“知蹊学术”第二十七讲，北京语言大学吴应辉教授介绍大语言模型跨文化能力测评研究，师生随后交流讨论。","prompt":"你会如何验证大语言模型的跨文化理解能力？","options":["设计不同文化背景的测评问题","只判断回答是否流畅"],"answer":"设计不同文化背景的测评问题","meaning":"以可检验的问题推动研究与国际教育交流，是数字时代的求真能力。","date":"2025-11-24","source":"国际文化交流学院举办“知蹊学术”第二十七讲专题讲座","url":"https://gjjl.xjnu.edu.cn/info/1031/5183.htm","author":"新疆师范大学国际文化交流学院"},{"osm":1530158502,"id":"wq_zhixue","key":"zhixue23","name":"治学楼","tag":"让课堂参与进来","caption":"2023 · 多媒体教室","color":"#8a684c","symbols":["活动","合堂","讨论"],"title":"治学楼 · 课堂中的变化","fact":"学校信息管理中心介绍，治学楼（3号教学楼）于2023年建设63间多媒体教室，包括30间活动型教室和33间合堂型教室，为新校区不同形式的课程提供教学空间。","prompt":"如果要让一组同学充分参加讨论，哪种教室形式更适合？","options":["活动型教室","只面对讲台的大合堂"],"answer":"活动型教室","meaning":"教学条件的完善，让自主学习、同伴讨论和教师教学有更多可能。","date":"2023","source":"温泉校区多媒体教室","url":"https://imc.xjnu.edu.cn/info/1076/2302.htm","author":"新疆师范大学信息管理中心"},{"osm":1530158504,"id":"wq_admin","key":"admin23","name":"行政楼","tag":"一堂好课的背后","caption":"216 · 教学例会","color":"#876553","symbols":["答疑","传帮带","实习"],"title":"行政楼216 · 教学支持","fact":"2024年4月16日，学校本科教学工作例会在温泉校区行政楼216会议室召开。会议提出关注学生答疑与过程性评价，通过老带新培养教学能手，并加强学校与实习基地的协作。","prompt":"怎样把教师个人经验转化为下一代教师的能力？","options":["老教师带新教师、交流教学经验","仅凭资历判断教学水平"],"answer":"老教师带新教师、交流教学经验","meaning":"从老校舍到新教室，变化的是上课的地方，延续的是老师带新人的习惯。","date":"2024-04-16","source":"我校召开2023-2024学年第二学期本科教学工作例会","url":"https://www.xjnu.edu.cn/info/1069/6401.htm","author":"新疆师范大学"}];const recs=[{"id":"wq_xingyuan","campus":"温泉","place":"行远楼210 · 跨文化研究","location":{"status":"osm_named_footprint","osm_way":1530158498,"note":"走进楼内，点亮一段校园记忆。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"你会如何验证大语言模型的跨文化理解能力？","options":["设计不同文化背景的测评问题","只判断回答是否流畅"],"answer":"设计不同文化背景的测评问题","writes_or_sends_externally":false},"fact":"2025年11月24日，国际文化交流学院在行远楼210教室举办“知蹊学术”第二十七讲，北京语言大学吴应辉教授介绍大语言模型跨文化能力测评研究，师生随后交流讨论。","interpretation":"以可检验的问题推动研究与国际教育交流，是数字时代的求真能力。","date":{"event":"2025-11-24"},"source":{"title":"国际文化交流学院举办“知蹊学术”第二十七讲专题讲座","url":"https://gjjl.xjnu.edu.cn/info/1031/5183.htm","author":"新疆师范大学国际文化交流学院","short_credit":"新疆师范大学国际文化交流学院 · 2025"}},{"id":"wq_zhixue","campus":"温泉","place":"治学楼 · 课堂中的变化","location":{"status":"osm_named_footprint","osm_way":1530158502,"note":"走进楼内，点亮一段校园记忆。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"如果要让一组同学充分参加讨论，哪种教室形式更适合？","options":["活动型教室","只面对讲台的大合堂"],"answer":"活动型教室","writes_or_sends_externally":false},"fact":"学校信息管理中心介绍，治学楼（3号教学楼）于2023年建设63间多媒体教室，包括30间活动型教室和33间合堂型教室，为新校区不同形式的课程提供教学空间。","interpretation":"教学条件的完善，让自主学习、同伴讨论和教师教学有更多可能。","date":{"event":"2023"},"source":{"title":"温泉校区多媒体教室","url":"https://imc.xjnu.edu.cn/info/1076/2302.htm","author":"新疆师范大学信息管理中心","short_credit":"新疆师范大学信息管理中心 · 2023"}},{"id":"wq_admin","campus":"温泉","place":"行政楼216 · 教学支持","location":{"status":"osm_named_footprint","osm_way":1530158504,"note":"走进楼内，点亮一段校园记忆。"},"interaction":{"type":"choose","label":"读懂印记","prompt":"怎样把教师个人经验转化为下一代教师的能力？","options":["老教师带新教师、交流教学经验","仅凭资历判断教学水平"],"answer":"老教师带新教师、交流教学经验","writes_or_sends_externally":false},"fact":"2024年4月16日，学校本科教学工作例会在温泉校区行政楼216会议室召开。会议提出关注学生答疑与过程性评价，通过老带新培养教学能手，并加强学校与实习基地的协作。","interpretation":"从老校舍到新教室，变化的是上课的地方，延续的是老师带新人的习惯。","date":{"event":"2024-04-16"},"source":{"title":"我校召开2023-2024学年第二学期本科教学工作例会","url":"https://www.xjnu.edu.cn/info/1069/6401.htm","author":"新疆师范大学","short_credit":"新疆师范大学 · 2024"}}];nodes.push({"osm":1530158514,"id":"wq_canteen","key":"qingCanteen241","name":"清餐厅","tag":"校园生活 · 第一餐","caption":"适量取餐 · 共度日常","color":"#68816f","symbols":["主食","蔬菜","蛋白质食物"],"title":"清餐厅 · 开学第一餐","fact":"校团委2023年迎新攻略介绍温泉校区的清餐厅等就餐地点。","prompt":"从三类食物中选择你今天想吃的，做一份自己的餐盘。","options":["主食","蔬菜","蛋白质食物"],"answer":null,"meaning":"从一份餐盘开始认识新环境，按自己的食量取餐，也把共同生活的温暖写进手记。","date":"2023-02-22","source":"新师开学季 I 新生攻略之校园大揭秘","url":"https://tw.xjnu.edu.cn/info/1011/1106.htm","author":"新疆师范大学团委"});recs.push({"id":"wq_canteen","campus":"温泉","place":"清餐厅 · 开学第一餐","location":{"status":"user_annotated_osm_footprint","osm_way":1530158514,"note":"清餐厅的第一餐，从与新同学拼桌开始。"},"interaction":{"type":"choose","label":"配一份第一餐","prompt":"从三类食物中选择你今天想吃的，做一份自己的餐盘。","options":["主食","蔬菜","蛋白质食物"],"answer":null,"writes_or_sends_externally":false},"fact":"校团委2023年迎新攻略介绍温泉校区的清餐厅等就餐地点。","interpretation":"从一份餐盘开始认识新环境，按自己的食量取餐，也把共同生活的温暖写进手记。","date":{"event":"2023-02-22"},"source":{"title":"新师开学季 I 新生攻略之校园大揭秘","url":"https://tw.xjnu.edu.cn/info/1011/1106.htm","author":"新疆师范大学团委","short_credit":"校团委 · 2023"}});const geo=window.V15AnchorData,w=geo.campuses.wenquan;for(let n of nodes){let b=w.blockers.find(v=>v.id===n.osm),f=w.footprints.find(v=>v.id===n.osm);if(!b||!f)throw Error('Missing verified Wenquan footprint '+n.osm);let c=[(b.min[0]+b.max[0])/2,0,(b.min[2]+b.max[2])/2];let ll=f.sourceWGS84.slice(0,-1),center=[ll.reduce((a,p)=>a+p[0],0)/ll.length,ll.reduce((a,p)=>a+p[1],0)/ll.length];geo.landmarks.push({id:n.osm,campus:'wenquan',name:n.name,center:c,WGS84_lon_lat:center,footprint:b.footprint,AABB:[b.min[0],b.min[2],b.max[0],b.max[2]],labelAnchor:[c[0],b.max[1]+2,c[2]],modelHeight:b.max[1],referenceURL:'https://www.openstreetmap.org/way/'+n.osm,eventURL:n.url});recs.find(r=>r.id===n.id).location.wgs84_center=center;}window.V15RECORDS.push(...recs)}
 {const geo=window.V15AnchorData,k=geo.campuses.kunlun,b=k.blockers.find(q=>q.id===116609739),f=k.footprints.find(q=>q.id===116609739);if(!b||!f)throw Error('Kunlun cafeteria footprint missing');const c=[(b.min[0]+b.max[0])/2,0,(b.min[2]+b.max[2])/2],ll=f.sourceWGS84.slice(0,-1),center=[ll.reduce((a,p)=>a+p[0],0)/ll.length,ll.reduce((a,p)=>a+p[1],0)/ll.length];geo.landmarks.push({id:116609739,campus:'kunlun',name:'昆仑餐厅',center:c,WGS84_lon_lat:center,footprint:b.footprint,AABB:[b.min[0],b.min[2],b.max[0],b.max[2]],labelAnchor:[c[0],b.max[1]+2,c[2]],modelHeight:b.max[1],referenceURL:'https://www.openstreetmap.org/way/116609739',eventURL:'https://tw.xjnu.edu.cn/info/1011/1106.htm'});const r={"id":"kl_canteen","campus":"昆仑","place":"昆仑餐厅 · 老校园的午餐时光","location":{"status":"osm_named_footprint","osm_way":116609739,"note":"餐厅的位置取自校园地图。和同学围桌聊天的故事取材于日常校园生活。"},"interaction":{"type":"choose","label":"为同学留个座位","prompt":"课间与同学相约，围桌坐下，聊一聊早上的课堂。","options":["我的座位","同桌左边","同桌右边"],"answer":null,"writes_or_sends_externally":false},"fact":"2023年校团委迎新攻略介绍了昆仑校园的汉餐厅、清餐厅及其他餐饮生活空间。2025年学校后勤服务指南列出昆仑学生餐厅用餐服务。","interpretation":"穿过熟悉的校道，与同窗共享一段午间时光。老校园的教育生活，也在这样平常的一日三餐里延续。","date":{"event":"2023-02-22"},"source":{"title":"新师开学季 I 新生攻略之校园大揭秘","url":"https://tw.xjnu.edu.cn/info/1011/1106.htm","author":"新疆师范大学团委","short_credit":"校团委 · 2023"}};r.location.wgs84_center=center;window.V15RECORDS.push(r)}
  const ev15=new Map(window.V15RECORDS.map(r=>[r.id,r])), sites15={}, nod15=window.makeV15LibraryBook(T,L,book,room), geo15=window.V15AnchorData;let field15=null, wait15=null, queue15=null, epRemote15=null, archivePreview237=null, nb15=null;const b15=()=>document.body.classList;
 const spec15={116609739:["kl_canteen","kunlunMeal242"],1530158514:["wq_canteen","qingCanteen241"],1530158498:["wq_xingyuan","xingyuan23"],1530158502:["wq_zhixue","zhixue23"],1530158504:["wq_admin","admin23"],116609747:['kl_dorm231','dorm207'],1530158493:['wq_dorm','dorm207'],1530158501:['wq_qixue','qixue'],923015892:['wq_arts','activity'],1530158499:['wq_auditorium','lecture'],116609733:['kl_main509','training509'],116609761:['kl_tjb104','smartClass'],116609745:['kl_gym','gym2024']};
 const zone15={K:new T.Group(),W:new T.Group()};scene.add(zone15.K,zone15.W);const LK15=L.position.clone(), center15=C.position.clone();
 function spot15(g,k){const bb=window.V15_BOUNDS[k],ring=g.footprint,cc=V(...g.center);let best=null;for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1];for(let f of [.50,.28,.72])for(let s of [1,-1])for(let ext of [5,11,19]){let x=a[0]*(1-f)+b[0]*f,z=a[1]*(1-f)+b[1]*f,dd=V(b[1]-a[1],0,a[0]-b[0]).normalize().multiplyScalar(s),point=V(x,.06,z).addScaledVector(dd,ext),eye=point.clone().addScaledVector(dd,5.6).setY(3.1),side=V(dd.z,0,-dd.x),fx=point.clone().addScaledVector(side,8);let pen=bb.collides(point,2)?800:0;pen+=bb.collides(eye,1)?400:0;pen+=bb.collides(fx,2)?100:0;pen+=bb.contains(point)?0:200;pen+=Math.min(55,cc.distanceTo(point))*.02+ext*.04;pen+=(dd.dot(point.clone().sub(cc))<0?3:0);pen+=Math.max(0,50-Math.hypot(point.x,point.z))*(k==='W'?4:0);if(!best||pen<best.pen)best={point,dd,side,fx,pen}}}return best}
 {const b=geo15.campuses.kunlun.blockers.find(x=>x.id===116609747);if(!b)throw Error('Kunlun 8 apartment footprint missing');const cx=(b.min[0]+b.max[0])/2,cz=(b.min[2]+b.max[2])/2;geo15.landmarks.push({id:b.id,campus:'kunlun',name:'8号公寓',center:[cx,0,cz],footprint:b.footprint,modelHeight:b.max[1],labelAnchor:[cx,b.max[1]+3,cz]});}
-for(const g of geo15.landmarks){let sp=spec15[g.id];if(!sp)continue;let [id,key]=sp,k=g.campus==='kunlun'?'K':'W',m;if(diningID(id)){m=diningSite(g,k,key)}else if(['activity','smartClass','training509','gym2024','qixue','dorm207'].includes(key)){m=makeSite16(g,k,key)}else{let o=spot15(g,k);m=window.makeV15Evidence(T,zone15[k],o.point,key);m.group.rotation.y=Math.atan2(o.dd.x,o.dd.z);m.group.updateWorldMatrix(true,true);const world=(a)=>m.group.localToWorld(V(...a));m.look=world([0,1.15,-.1]);m.focus=world([2.2,3.05,5.6]);m.anchor=world([0,2.21,-.75]);m.label=V(g.center[0],g.modelHeight+2,g.center[2]);m.guidePos=o.point;m.dd=o.dd;m.facade=null}m.reg=k;m.name=g.name;m.id=id;sites15[id]=m;
+for(const g of geo15.landmarks){let sp=spec15[g.id];if(!sp)continue;let [id,key]=sp,k=g.campus==='kunlun'?'K':'W',m;if(schoolSite286(id)){m=study286(g,k,key,id)}else if(diningID(id)){m=diningSite(g,k,key)}else if(['activity','smartClass','training509','gym2024','qixue','dorm207'].includes(key)){m=makeSite16(g,k,key)}else{let o=spot15(g,k);m=window.makeV15Evidence(T,zone15[k],o.point,key);m.group.rotation.y=Math.atan2(o.dd.x,o.dd.z);m.group.updateWorldMatrix(true,true);const world=(a)=>m.group.localToWorld(V(...a));m.look=world([0,1.15,-.1]);m.focus=world([2.2,3.05,5.6]);m.anchor=world([0,2.21,-.75]);m.label=V(g.center[0],g.modelHeight+2,g.center[2]);m.guidePos=o.point;m.dd=o.dd;m.facade=null}m.reg=k;m.name=g.name;m.id=id;sites15[id]=m;
 const bn=document.createElement('button');bn.type='button';bn.textContent=g.name.replace(/^(温泉|昆仑)(?=大学生活动|教学主楼|田家炳)/,'');bn.className='poiPin';bn.dataset.key=id;bn.hidden=true;bn.onclick=()=>visit15(id);el('pins15').appendChild(bn);m.btn=bn;}
 window.makeCourtyardK(T,kg);
 window.buildKunlunWings(T,kg,kOr);
 sites15.wq_library_archive={...nod15,reg:'W',name:'黄文弼（bì）图书馆',id:'wq_library_archive'};
-const labels15={kl_canteen:"课间相约，给同学留个座位。",wq_canteen:"在清餐厅里，把新学期的第一餐写进手记。",wq_xingyuan:"跨文化 · 知蹊学术 · 翻开这一处校园印记。",wq_zhixue:"让课堂参与进来 · 翻开这一处校园印记。",wq_admin:"一堂好课的背后 · 翻开这一处校园印记。",kl_dorm231:'窗前一张书桌，安顿第一天的校园生活。',wq_dorm:'打开行李，一张小桌开始有了自己的故事。',wq_qixue:'推门进去，找回一堂平常的课。',wq_arts:'在穹顶下，遇见九个互动展位。',wq_auditorium:'在帽穗与卷轴旁，翻开属于毕业季的一页。',kl_main509:'看一次师资培训如何成为校园记忆。',kl_tjb104:'在双屏课堂中完成路由交换的拓扑连线。',kl_gym:'从昆仑体育馆的迎新座席开启大学生活。',wq_library_archive:'左页读命名，右页看四次考察。'};
+const labels15={kl_canteen:"课间相约，给同学留个座位。",wq_canteen:"在清餐厅里，把新学期的第一餐写进手记。",wq_xingyuan:'走上台阶，去 210 教室听一场跨文化讲座。',wq_zhixue:'一间教室，两种坐法。哪一种适合小组讨论？',wq_admin:'一堂课结束了，老师们在 216 会议室聊些什么？',kl_dorm231:'窗前一张书桌，安顿第一天的校园生活。',wq_dorm:'打开行李，一张小桌开始有了自己的故事。',wq_qixue:'推门进去，找回一堂平常的课。',wq_arts:'在穹顶下，遇见九个互动展位。',wq_auditorium:'在帽穗与卷轴旁，翻开属于毕业季的一页。',kl_main509:'看一次师资培训如何成为校园记忆。',kl_tjb104:'在双屏课堂中完成路由交换的拓扑连线。',kl_gym:'从昆仑体育馆的迎新座席开启大学生活。',wq_library_archive:'左页读命名，右页看四次考察。'};
 function travelCampus230(){return kg.visible?'K':wenNear.visible?'W':null}
 function actualCampus230(){return transit?travelCampus230():region(state)}
 function vis15(){let k=actualCampus230();zone15.K.visible=k==='K';zone15.W.visible=k==='W';}
@@ -1238,7 +1269,7 @@ window.v15Visit=visit15;window.v15Proof=()=>({field:field15&&{id:field15.id,mode
 
 
 /* V16. Integrated replacements occupy original building footprints. A shared camera walks through each threshold both ways. */
-const interiors16={},key16={'kl_canteen':'kunlunMeal242','wq_canteen':'qingCanteen241','kl_dorm231':'dorm207','wq_dorm':'dorm207','wq_qixue':'qixue','wq_arts':'activity','kl_tjb104':'smartClass','kl_main509':'training509','kl_gym':'gym2024'},cam16={phase:'outside',id:null,leg:null,actions:0,aim:null,press:null,last:null,panX:0,panY:0},active16=()=>!!field15&&!!sites15[field15.id]?.site16;
+const interiors16={},key16={'wq_xingyuan':'xingyuan23','wq_zhixue':'zhixue23','wq_admin':'admin23','kl_canteen':'kunlunMeal242','wq_canteen':'qingCanteen241','kl_dorm231':'dorm207','wq_dorm':'dorm207','wq_qixue':'qixue','wq_arts':'activity','kl_tjb104':'smartClass','kl_main509':'training509','kl_gym':'gym2024'},cam16={phase:'outside',id:null,leg:null,actions:0,aim:null,press:null,last:null,panX:0,panY:0},active16=()=>!!field15&&!!sites15[field15.id]?.site16;
 /* V20.8 北苑 and sports stand: user-verified context, approx. physical footprints derived from the planning diagram and publicly visible aerial reference. No raster tile reused. */
 /* V20.9: approximate geography model - south gate and circular fountain, based on verified campus sources. */
 const south209=(()=>{
@@ -2315,13 +2346,17 @@ const facades214=(()=>{
   for(let s of [-1,1]){let x=s*(w/2+.7);strip(e,'pilaster',x,y+h/2,.42,h+.35,.40,.255);strip(e,'cap',x,y+h+.25,.68,.25,.44,.27)}
   strip(e,'cap',0,y-.12,w+.85,.25,.40,.24);arches.push({label,center:e.mid,normal:e.n,width:w,height:h});
  }
- function facade(part,height,frontDir,suppressFront=false,plinth=4.55){
+ function facade(part,height,frontDir,suppressFront=false,plinth=4.55,study286=false){
   for(let i=0;i<part.length;i++){let e=edge(part,i);if(!e||e.l<3.2)continue;let front=e.n[0]*frontDir[0]+e.n[1]*frontDir[1]>.80;
    strip(e,'cornice',0,base+height-.63,e.l-.04,.62,.24,.07);strip(e,'cap',0,base+height-.15,e.l+.02,.17,.23,.09);
-   strip(e,'cap',0,base+plinth+.08,e.l-.10,.20,.24,.12);strip(e,'plinthD',0,base+.20,e.l-.10,.35,.18,.06);
+   strip(e,'cap',0,base+plinth+.08,e.l-.10,.20,.24,.12);const cut286=study286&&i===0;
+   if(cut286){
+    const mid=12.927;
+    for(let [x0,x1] of [[-e.l/2,mid-3.04],[mid+3.04,e.l/2]])strip(e,'plinthD',(x0+x1)*.5,base+.20,x1-x0,.35,.18,.06)
+   }else strip(e,'plinthD',0,base+.20,e.l-.10,.35,.18,.06);
    // Strong shadowed plinth and calm repeated vertical stone-window rhythm.
    const n=Math.max(1,Math.floor(e.l/3.85));for(let j=0;j<n;j++){let x=-e.l/2+(j+.5)*e.l/n;
-    strip(e,'glassD',x,base+2.30,1.35,2.12,.13,.11);strip(e,'stoneD',x,base+1.18,1.56,.15,.22,.17);
+    if(!cut286||Math.abs(x-12.927)>4.08){strip(e,'glassD',x,base+2.30,1.35,2.12,.13,.11);strip(e,'stoneD',x,base+1.18,1.56,.15,.22,.17)}
     if(suppressFront&&front&&!(Math.abs(height-16.9)<.001&&e.l>29&&x>6.8))continue;
     for(let yy=base+6.13;yy<base+height-1.57;yy+=Math.abs(height-16.9)<.001?2.94:3.11){strip(e,'stoneD',x,yy,1.62,2.02,.14,.075);strip(e,'glass',x,yy,1.38,1.77,.105,.171);strip(e,'grid',x,yy,.075,1.77,.10,.243)}
     if(j<n-1)strip(e,'pilaster',x+e.l/n/2,base+(plinth+height)/2,.14,height-plinth-.40,.14,.135);
@@ -2330,8 +2365,16 @@ const facades214=(()=>{
  }
  function shell(p,h,id,label,frontDir,plinth=4.55,suppressFront=false){
   if(p.length<3)return;
-  poly(p,base,plinth,'plinth',label+'·深色基座');poly(p,base+plinth,h-plinth,'stone',label+'·浅石立面');poly(p,base+h,.23,'roof',label+'·平屋面');
-  facade(p,h,frontDir,suppressFront,plinth);block(id,label,p,base+h+.23);
+  const room286=id==='1530158502-rear';
+  if(room286){
+   const section=(x0,x1,z0,z1,y=0,end=plinth)=>poly([[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(([u,v])=>[.87463*u+.48479*v,-.48479*u+.87463*v]),base+y,end-y,'plinth',label+'·教室');
+   const c=-83.423;
+   section(-126.8,c-6.79,74.18,93.85);section(c+6.79,-65.9,74.18,93.85);
+   section(c-6.79,c+6.79,91.6,93.85);section(c-6.79,c+6.79,74.18,74.44,3.25);
+   section(c-6.79,c-3.03,74.18,74.44,0,3.25);section(c+3.03,c+6.79,74.18,74.44,0,3.25);
+  }else poly(p,base,plinth,'plinth',label+'·深色基座');
+  poly(p,base+plinth,h-plinth,'stone',label+'·浅石立面');poly(p,base+h,.23,'roof',label+'·平屋面');
+  facade(p,h,frontDir,suppressFront,plinth,room286);block(id,label,p,base+h+.23);
  }
  const configs=[{id:1530158503,front:-1,name:'1号教学楼',h:17.6,tower:21.2,wing:18.4,back:15.5},{id:1530158502,front:1,name:'3号教学楼',h:16.9,tower:20.8,wing:24,back:16.5}];
  for(let cfg of configs){
@@ -4224,6 +4267,485 @@ for(const [id,k] of Object.entries(key16)){const site=sites15[id];interiors16[id
    site.focus.copy(eye);site.look.copy(face.facadeLook)
  }site.hit.userData.v16Door=id}
 // Two campus dining rooms. The local origin is the centre of the opening. +Z faces the pavement.
+// The three rooms use the same surveyed building axes as the cut-outs and the existing paved approaches.
+// The visit is staged around the subject of the recorded event. Door plane z = 0, positive z faces the quad.
+function schoolSite286(id){return id==='wq_xingyuan'||id==='wq_zhixue'||id==='wq_admin'}
+function study286(g,k,key,id){
+ const xing=id==='wq_xingyuan',admin=id==='wq_admin',upper=xing||admin;
+ const [u,v,angle,X,D,rise,deck,H,off,tint,head,inside,entry,verb]=xing?
+  [-89.455,46.73,0,6.25,20.77,3.64,7.52,4.06,9.41,0x31655f,'行远楼','行远楼 210 · 知蹊学术','去 210 听讲座','换一道问题']:
+  admin?[64.3,326.4025,-Math.PI/2,5.65,13.32,3.32,6.38,3.57,7.83,0x854a36,'行政楼','行政楼 216 · 教学例会','走进 216 会议室','翻看下个议题']:
+  [-83.423,74.18,Math.PI,6.57,17.18,0,0,4.23,5.78,0x435c6f,'治学楼','治学楼 · 多媒体教室','走进多媒体教室','把课桌拼成小组'];
+ const base=upper?.234:.312,U=.87463,M=.48479,theta=Math.atan2(M,U)+angle,zero=V(U*u+M*v,base,-M*u+U*v);
+ const dir=V(Math.sin(theta),0,Math.cos(theta)),right=V(dir.z,0,-dir.x);
+ const P=(x,y,z)=>zero.clone().addScaledVector(right,x).addScaledVector(dir,z).setY(base+y);
+ const root=new T.Group(),hall=new T.Group(),par=zone15[k];root.name=head+' · 门庭';root.userData.v17Finish=true;par.add(root);
+ root.position.copy(par.worldToLocal(zero.clone()));root.quaternion.copy(par.getWorldQuaternion(new T.Quaternion()).invert().multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),theta)));
+ root.add(hall);hall.name=inside;hall.userData.v17Finish=true;hall.visible=false;
+ const cream=0xf6eacd,paper=0xfff4dd,honey=0xdeae72,oak=0xbc875c,cedar=0x966143,iron=0x535e5a,shadow=0x9b7752,glass=0x608389,ink=0x344e4d,bronze=0xe0ba78,jade=0x51877b;
+ const template={box:new T.BoxGeometry(),post:new T.CylinderGeometry(.5,.5,1,12),bowl:new T.CylinderGeometry(.5,.338,1,14),leaf:new T.SphereGeometry(.5,8,5),dot:new T.CylinderGeometry(.5,.5,1,32)};
+ const M4=new T.Object3D(),batch=(where)=>{
+  let draw=new Map();
+  function part(kind,x,y,z,w,h,d,c,a=0,b=0,e=0){
+   M4.position.set(x,y,z);M4.scale.set(w,h,d);M4.rotation.set(b,a,e,'YXZ');M4.updateMatrix();
+   if(!draw.has(kind))draw.set(kind,[]);draw.get(kind).push([M4.matrix.clone(),c])
+  }
+  const box=(...a)=>part('box',...a);
+  function flush(){
+   for(let [k,items] of draw){
+    let flat=k.startsWith('!'),m=flat?new T.MeshBasicMaterial():new T.MeshLambertMaterial({emissive:0x211808});
+    let o=new T.InstancedMesh(template[flat?k.slice(1):k],m,items.length);
+    for(let i=0;i<items.length;i++){o.setMatrixAt(i,items[i][0]);o.setColorAt(i,new T.Color(items[i][1]))}
+    o.receiveShadow=where===root;o.castShadow=where===root;o.name=head+' · '+(where===root?'入口':'内景');o.raycast=()=>{};where.add(o)
+   }
+   draw.clear()
+  }
+  return {part,box,flush}
+ };
+ function plate(where,x,y,z,w,h,px,draw,ry=0,rx=0){
+  const canvas=document.createElement('canvas');canvas.width=px;canvas.height=Math.max(12,Math.round(h*px/w));
+  const c=canvas.getContext('2d'),map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=2;
+  let face=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}));
+  face.position.set(x,y,z);face.rotation.set(rx,ry,0,'YXZ');where.add(face);
+  const paint=fn=>{c.save();c.setTransform(px/960,0,0,px/960,0,0);fn(c,960,canvas.height*960/px);c.restore();map.needsUpdate=true};
+  paint(draw);return {face,paint}
+ }
+ function type(c,x,y,s,t,col='#fbf1d8',align='center',weight=600,max=910){
+  c.font=weight+' '+s+'px "Microsoft YaHei","PingFang SC",sans-serif';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y,max)
+ }
+ const doorMid=P(0,1.54,0),eye=P(0,1.73,admin?7.28:6.7),entryW=3.56;
+ const face={group:root,dir,footprintSource:g.footprint,doorMid,ground:P(0,0,0),doorOut:P(0,1.63,3.66),basis:{right,out:dir},
+  facadeEye:eye,facadeLook:doorMid.clone().setY(eye.y),anchor:P(0,3.52,0),openingWidth:entryW};
+ const meshHit=(where,name,x,y,z,w,h,d,action)=>{
+  const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({opacity:0,transparent:true,colorWrite:false,depthWrite:false}));
+  mesh.name=name;mesh.userData.action=action;mesh.position.set(x,y,z);where.add(mesh);return mesh
+ };
+ const hit=meshHit(root,head+'入口',0,1.435,.042,entryW,2.87,.1,'entrance');
+ // An open centre, fixed side lights, deep soffit and steps. Keep every solid clear of the H pad.
+ {
+  const {box:b,part,flush}=batch(root);
+  b(0,-.154,1.1,7.91,.16,2.72,0xd7c3a1);
+  b(0,-.05,.93,7.35,.1,2.19,cream);
+  b(0,.004,1.944,7.35,.011,.079,bronze);
+  b(0,2.837,.011,6.14,.416,.415,iron);
+  b(0,2.925,.79,7.45,.185,2.14,0xb78b66);
+  b(0,3.087,.82,7.68,.158,2.21,0xe7cda5);
+  b(0,2.718,1.814,6.68,.219,.13,cedar);
+  for(let s of [-1,1]){
+   b(s*2.417,1.32,-.042,1.22,2.644,.105,glass);
+   for(let j of [1.799,2.446,3.031])b(s*j,1.35,.057,.085,2.707,.148,iron);
+   for(let j of [.226,1.87,2.59])b(s*2.409,j,.06,1.24,.081,.136,bronze);
+   b(s*3.291,1.423,.432,.502,2.85,1.42,0xe0bf93);
+   b(s*3.291,.203,.45,.588,.41,1.48,cedar);
+   b(s*3.29,1.597,1.193,.146,2.266,.124,bronze);
+   b(s*1.863,1.297,.168,.086,.683,.104,bronze);
+   for(let i=0;i<5;i++)b(s*(.36+i*.632),2.755,.868,.076,.163,1.772,shadow);
+   part('!dot',s*1.283,2.793,.94,.232,.081,.232,0xffedc9);
+  }
+  b(0,2.899,1.956,3.395,.666,.119,0xd0af7d);
+  plate(root,0,2.895,2.022,3.279,.565,512,(c,w,h)=>{
+    c.fillStyle='#f7ecd4';c.fillRect(0,0,w,h);type(c,w*.5,h*.53,114,head.split('').join('  '),'#483f32');
+    for(let x of [65,w-65]){c.fillStyle='#b5844b';c.beginPath();c.arc(x,h/2,6,0,7);c.fill()}
+  });
+  b(0,-.148,-.45,6.27,.286,1.022,0xd5c19f);
+  // Retain a legible lobby even before the lecture furniture is in view.
+  if(upper){
+   const depth=deck-1.13,n=admin?19:21,run=depth/n,step=rise/n;
+   for(let i=0;i<n;i++){
+    const y=(i+1)*step,d=1.13+i*run;
+    b(0,y*.5-.026,-d-run*.5,4.07,y-.052,run+.002,0xb39575);
+    b(0,y-.026,-d-run*.5+.013,4.098,.052,run+.036,i%4?0xe3d2b5:0xebd9b8);
+    b(0,y-.007,-d+.016,4.056,.019,.041,0xf7e9ce);
+    for(let s of [-1,1])if(i%3===0||i===n-1)part('post',s*1.989,y+.408,-d-run*.53,.052,.884,.052,iron)
+   }
+   for(let s of [-1,1]){
+    b(s*1.99,rise*.5+.917,-1.13-depth*.5,.116,.085,Math.hypot(rise,depth)+.032,cedar,0,Math.atan2(rise,depth));
+    b(s*2.212,rise*.5,-(deck+.22)*.5,.21,rise+1.736,deck-.19,0xe1cfae);
+    b(s*2.215,rise*.76+.768,-deck*.62,.235,.074,deck*.66,oak);
+    b(s*(X+2.1)/2,rise*.5,-(deck+.112)*.5,X-2.1,rise,deck-.112,0xccb389)
+   }
+  }
+  flush()
+ }
+ const st={ready:false,choice:0,taps:0},undo=[],targets=[],controls={};
+ function furnish(){
+  if(st.ready)return;
+  const {part,box:b,flush}=batch(hall),height=rise+H,deckZ=-deck;
+  const floor=upper?deck:0;
+  b(0,-.111,-D/2,2*X,.211,D,0xddccaf);
+  if(upper)b(0,rise-.108,-(D+deck)/2,X*2,.216,D-deck,0xd7c1a0);
+  const wall=upper?0xe9dcc2:0xf4ebd9;
+  b(0,height+.064,-D/2,X*2+.11,.13,D+.12,0xe4d6bb);
+  b(0,height*.5,-D-.054,X*2+.06,height+.023,.112,wall);
+  for(let s of [-1,1]){
+   b(s*(X+.047),height*.5,-D/2,.101,height+.04,D+.01,wall);
+   b(s*(X+3.021)*.5,height/2,-.301,X-3.023,height,.10,wall);
+   b(s*(X+2.14)*.5,rise+H/2,-deck-.32,X-2.137,H,.17,wall);
+   b(s*2.087,rise+1.54,-deck-.314,.136,3.083,.223,cedar);
+   b(s*(X-.052),rise+.443,-(D+floor)*.5,.131,.88,D-floor,honey);
+   b(s*(X-.062),rise+.912,-(D+floor)*.5,.159,.052,D-floor,oak);
+   b(s*(X-.083),rise+.104,-(D+floor)*.5,.174,.205,D-floor,cedar)
+  }
+  const lintel=upper?3.08:2.633;
+  b(0,rise+(H+lintel)/2,-deck-.323,4.318,H-lintel,.164,wall);
+  b(0,rise+lintel,-deck-.30,4.366,.13,.231,cedar);
+  if(upper){
+   b(0,(height+2.714)/2,-.301,6.06,height-2.714,.125,wall);
+   b(0,rise+3.316,-deck-.18,1.78,.38,.167,cedar);
+   plate(hall,0,rise+3.316,-deck-.091,1.69,.332,366,(c,w,h)=>{
+    c.fillStyle=xing?'#365c53':'#874a3c';c.fillRect(0,0,w,h);type(c,w*.5,h*.539,117,xing?'210   教室':'216   会议室')
+   });
+   b(0,3.61,-1.99,4.764,.107,.125,cedar);
+   b(0,3.636,-1.094,4.744,.116,1.88,wall);
+   b(0,3.526,-1.432,2.17,.035,.164,0xffebc6)
+  }
+  // Inset windows and light under a rhythm of timber rafters.
+  let nbay=admin?3:xing?5:6,span=(D-floor-1.32)/nbay;
+// A single low-resolution cut-paper panorama per room. The reveals, sills and
+  // sunshades are actual geometry. Nothing outside this room needs this texture.
+  const sky=document.createElement('canvas');sky.width=1024;sky.height=192;
+  {
+    const c=sky.getContext('2d'),bg=c.createLinearGradient(0,0,0,192);
+    bg.addColorStop(0,'#b6d7df');bg.addColorStop(.64,'#f6ebce');bg.addColorStop(1,'#e8d6b4');
+    c.fillStyle=bg;c.fillRect(0,0,1024,192);
+    for(let w=0;w<4;w++){
+     c.beginPath();c.moveTo(0,192);
+     for(let i=0;i<=64;i++){const x=i*16;c.lineTo(x,53+19*w+12*Math.cos(i*.27+w*7)+5*Math.sin(1.23*i+3*w)+3*Math.cos(i*3.42))}
+     c.lineTo(1024,192);c.fillStyle=['#ccd1d6','#d9ccca','#b0c7b1','#aac3aa'][w];c.fill()
+    }
+    let seed=xing?239:admin?204:401,unit=()=>((seed=seed*16807%2147483647)%104729)/104729;
+    const roof=(x,w,y)=>{
+     c.fillStyle='#ead9b8';c.fillRect(x,y,w,200-y);
+     c.fillStyle='#c79978';c.fillRect(x-3,y-2,w+6,4);
+     for(let j=y+9;j<191;j+=17)for(let i=x+7;i<x+w-8;i+=15){c.fillStyle='#96afa6';c.fillRect(i,j,9,10);c.fillStyle='#bfbda4';c.fillRect(i,j+10,10,2)}
+    };
+    roof(88,149,109);roof(762,179,102);roof(554,80,119);
+    const blot=(x,y,a,b,col)=>{
+     c.beginPath();
+     for(let m=0;m<8;m++){
+      let t=m*.785398,r=.88+unit()*.13;
+      c.lineTo(x+r*a*Math.sin(t),y+r*b*Math.cos(t))
+     }
+     c.closePath();c.fillStyle=col;c.fill()
+    };
+    for(let i=0;i<29;i++){
+     const x=i*37-9,y=126+unit()*51,r=14+unit()*14;
+     c.fillStyle='#ac9570';c.fillRect(x-2.5,y,5,192-y);
+     blot(x,y,r,r*1.22,['#96aa7d','#ccbf73','#8da780','#a3b58c','#d9b669'][i%5]);
+     blot(x-6,y-6,r*.72,r*.92,['#c0ca83','#e6c97e','#a4be8a','#b6c38a','#ecc57a'][i%5])
+    }
+    c.fillStyle='#fffadd30';c.fillRect(0,0,1024,192)
+  }
+  const glazing=new T.CanvasTexture(sky);glazing.colorSpace=T.SRGBColorSpace;
+  const pane=new T.MeshBasicMaterial({map:glazing,toneMapped:false});
+  const daylight=(z,j,s)=>{
+    const geo=new T.PlaneGeometry(span*.802,1.83),uv=geo.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setX(i,((s===1?j:nbay-1-j)+uv.getX(i))/nbay);
+    const o=new T.Mesh(geo,pane);o.position.set(s*(X-.236),rise+2.074,z);o.rotation.y=-s*Math.PI/2;
+    o.name=head+' · 秋窗';o.raycast=()=>{};hall.add(o);
+    b(s*(X-.247),rise+2.078,z,.064,1.873,.072,cream)
+  };
+  // The back wall is visible while looking around and while choosing '上一步'.
+  for(let s of [-1,1]){
+   const at=(X+2.18)*.5*s,dz=-deck-.495,sz=(X-2.45);
+   const wood=s<0?cedar:oak;
+   const left=s===-1;
+   b(at,rise+.42,dz-.152,sz-.17,.811,.46,wood);
+   b(at,rise+.848,dz-.152,sz-.094,.05,.548,honey);
+   for(let i=0;i<4;i++){
+    let x=at+(i-1.5)*(sz-.34)*.246;
+    b(x,rise+.447,dz-.393,(sz-.35)*.24,.668,.058,i%2?0xcc9f6a:0xc59669);
+    b(x,rise+.577,dz-.437,.115,.028,.04,ink)
+   }
+   if(left){
+    const w=sz-.202;
+    b(at,rise+1.888,dz-.097,w,1.319,.09,cedar);
+    b(at,rise+1.888,dz-.151,w-.081,1.251,.038,0x688275);
+    for(let i=0;i<5;i++){
+     let x=at+(i-2)*w*.168,y=rise+1.897+Math.sin(i*1.51)*.117;
+     b(x,y,dz-.181,w*.146,.746,.017,i===1||i===4?0xf4d693:cream,0,0,(i%2?-.024:.026));
+     b(x,y+.391,dz-.194,.112,.072,.03,0xe8be75);
+     for(let j=0;j<4;j++)b(x,y+.161-.078*j,dz-.193,w*.112-(j===3?.091:0),.015,.012,0xa99778)
+    }
+   }else{
+    const w=sz-.236;
+    for(let i=0;i<3;i++)b(at,rise+.896+i*.628,dz-.157,w,.063,.331,cedar);
+    for(let i of [-1,1])b(at+i*(w-.057)*.5,rise+1.53,dz-.149,.059,1.271,.357,cedar);
+    for(let j=0;j<2;j++)for(let i=0;i<13;i++){
+     const dx=w*(i-6)*.068,high=.285+.106*Math.abs(Math.cos(i*1.554+j)),y=rise+.935+j*.628;
+     b(at+dx,y+high/2,dz-.226,w*.046,high,.216,[0x95564a,0xd4c28b,0x57807b,0x8c8f64,0x626f78][(i+j)%5]);
+     b(at+dx,y+.094,dz-.339,w*.045,.035,.017,cream)
+    }
+   }
+  }
+  if(!upper){
+    for(let s of [-1,1]){
+      // A pair of reading benches leave a clear line from the quad to the blackboard.
+      const x=s*(X-1.01);
+      b(x,.461,-3.16,1.05,.095,3.269,oak);
+      for(let j of [-1,1])b(x,.23,-3.16+1.336*j,.905,.446,.123,cedar);
+      for(let j=-1;j<2;j++)b(x,.538,-3.16+j*1.041,.97,.068,.964,0x668a7b)
+    }
+  }
+  for(let j=0;j<nbay;j++){
+   let z=-floor-.69-span*(.5+j);
+   b(0,height-.117,z,X*2,.202,.133,oak);
+   for(let s of [-1,1]){
+    b(s*X*.45,height-.19,z+.23,Math.min(3.44,X*.55),.131,.235,shadow);
+    part('!box',s*X*.45,height-.265,z+.23,Math.min(3.36,X*.55-.07),.039,.203,0xfff4d8);
+    daylight(z,j,s);b(s*(X-.125),rise+2.07,z,.16,2.02,span*.856,0xb99466);
+    for(let jx of [-1,1]){
+     part('!box',s*(X-.209),rise+2.074,z+jx*span*.201,.049,1.843,span*.38,s===-1?0xc9e2df:0xdeebe3);
+     b(s*(X-.259),rise+2.502,z+jx*span*.201,.077,.057,span*.402,cream)
+    }
+    b(s*(X-.224),rise+1.039,z,.434,.121,span*.918,cream);
+    b(s*(X-.237),rise+3.091,z,.242,.11,span*.9,cedar);
+    for(let ji of [-1,1])b(s*(X-.24),rise+2.053,z+ji*span*.419,.176,2.048,.118,cream)
+   }
+  }
+  const len=D-floor;
+  for(let i=-4;i<=4;i++)b(X*i/5,rise+.004,-(D+floor)/2,.012,.009,len,0xc1ab8b);
+  for(let i=1;i<=Math.ceil(len/1.14)-1;i++)b(0,rise+.004,-floor-i*1.14,2*X,.008,.012,0xbca988);
+  function plant(x,z,r){
+   const fp=rise;
+   part('dot',x,fp+.019,z,.68*r,.024,.67*r,0xac9674);
+   part('bowl',x,fp+.33*r,z,.78*r,.66*r,.78*r,0xa76c4a);
+   part('dot',x,fp+.666*r,z,.794*r,.086*r,.794*r,0xc88857);
+   part('dot',x,fp+.716*r,z,.72*r,.022,.72*r,0x624533);
+   for(let k=0;k<13;k++){
+    let a=k*2.399,r0=.12+.046*(k%5),x1=x+r0*r*Math.sin(a),z1=z+r0*r*Math.cos(a),ty=.842+.184*(k%4);
+    part('leaf',x1,fp+ty*r,z1,.25*r,(ty-.58)*1.59*r,.38*r,[0x537761,0x829853,0x708a54,0x4e7865][k%4],a,.54-r0*.4)
+   }
+  }
+  for(let s of [-1,1])plant(s*(X-.876),-D+1.11,s>0?1.026:.879);
+
+  // Build tables, loose-leaf notes and chairs in a single batch for each arrangement.
+  function station(B,x,z,a){
+   let co=Math.cos(a),si=Math.sin(a);
+   const p=(kind,u,y,v,w,h,d,c,extra=0,rx=0,rz=0)=>B.part(kind,x+u*co+v*si,rise+y,z-u*si+v*co,w,h,d,c,a+extra,rx,rz);
+   return {p,b:(...args)=>p('box',...args)}
+  }
+  function chair(B,x,z,a,seat,arms=false){
+   const {p,b}=station(B,x,z,a);
+   b(0,.444,0,.472,.087,.435,seat);b(0,.384,0,.44,.036,.393,iron);
+   b(0,.753,.209,.482,.377,.076,seat,0,.075);
+   b(0,.941,.224,.47,.028,.079,arms?cedar:oak);
+   for(let i of [-1,1]){
+    p('post',.194*i,.211,-.17,.039,.388,.039,iron);
+    p('post',.194*i,.406,.18,.039,.784,.039,iron);
+    if(arms){b(.237*i,.568,0,.036,.251,.038,iron);b(.237*i,.691,.026,.056,.037,.412,cedar)}
+   }
+   b(0,.013,0,.5,.008,.482,0xb39c78)
+  }
+  function desk(B,x,z,a,w,d,wood,book=0){
+   const {b}=station(B,x,z,a);
+   b(0,.756,0,w,.065,d,wood);b(0,.707,0,w-.042,.042,d-.057,shadow);
+   for(let side of [-1,1]){
+    const dx=side*(w/2-.113);
+    b(dx,.363,0,.064,.68,.158,iron);
+    b(dx,.044,0,.092,.063,d*.907,iron);
+    for(let j of [-1,1])b(dx,.027,d*.407*j,.115,.047,.085,ink)
+   }
+   b(0,.588,-d*.37,w-.196,.191,.063,wood===paper?0xb2c5bf:0xb98356);
+   if(book)stationery(B,x,z,a,book)
+  }
+  function stationery(B,x,z,a,color,y=.792){
+   const {b,p}=station(B,x,z,a);
+   b(-.039,y+.017,0,.324,.032,.236,color,.053);
+   b(-.039,y+.042,0,.31,.019,.222,paper,.053);
+   b(-.039,y+.059,0,.325,.015,.237,color,.053);
+   b(-.041,y+.069,-.022,.153,.005,.05,cream,.053);
+   p('post',.178,y+.009,0,.018,.216,.018,ink,-.116,1.571);
+   p('post',.166,y+.009,.104,.019,.019,.019,bronze,-.116,1.571)
+  }
+  function selector(name,x,y,d,w,h,z,action){
+   const obj=meshHit(hall,name,x,rise+y,d,w,h,z,action);targets.push(obj);return obj
+  }
+  const scheme=xing?'#204c49':admin?'#783f32':'#264859',front=-D+.19,screenW=admin?3.16:xing?5.1:4.93;
+  const screenH=admin?1.47:xing?2.271:2.164,cy=admin?2.039:2.092;
+  for(let i=-16;i<=16;i++){
+   let x=(X-1.072)*i/16;
+   b(x,rise+H*.496,front-.133,(X-1.072)/16-.021,H*.949,.107,i%4===1?0xbf9168:0xcba17a)
+  }
+  b(0,rise+.18,front,2*X,.35,.199,cedar);
+  b(0,rise+cy-.064,front+.077,screenW+.258,screenH+.261,.228,shadow);
+  b(0,rise+cy,front+.149,screenW+.148,screenH+.140,.142,admin?cedar:ink);
+  b(0,rise+cy-screenH/2-.107,front+.216,screenW+.28,.067,.27,oak);
+  if(!admin)for(let s of [-1,1]){
+   const w=xing?1.927:2.37;
+   b(s*(screenW/2+w/2+.17),rise+cy,front+.096,w,screenH+.069,.171,cream);
+   b(s*(screenW/2+w/2+.17),rise+cy,front+.173,w-.087,screenH-.027,.092,tint);
+   b(s*(screenW/2+w/2+.17),rise+cy-screenH*.5,front+.201,w,.067,.201,oak)
+  }
+  // The questions and arrangements are playable examples, distinct from the source note.
+  const content=xing?[
+    ['“有空来坐坐。”','是在客气，还是在约时间？'],
+    ['“周六下午三点，来喝茶吧。”','多了哪些线索？'],
+    ['换一句你熟悉的表达','怎么知道对方听懂了你的意思？']
+  ]:admin?[
+    ['课后答疑','下课铃响了，还有谁想问问题？'],
+    ['新老教师结对','听完一堂课，和前辈聊聊第一节课。'],
+    ['走进实习基地','把实习时遇见的难题，带回学校讨论。']
+  ]:[
+    ['合堂型教室','同一个问题，先听听讲台上的思路。'],
+    ['活动型教室','转向同桌，试着把你的想法讲给他听。']
+  ];
+  const paintPanel=(c,w,h)=>{
+   let [t,d]=content[st.choice],x=w*.5;
+   c.fillStyle=scheme;c.fillRect(0,0,w,h);
+   c.strokeStyle='#dec99b';c.lineWidth=1.7;c.strokeRect(21,21,w-42,h-42);
+   type(c,60,69,28,xing?'知蹊学术   /   跨文化理解':admin?'本科教学工作例会':'课堂里的两种座位','#eed29c','left',500);
+   type(c,899,69,28,'0'+(st.choice+1)+'   /   0'+content.length,'#eed29c','right',400);
+   c.fillStyle='#ddc392';c.fillRect(60,106,840,1.7);
+   type(c,x,h*.487,63,t,'#fff9e8','center',600,820);
+   type(c,x,h*.705,37,d,'#f9e6bd','center',450,815);
+   c.strokeStyle='#ffdc95';c.lineCap='round';c.lineJoin='round';c.lineWidth=5;c.beginPath();c.moveTo(864,h-78);c.lineTo(883,h-59);c.lineTo(864,h-40);c.stroke();
+   for(let i=0;i<content.length;i++){
+    c.fillStyle=st.choice===i?'#f5cf7f':'#ffffff58';c.fillRect(x+(i-(content.length-1)*.5)*55-20,h-58,40,5)
+   }
+  };
+  const board=plate(hall,0,rise+cy,front+.231,screenW,screenH,1024,paintPanel);
+  selector(admin?'会议议题':xing?'讲座投影':'多媒体屏',0,cy,front+.249,screenW,screenH,.033,'switch').userData.cue286=[screenW*.407,-screenH*.5+screenW*.061,.02];
+  const groups=[];
+  if(xing){
+   b(0,rise+.083,-D+1.29,9.63,.158,2.306,oak);
+   b(0,rise+.169,-D+1.28,9.668,.041,2.316,honey);
+   for(let z of [-D+2.79,-D+2.553])b(0,rise+.044,z,4.396,.085,.267,cedar);
+   b(-3.09,rise+.626,-D+1.63,1.13,.877,.527,cedar);
+   b(-3.09,rise+1.105,-D+1.629,1.45,.112,.656,honey);
+   b(-3.09,rise+.849,-D+1.359,.716,.18,.06,bronze);
+   part('post',-2.73,rise+1.33,-D+1.53,.027,.391,.027,iron,0,-.41);
+   part('leaf',-2.73,rise+1.523,-D+1.456,.073,.133,.091,ink,0,-.41);
+   for(let row=0;row<4;row++)for(let s of [-1,1])for(let j=0;j<2;j++){
+    let x=s*(1.81+j*2.129),z=-11.52-row*1.715,a=-s*.076;
+    desk({part},x,z,a,2.079,.612,honey);
+    for(let k of [-1,1])chair({part},x+k*.49,z+.57+a*k*-.47,a,((j+row+k)%3)?jade:0x39706e);
+    if((row+j+s)%3||!row)stationery({part},x+s*.38,z,a-.12,[tint,0x966449,0x4d7080][(row+j)%3])
+   }
+  }else if(admin){
+   const z=-10.867;
+   // Keep the oval table, individual notes and the documents in the same plane.
+   part('dot',0,.398+rise,z,1.014,.79,.936,cedar);
+   for(let s of [-1,1]){
+    part('dot',s*2.209,rise+.075,z,1.034,.136,.921,cedar);
+    part('post',s*2.209,rise+.437,z,.429,.622,.428,oak)
+   }
+   part('dot',0,rise+.766,z,7.418,.12,2.341,cedar);
+   part('dot',0,rise+.851,z,7.451,.064,2.374,honey);
+   part('dot',0,rise+.889,z,4.844,.012,.444,tint);
+   for(let s of [-1,1])for(let n=-2;n<=2;n++){
+    let x=1.182*n,e=Math.sqrt(1-(x/3.706)**2),a=(s<0?Math.PI:0)-s*x*.105;
+    if(!(s>0&&n===0))chair({part},x*1.078,z+s*(e*1.17+.305),a,n%2===0?0x8b513b:0x734431,true);
+    if(!(s>0&&n===0))stationery({part},x,z+s*(e*1.133-.257),a,Math.abs(n)===1?ink:cedar,.887);
+    if(s<0||Math.abs(n)>1){
+     let cx=x+.31,cz=z+s*(e*.975-.197);
+     part('post',cx,rise+.966,cz,.119,.164,.119,paper);
+     part('dot',cx,rise+1.047,cz,.131,.017,.13,cream);
+     part('post',cx,rise+1.064,cz,.042,.028,.042,iron)
+    }
+   }
+   const pencils=[0xb56545,0x39736b,0x445979];
+   for(let i=0;i<3;i++){
+    const x=(i-1)*.493,y=.889,cz=z+.756;
+    b(x,rise+y+.014,cz,.44,.028,.548,pencils[i]);b(x,rise+y+.038,cz,.412,.02,.492,cream);
+    b(x,rise+y+.057,cz,.438,.018,.541,pencils[i]);
+    plate(hall,x,rise+y+.07,cz,.36,.153,160,(c,w,h)=>{
+      c.fillStyle='#fcf0ce';c.fillRect(0,0,w,h);type(c,w/2,h*.55,238,['答疑','结对','实习'][i],'#473928')
+    },0,-Math.PI/2);
+    selector(['答疑','结对','实习'][i],x,y+.061,cz,.44,.109,.568,'agenda'+i).userData.cue286=[0,.01,.175]
+   }
+  }else{
+   for(let mode=0;mode<2;mode++){
+    let group=new T.Group();group.name=mode?'活动型课堂':'合堂型课堂';group.visible=!mode;hall.add(group);groups.push(group);
+    const seats=batch(group);
+    if(!mode){
+     for(let row=0;row<4;row++)for(let s of [-1,1])for(let j=0;j<3;j++){
+      let x=s*(1.51+1.364*j),z=-7.985-1.823*row;
+      desk(seats,x,z,0,1.336,.642,paper,row===0||j===1?(j===1?0x945e47:tint):0);
+      chair(seats,x,z+.566,0,0x7097a0)
+     }
+    }else{
+     for(let row=0;row<3;row++)for(let s of [-1,1]){
+      let x=2.906*s,z=-8.74-2.709*row;
+      for(let j of [-1,1])for(let h of [-1,1]){
+       const a=h>0?-Math.PI/2:Math.PI/2,dx=x+h*.373;
+       desk(seats,dx,z+j*.517,a,.997,.713,honey,h===j?0x548679:0x99643c);
+       chair(seats,dx+h*.659,z+j*.523,-a,s>0?0x719595:0x729684)
+      }
+     }
+    }
+    seats.flush()
+   }
+   desk({part},-3.78,-15.44,0,1.816,.881,honey,tint);
+   chair({part},-3.78,-16.107,Math.PI,tint)
+  }
+  flush();
+  controls.pick=(action)=>{
+   const ix=action==='previous'?(st.choice+content.length-1)%content.length:action==='default'?0:/^agenda[0-2]$/.test(action)?+action.at(-1):(st.choice+1)%content.length;
+   st.choice=ix;st.taps++;
+   for(let j=0;j<groups.length;j++)groups[j].visible=ix===j;
+   board.paint(paintPanel);return content[ix][0]
+  };
+  st.ready=true;root.updateWorldMatrix(true,true)
+ }
+
+ function prepare(on=true){
+   if(on)furnish();
+   hall.visible=!!on
+ }
+ const focus=P(0,rise+(admin?1.785:xing?1.735:1.723),-off),look=P(0,rise+(admin?1.467:xing?1.672:1.391),-D+.438);
+ function journey(p0,a0,enter,a1){
+   prepare();
+   let out=enter?p0:face.facadeEye,from=out.clone().sub(zero),dx=from.dot(right),dz=from.dot(dir),dy=from.y;
+   const ease=(lo,hi,n)=>{let q=Math.max(0,Math.min(1,(n-lo)/(hi-lo)));return q*q*(3-2*q)};
+   const ramp=(a,b,x,r=.88)=>{
+     const f=y=>y< -r?0:y>r?y:(y+r)**2/(4*r);
+     return (f(x-a)-f(x-b))/(b-a)
+   };
+   const start=a0.clone().sub(p0).normalize(),finish=(enter?a1:face.facadeLook).clone().sub(enter?focus:out).normalize();
+   const forward=dir.clone().negate(),atan=w=>Math.atan2(w.dot(right),w.dot(forward)),pitch=w=>Math.atan2(w.y,Math.hypot(w.x,w.z));
+   const fa=atan(start),fp=pitch(start),back=enter?0:Math.min(.27,Math.abs(fa)*.067+Math.abs(fp)*.126);
+   function along(t){
+     let s=enter?t:1-(t<=back?0:(t-back)/(1-back));
+     let q=Math.min(1,Math.max(0,s)),d=(off+dz)*q-dz,
+      z0=upper?1.07:0,tUp=upper?ramp(z0,deck,d,.664):0;
+     const loc=P(dx*(1-ease(-dz,-1.31,d)),1.65+(dy-1.65)*(1-ease(-dz,-.38,d))+(focus.y-base-rise-1.65)*ease(0,off,d)+rise*tUp,-d);
+     // Keep looking into the room on both legs, including the stairs.
+     let r=1-ease(0,Math.max(.18,back),t),end=ease(.729,1,t);
+     let inclination=upper?(.274*ease(-1.38,1.44,d)*(1-ease(deck-2.07,deck+.445,d))):0;
+     let a=fa*r+atan(finish)*end,tilt=fp*r+pitch(finish)*end+inclination*(1-end)*(1-r);
+     let ray=forward.clone().multiplyScalar(Math.cos(a)).addScaledVector(right,Math.sin(a)).multiplyScalar(Math.cos(tilt)).setY(Math.sin(tilt));
+     const aim=loc.clone().addScaledVector(ray,6.6);
+     return {p:loc,a:aim}
+   }
+   return {cp:{getPoint:t=>along(t).p},ca:{getPoint:t=>along(t).a}}
+ }
+ const room={key,group:hall,targets,prepare,journey,entry,inside,head,
+    getState:()=>({...st,secondary:upper,roomLabel:inside,active:hall.visible,hasUndo:!!undo.length,verb:admin?'翻看下个议题':xing?'换一道问题':st.choice?'还原合堂座位':verb}),
+    interact(hit){prepare();undo.push(st.choice);if(undo.length>16)undo.shift();return controls.pick(hit?.object?.userData?.action||'switch')},
+    restoreStep(){if(!undo.length)return false;controls.pick('agenda'+undo.pop());st.taps=Math.max(0,st.taps-2);return true},
+    reset(){if(st.ready){controls.pick('default');st.choice=0;st.taps=0;undo.length=0}},
+    approach:P(0,1.65,2.79),door:doorMid,inner:P(0,1.71,-1),focus,look,
+    basis:{zero,right,dir,rise,deck,D,X,H,off},duration:upper?4630:3610};
+ root.updateWorldMatrix(true,true);
+ return {group:root,hit,reg:k,guidePos:face.doorOut.clone(),dd:dir.clone(),label:P(0,g.modelHeight+2,-D*.5),
+   anchor:face.anchor.clone(),focus:eye.clone(),look:face.facadeLook.clone(),site16:{face,room},facade:null}
+}
+function displaySchool286(id,inside){
+ const room=q16(id).room,st=room.getState();
+ el('facade15').hidden=true;
+ el('scInto16').textContent=room.entry;
+ el('scOut16').textContent='原路出门';
+ el('scAct15').textContent=inside?'翻开现场手记':'查看活动资料';
+ el('scUse16').textContent=st.verb;
+ el('scNext15').hidden=inside;
+ el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';
+ el('scEyebrow15').textContent='温泉校区　/　'+(id==='wq_admin'?'教学工作':'课堂内外');
+ el('scTitle15').textContent=inside?room.inside:room.head;
+ const hint=id==='wq_admin'?'点桌上的三份卷宗，翻看例会议题。':id==='wq_xingyuan'?'点投影换一句话，看看意思有什么变化。':'点讲台上的屏幕，换一种坐法。';
+ el('scDesc15').textContent=inside?hint:labels15[id];
+ if(inside){el('roomToast16').textContent=hint;el('roomToast16').hidden=id==='wq_admin'}
+}
 function diningSite(g,k,key){
  const old=k==='K',id=old?'kl_canteen':'wq_canteen',title=old?'昆仑餐厅':'清餐厅',base=old?.154:.092;
  const par=zone15[k],edge=old?5:0,a=g.footprint[edge],b=g.footprint[edge+1];
@@ -5204,6 +5726,7 @@ function show16(){const valid=active16()&&field15.mode==='at',inside=valid&&phas
    if(inside)el('roomToast16').textContent=old?'点椅子留座 · 点茶壶倒茶':'点菜装盘 · 点餐盘换菜';
    return
  }
+ if(schoolSite286(field15.id))return displaySchool286(field15.id,inside);
  if(['wq_dorm','kl_dorm231'].includes(field15.id)){const old=field15.id==='kl_dorm231',isOpen=!!q16(field15.id).room.getState().opened;el('facade15').hidden=true;el('scInto16').textContent=q16(field15.id).room.dock22?'飞入窗口':'走进宿舍';el('scUse16').textContent=isOpen?'翻开学期手记':'打开行李箱';el('scOut16').textContent=q16(field15.id).room.dock22?'从桌面起飞':'原路出门';el('scNext15').hidden=inside;el('scReset16').hidden=true;el('scAct15').textContent='查看公寓资料';el('scEyebrow15').textContent=(old?'昆仑':'温泉')+'　/　学生公寓';el('scTitle15').textContent=old?(inside?'老校区的房间':'8号公寓'):(inside?'新的房间':'9号学生公寓');el('scDesc15').textContent=old?(inside?'打开行李箱，把第一本笔记放到桌上。窗外是昆仑城区。':'走进老校区，和伙伴开始新的求学生活。'):(inside?'打开行李箱，把学期的第一本手记放到桌上。':'来到新校区，先安顿好自己的生活。');el('fieldLeave15').textContent=inside?'走出宿舍':'回到校园视角';if(inside){const st=q16(field15.id).room.getState();el('roomToast16').textContent=st.opened?'点桌上的学期手记':'点一下行李箱，安顿下来';if(st.bookExplored)el('roomToast16').hidden=true}return;}if(field15.id==='wq_qixue'){el('facade15').hidden=true;el('scInto16').textContent='走进教室';el('scUse16').textContent='写一句课堂随记';el('scOut16').textContent='原路出门';el('scNext15').hidden=inside;el('scReset16').hidden=true;el('scAct15').textContent='翻开课堂手记';el('scEyebrow15').textContent='温泉　/　齐学楼';el('scTitle15').textContent=inside?'平常的一课':'齐学楼';el('scDesc15').textContent=inside?'推开椅子，给今天这一课记下一句。':'课桌之间，留着一条走向黑板的过道。';el('fieldLeave15').textContent=inside?'走出教室':'回到校园视角';if(inside)el('roomToast16').textContent='点黑板，也可以打开课堂随记';return;}if(['kl_main509','kl_gym'].includes(field15.id)){let gym=field15.id==='kl_gym';el('facade15').hidden=true;el('scInto16').textContent=gym?'走进体育馆 →':'走进研修空间 →';el('scUse16').textContent=gym?'选择另一处座席':'翻阅研修手记';el('scOut16').textContent='原路出门';el('scReset16').hidden=!inside||!gym;el('scReset16').textContent='写下入学愿望';el('scNext15').hidden=inside;el('scAct15').textContent=gym?'查看2024毕业旧档':'查看研修资料';el('scEyebrow15').textContent=gym?'昆仑　/　体育馆':'昆仑　/　教学主楼';el('scTitle15').textContent=gym?(inside?'2026 · 开学典礼':'昆仑体育馆'):(inside?'509 · 青年教师研修手记':'昆仑教学主楼');el('scDesc15').textContent=inside?(gym?'选择蓝色座席，写下自己的入学愿望。':'翻开研修手记，看看老师们怎样备好一堂课。'):(gym?'走进体育馆，回想初来校园。':'从主楼入口走进去，翻开509研修室桌上的手记。');el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';if(inside)el('roomToast16').textContent=gym?'选择一处蓝色座席':'点击讲台中央的金色书页';if(gym){gymMomentUi236(inside);return}if(inside&&!gym&&q16(field15.id).room.getState().readOnce)el('roomToast16').hidden=true;return}
  el('scReset16').textContent='擦净';let art=field15.id==='wq_arts';el('facade15').hidden=true;el('scInto16').textContent=art?'走进展厅 →':'走进课堂 →';el('scUse16').textContent=art?'逛九个展位':'演示拓扑连线';el('scOut16').textContent='原路出门';el('scNext15').hidden=inside;el('scAct15').textContent=art&&inside?'做一张配色卡':'打开现场手记';el('scEyebrow15').textContent=art?'温泉校区':'昆仑　/　田家炳楼';
  el('scTitle15').textContent=inside?title16(field15.id):art?'大学生活动中心':'田家炳楼';el('scDesc15').textContent=inside?(art?'顺着天光往里走，左手边有一扇等你点亮的彩窗。':'点击演示，或拖动连接终端、交换机和路由器，另一端同步呈现过程。'):(art?'沿着天光逛逛九个展位。给折扇染色，点亮彩窗，或翻开一张活动现场的照片。':'田家炳相信教育是希望。走进2022年智慧教室观摩课，体验今天的分组实践与同步教学。');el('fieldLeave15').textContent=inside?'走出建筑':'回到校园视角';if(inside){el('roomToast16').textContent=art?'点展品走近 · 拖动环顾':'两间课堂，同一项实践';}}
@@ -5222,11 +5745,14 @@ function bookClose509Fov(p,a){const r=q16('kl_main509')?.room,o=r?.targets.find(
 function resizeRoom16(){if(!usable16())return;const r=q16(field15.id).room,close509=field15.id==='kl_main509'&&cam16.aim&&r.getState().readOnce&&cam16.aim.p.distanceTo(r.focus)>.25,a=close509?cam16.aim.a.clone():aimRoom16(r,field15.id);if(r.wideRoom234)roomLens234(dormFov234());else if(field15.id==='wq_arts')roomLens234(artFov241());else if(close509)roomLens234(bookClose509Fov(cam16.aim.p,a));else if(storyRoomFov244(field15.id)!==null)roomLens234(storyRoomFov244(field15.id));/* Resizing reflows the authored composition; keep the visitor's look offset until a room change deliberately clears it. */cam16.aim={p:['kl_gym','kl_main509'].includes(field15.id)&&cam16.aim?cam16.aim.p.clone():r.focus.clone(),a};paintHeld16();dirty=true}
 addEventListener('resize',()=>requestAnimationFrame(resizeRoom16));
 // Room-specific responsive framing only; the surveyed camera position and touch controller are unchanged.
-const storyRoomFov244=id=>{if(diningID(id))return Math.min(109,Math.max(58,2*Math.atan(Math.tan(.462)*innerHeight/innerWidth)*180/Math.PI));if(!['kl_main509','kl_tjb104'].includes(id))return null;if(innerWidth>=innerHeight)return baseFov234();const horizontal=id==='kl_main509'?38:57;return Math.min(id==='kl_main509'?86:104,2*Math.atan(Math.tan(horizontal*Math.PI/360)*innerHeight/Math.max(1,innerWidth))*180/Math.PI)};
+const storyRoomFov244=id=>{if(schoolSite286(id))return Math.min(101,Math.max(57,2*Math.atan(Math.tan(id==='wq_admin'?.403:.422)*innerHeight/innerWidth)*180/Math.PI));if(diningID(id))return Math.min(109,Math.max(58,2*Math.atan(Math.tan(.462)*innerHeight/innerWidth)*180/Math.PI));if(!['kl_main509','kl_tjb104'].includes(id))return null;if(innerWidth>=innerHeight)return baseFov234();const horizontal=id==='kl_main509'?38:57;return Math.min(id==='kl_main509'?86:104,2*Math.atan(Math.tan(horizontal*Math.PI/360)*innerHeight/Math.max(1,innerWidth))*180/Math.PI)};
 const artFov241=()=>Math.min(111,Math.max(68,2*Math.atan(Math.tan(.75)/C.aspect)*180/Math.PI));const dormFov234=()=>innerWidth<innerHeight?58:66,baseFov234=()=>innerWidth<650?50:44;function dormAim234(r){let p=innerWidth<innerHeight,st=r.getState(),v=Math.max(0,Math.min(1,((st.progress||0)-.20)/.80));v=v*v*(3-2*v);return (p?r.portraitAim234:r.look).clone().lerp(p?r.portraitUnpackedAim234:r.unpackedAim234,v);}function syncDormFraming234(){if(!usable16()||!cam16.aim)return;const r=q16(field15.id)?.room;if(!r?.wideRoom234)return;const a=dormAim234(r);if(a.distanceToSquared(cam16.aim.a)>1e-9){cam16.aim.a.copy(a);paintHeld16()}}function roomLens234(v){if(Math.abs(C.fov-v)>.001){C.fov=v;C.updateProjectionMatrix();}}
 function doTravel16(enter){if(enter&&diningID(field15?.id)){const id=field15.id;q16(id).room.restore(nb15.mealSaved(id))}if(field15?.id==='wq_arts'&&enter){const v=q16(field15.id)?.room?.group?.xgExhibition;if(v)v.fittings.visible=true}if(!active16()||field15.mode!=='at'||cam16.leg)return;let id=field15.id,site=q16(id),r=site.room,f=site.face,finalAim=aimRoom16(r,id);if(enter&&phase16()==='inside'||!enter&&phase16()!=='inside')return;
+ if(enter&&schoolSite286(id)){
+   r.reset();for(const o of r.targets)glow232.done.delete(glowKey232(id,o));
+ }
  const P=C.position.clone(), A0=target.clone(), pp=enter?[P,r.approach.clone(),r.door.clone(),r.inner.clone(),r.focus.clone()]:[P,r.inner.clone(),r.door.clone(),r.approach.clone(),f.facadeEye.clone()],aa=enter?[A0,f.doorMid.clone().add(V(0,.65,0)),r.inner.clone().add(V(0,.2,0)),r.look.clone(),finalAim]:[A0,r.look.clone(),f.doorMid.clone().add(V(0,.60,0)),f.facadeLook.clone()];
- cam16.id=id;cam16.phase=enter?'entering':'exiting';cam16.panX=cam16.panY=0;cam16.press=null;const g16=window.makeV16RoomGuide(T,r,f,P,A0,enter,finalAim);cam16.leg={p:g16.cp,a:g16.ca,start:performance.now(),dur:(r.dock22?.valid?(enter?8350:5800):id==='kl_canteen'?(enter?4830:4290):(enter?3700:3100))*(reduce?.35:1),to:enter?'inside':'outside',wideRoom234:!!r.wideRoom234,artsRoom241:id==='wq_arts',storyRoom244:storyRoomFov244(id)!==null?id:null,bookExitLens509:!enter&&id==='kl_main509'?C.fov:null,pEnd:r.dock22?.valid?g16.cp.getPoint(1):pp.at(-1),aEnd:r.dock22?.valid?g16.ca.getPoint(1):aa.at(-1)};el('sceneCard15').hidden=true;el('roomToast16').hidden=true;el('fieldLeave15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent=r.dock22?(enter?'穿过窗户 · 飞向桌面':'从H垫起飞 · 返回窗外'):(enter?'沿门廊进入　·　直接到达':'沿门廊退出　·　直接到达');dirty=true;}
+ cam16.id=id;cam16.phase=enter?'entering':'exiting';cam16.panX=cam16.panY=0;cam16.press=null;const g16=schoolSite286(id)?r.journey(P,A0,enter,finalAim):window.makeV16RoomGuide(T,r,f,P,A0,enter,finalAim);cam16.leg={p:g16.cp,a:g16.ca,start:performance.now(),dur:(schoolSite286(id)?r.duration*(enter?1:.9):r.dock22?.valid?(enter?8350:5800):id==='kl_canteen'?(enter?4830:4290):(enter?3700:3100))*(reduce?.35:1),to:enter?'inside':'outside',wideRoom234:!!r.wideRoom234,artsRoom241:id==='wq_arts',storyRoom244:storyRoomFov244(id)!==null?id:null,bookExitLens509:!enter&&id==='kl_main509'?C.fov:null,pEnd:r.dock22?.valid?g16.cp.getPoint(1):pp.at(-1),aEnd:r.dock22?.valid?g16.ca.getPoint(1):aa.at(-1)};el('sceneCard15').hidden=true;el('roomToast16').hidden=true;el('fieldLeave15').hidden=true;el('flightHint16').hidden=false;el('flightHint16').textContent=r.dock22?(enter?'穿过窗户 · 飞向桌面':'从H垫起飞 · 返回窗外'):(enter?'沿门廊进入　·　直接到达':'沿门廊退出　·　直接到达');dirty=true;}
 function drawTravel16(now){let f=cam16.leg;if(!f)return false;if(!field15||field15.id!==cam16.id){clear16();return false}let u=Math.min(1,glideTime202(f,now,f.start)/f.dur),v=u*u*(3-2*u);if(f.wideRoom234||f.artsRoom241||f.storyRoom244){let z=f.to==='inside'?Math.max(0,Math.min(1,(u-.45)/.34)):Math.max(0,Math.min(1,1-u/.45));z=z*z*(3-2*z);roomLens234(baseFov234()+((f.bookExitLens509??(f.storyRoom244?storyRoomFov244(f.storyRoom244):f.artsRoom241?artFov241():dormFov234()))-baseFov234())*z);}if(f.bookLens509)roomLens234(f.bookLens509.from+(f.bookLens509.to-f.bookLens509.from)*v);let pos=f.p.getPoint(v),aim=f.a.getPoint(v);
  if(f.artsRoom241&&f.to==='inside'){
    const end=f.aEnd.clone().sub(f.pEnd),look=end.clone().setY(0).normalize();
@@ -5234,9 +5760,15 @@ function drawTravel16(now){let f=cam16.leg;if(!f)return false;if(!field15||field
    aim=pos.clone().addScaledVector(look,11);
  }
  setCam(pos,aim);if(u>=1){if(f.artsRoom241)displays265();cam16.phase=f.to;cam16.leg=null;cam16.panX=cam16.panY=0;cam16.press=null;cam16.aim={p:f.pEnd.clone(),a:f.aEnd.clone()};field15.focus.copy(f.pEnd);field15.look.copy(f.aEnd);setCam(f.pEnd,f.aEnd);el('sceneCard15').hidden=false;el('fieldLeave15').hidden=false;el('flightHint16').hidden=true;display15();show16()}R.render(scene,C);dirty=false;return true}
-function clear16(){if(cam16.id==='wq_arts'){window.xgActivities?.close()}if(gymMomentButton236)gymMomentButton236.hidden=true;el('scUse16').disabled=false;el('scAct15').hidden=false;glowHide232();if(diningID(cam16.id)||['wq_dorm','kl_dorm231','wq_arts','kl_main509','kl_tjb104'].includes(cam16.id))roomLens234(baseFov234());cam16.id=null;cam16.phase='outside';cam16.leg=null;cam16.aim=null;cam16.press=null;cam16.panX=cam16.panY=0;el('roomToast16').hidden=true;el('flightHint16').hidden=true;b15().remove('inside16');for(let s of ['scInto16','scOut16','scUse16','scReset16'])el(s).hidden=true}
+function clear16(){if(cam16.id==='wq_arts'){window.xgActivities?.close()}if(gymMomentButton236)gymMomentButton236.hidden=true;el('scUse16').disabled=false;el('scAct15').hidden=false;glowHide232();if(schoolSite286(cam16.id)||diningID(cam16.id)||['wq_dorm','kl_dorm231','wq_arts','kl_main509','kl_tjb104'].includes(cam16.id))roomLens234(baseFov234());cam16.id=null;cam16.phase='outside';cam16.leg=null;cam16.aim=null;cam16.press=null;cam16.panX=cam16.panY=0;el('roomToast16').hidden=true;el('flightHint16').hidden=true;b15().remove('inside16');for(let s of ['scInto16','scOut16','scUse16','scReset16'])el(s).hidden=true}
 function usable16(){return phase16()==='inside'&&field15?.mode==='at'&&!nb15.isOpen&&!cam16.leg}
 function use16(hit=null){if(!usable16())return;
+ if(schoolSite286(field15.id)){
+   const id=field15.id,r=q16(id).room;
+   const msg=r.interact(hit);cam16.actions++;
+   glowDone232(id,hit?.object||r.targets[0]);show16();if(id==='wq_admin')el('sr').textContent=msg;else feedback16(msg);dirty=true;
+   input19?.refresh();shell19?.refresh?.();return
+ }
  if(diningID(field15.id)){
    const id=field15.id,r=q16(id).room;
    if(!hit){note15(id,true);return}
@@ -5248,7 +5780,7 @@ function use16(hit=null){if(!usable16())return;
  feedback16(field15.id==='wq_arts'?'这组色彩已留在纸雕上':'拓扑演示已同步到议课厅');}
 function hitRoom16(e){if(!usable16())return null;let b=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),C);const os=q16(field15.id).room.targets;return ray.intersectObjects(field15.id==='wq_arts'?os.filter(o=>o.visible):os,true)[0]||null}
 function cueRoomHit241(e){
- if(!usable16()||!['kl_gym','kl_main509','wq_dorm','kl_dorm231','wq_arts','wq_qixue','kl_canteen','wq_canteen'].includes(field15.id)||document.elementFromPoint(e.clientX,e.clientY)!==cvs)return null;
+ if(!usable16()||!['wq_xingyuan','wq_zhixue','wq_admin','kl_gym','kl_main509','wq_dorm','kl_dorm231','wq_arts','wq_qixue','kl_canteen','wq_canteen'].includes(field15.id)||document.elementFromPoint(e.clientX,e.clientY)!==cvs)return null;
  const active=glowTargets232(),picked=[];
  for(const p of glow232.pool){const o=p.userData.cueMesh241;if(!p.visible||!o||!active.some(q=>q.o===o))continue;
   const b=cvs.getBoundingClientRect(),v=p.position.clone().project(C);if(v.z<=0||v.z>=1)continue;
@@ -5264,7 +5796,7 @@ function cueRoomHit241(e){
  return picked.length===1?picked[0]:null;
 }
 function pointer16(e,stage){if(!usable16())return;const r=q16(field15.id).room;if(stage==='down'){if(e.button>0||cam16.press)return;const direct=hitRoom16(e),cue=!direct?cueRoomHit241(e):null,h=direct||cue,draw=h&&field15.id==='kl_tjb104'&&h.object.userData.action!=='reset';cam16.press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,h,cue:cue?.object,draw,old:null,delta:0,phase:'start'};cvs.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();}
- else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h||a.delta>=8){let mx=a.dragged?sx:dx,my=a.dragged?sy:dy;a.dragged=true;const limitMeal=diningID(field15.id),limitQi245=limitMeal?Math.PI*2:field15.id==='wq_qixue'?85*Math.PI/180:.52;cam16.panX=Math.min(limitQi245,Math.max(-limitQi245,cam16.panX+gazeDelta279(mx)));cam16.panY=Math.min(limitMeal?.62:.22,Math.max(limitMeal?-.62:-.22,cam16.panY+gazeDelta279(my)));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'&&(!a.cue||(hitRoom16(e)||cueRoomHit241(e))?.object===a.cue)){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
+ else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h||a.delta>=8){let mx=a.dragged?sx:dx,my=a.dragged?sy:dy;a.dragged=true;const limitMeal=schoolSite286(field15.id)||diningID(field15.id),limitQi245=limitMeal?Math.PI*2:field15.id==='wq_qixue'?85*Math.PI/180:.52;cam16.panX=Math.min(limitQi245,Math.max(-limitQi245,cam16.panX+gazeDelta279(mx)));cam16.panY=Math.min(limitMeal?.62:.22,Math.max(limitMeal?-.62:-.22,cam16.panY+gazeDelta279(my)));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'&&(!a.cue||(hitRoom16(e)||cueRoomHit241(e))?.object===a.cue)){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
 for(let [kind,phase]of Object.entries({pointerdown:'down',pointermove:'move',pointerup:'up',pointercancel:'cancel'}))cvs.addEventListener(kind,e=>pointer16(e,phase),true);
 el('scInto16').onclick=()=>doTravel16(true);el('scOut16').onclick=()=>doTravel16(false);el('scUse16').onclick=()=>use16();el('scReset16').onclick=()=>{if(!usable16())return;if(field15.id==='kl_gym'){if(q16('kl_gym').room.getState().moment==='graduation'){gymGradNote236();return}glowDone232('gym-wish');el('scReset16').classList.remove('glow232Button');document.body.classList.remove('glow232Wish');gymWish20?.open();return}q16(field15.id).room.reset();cam16.actions++;feedback16('两块屏均已擦净')};el('flightHint16').onclick=()=>{if(cam16.leg){cam16.leg.start-=cam16.leg.dur;dirty=true}};
 const leaveOrig16=el('fieldLeave15').onclick;el('fieldLeave15').onclick=()=>{if(usable16())doTravel16(false);else leaveOrig16()};
@@ -5302,7 +5834,7 @@ function fitCueRing241(now,p,o,sx,sy,size,depth){
  if(!center)factor=0;else while(base*factor>=7&&!fits(base*factor))factor*=.62;if(base*factor<7)factor=0;
  p.userData.cueFit241={t:now,o,w:b.width,h:b.height,x:sx,y:sy,radius:base,factor};return factor*size;
 }
-function glowFrame232(now){if(now-glow232.tick<90)return;glow232.tick=now;const active=glowTargets232(),w=el('scReset16');if(w){let ok=field15?.id==='kl_gym'&&usable16()&&!w.hidden&&!gymWish20?.isOpen?.()&&!window.history23?.isOpen()&&el('archive15').hidden&&!document.querySelector('dialog[open]')&&(q16('kl_gym').room.getState().selected>=0)&&!glow232.done.has('gym-wish');w.classList.toggle('glow232Button',!!ok);document.body.classList.toggle('glow232Wish',!!ok)}if(!active.length){if(glow232.shown.length){for(let p of glow232.pool)p.visible=false;glow232.shown=[];dirty=true}return}glowPool232();let list=[],ix=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,breath=reduced?.84:.78+.15*Math.sin(now*.003);for(const {id,o} of active){if(ix>=glow232.pool.length)break;const p=glow232.pool[ix],bb=new T.Box3().setFromObject(o);if(bb.isEmpty())continue;const center=bb.getCenter(V()),size=bb.getSize(V()),view=C.position.clone().sub(center),dist=view.length();if(dist<.25||dist>45)continue;view.normalize();const pr=center.clone().project(C);if(pr.z<0||pr.z>1||Math.abs(pr.x)>.99||Math.abs(pr.y)>.99)continue;const sx=(pr.x*.5+.5)*innerWidth,sy=(.5-pr.y*.5)*innerHeight;if(document.elementFromPoint(sx,sy)!==cvs)continue;const extent=.5*(Math.abs(view.x)*size.x+Math.abs(view.y)*size.y+Math.abs(view.z)*size.z);p.position.copy(center).addScaledVector(view,extent+.045);const viewHeight=2*dist*Math.tan(C.fov*Math.PI/360),pixels=Math.max(35,Math.min(98,Math.max(size.x,size.y,size.z)*innerHeight/viewHeight*1.65)),scale=pixels*viewHeight/innerHeight;const cueIndoor=usable16()&&['kl_gym','kl_main509','wq_dorm','kl_dorm231','wq_arts','wq_qixue','kl_canteen','wq_canteen'].includes(field15.id),smallCue=cueIndoor||usable16()&&field15.id==='kl_tjb104',spDepth=smallCue?-p.position.clone().applyMatrix4(C.matrixWorldInverse).z:0,sz=smallCue&&spDepth>0?Math.min(scale,46*2*spDepth*Math.tan(C.fov*Math.PI/360)/innerHeight):scale;const fit=smallCue?fitCueRing241(now,p,o,sx,sy,sz,spDepth):sz;if(!fit)continue;p.scale.set(fit,fit,1);p.userData.cueMesh241=cueIndoor?o:null;p.material.opacity=breath;p.visible=true;list.push({id,name:o.name||o.userData?.action||'物品',x:(pr.x*.5+.5)*innerWidth,y:(.5-pr.y*.5)*innerHeight});ix++;}for(;ix<glow232.pool.length;ix++)glow232.pool[ix].visible=false;glow232.shown=list;dirty=true;}
+function glowFrame232(now){if(now-glow232.tick<90)return;glow232.tick=now;const active=glowTargets232(),w=el('scReset16');if(w){let ok=field15?.id==='kl_gym'&&usable16()&&!w.hidden&&!gymWish20?.isOpen?.()&&!window.history23?.isOpen()&&el('archive15').hidden&&!document.querySelector('dialog[open]')&&(q16('kl_gym').room.getState().selected>=0)&&!glow232.done.has('gym-wish');w.classList.toggle('glow232Button',!!ok);document.body.classList.toggle('glow232Wish',!!ok)}if(!active.length){if(glow232.shown.length){for(let p of glow232.pool)p.visible=false;glow232.shown=[];dirty=true}return}glowPool232();let list=[],ix=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,breath=reduced?.84:.78+.15*Math.sin(now*.003);for(const {id,o} of active){if(ix>=glow232.pool.length)break;const p=glow232.pool[ix],bb=new T.Box3().setFromObject(o);if(bb.isEmpty())continue;const center=o.userData?.cue286?o.localToWorld(V(...o.userData.cue286)):bb.getCenter(V()),size=bb.getSize(V()),view=C.position.clone().sub(center),dist=view.length();if(dist<.25||dist>45)continue;view.normalize();const pr=center.clone().project(C);if(pr.z<0||pr.z>1||Math.abs(pr.x)>.99||Math.abs(pr.y)>.99)continue;const sx=(pr.x*.5+.5)*innerWidth,sy=(.5-pr.y*.5)*innerHeight;if(document.elementFromPoint(sx,sy)!==cvs)continue;const extent=.5*(Math.abs(view.x)*size.x+Math.abs(view.y)*size.y+Math.abs(view.z)*size.z);p.position.copy(center).addScaledVector(view,extent+.045);const viewHeight=2*dist*Math.tan(C.fov*Math.PI/360),pixels=Math.max(35,Math.min(98,Math.max(size.x,size.y,size.z)*innerHeight/viewHeight*1.65)),scale=pixels*viewHeight/innerHeight;const cueIndoor=usable16()&&['wq_xingyuan','wq_zhixue','wq_admin','kl_gym','kl_main509','wq_dorm','kl_dorm231','wq_arts','wq_qixue','kl_canteen','wq_canteen'].includes(field15.id),smallCue=cueIndoor||usable16()&&field15.id==='kl_tjb104',spDepth=smallCue?-p.position.clone().applyMatrix4(C.matrixWorldInverse).z:0,sz=smallCue&&spDepth>0?Math.min(scale,46*2*spDepth*Math.tan(C.fov*Math.PI/360)/innerHeight):scale;const fit=smallCue?fitCueRing241(now,p,o,sx,sy,sz,spDepth):sz;if(!fit)continue;p.scale.set(fit,fit,1);p.userData.cueMesh241=cueIndoor?o:null;p.material.opacity=breath;p.visible=true;list.push({id,name:o.name||o.userData?.action||'物品',x:(pr.x*.5+.5)*innerWidth,y:(.5-pr.y*.5)*innerHeight});ix++;}for(;ix<glow232.pool.length;ix++)glow232.pool[ix].visible=false;glow232.shown=list;dirty=true;}
 window.glow232Proof=()=>({shown:glow232.shown.map(x=>({...x})),done:[...glow232.done],spriteCount:glow232.pool.length,wish:!!el('scReset16')?.classList.contains('glow232Button')});
 let bookTap232=null;function readingReady235(){return !field15&&state===1&&!flight&&!cam16.leg&&!transit&&!stickOn&&!menuUp&&!nb15.isOpen&&!lib18.isOpen()&&!window.history23?.isOpen()&&!document.querySelector('dialog[open]')&&!window.boardHold16&&!atPanel;}function bookHit232(e){let o=bookReady232()?nod15.hit:null;if(!o)return false;let b=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),C);return !!ray.intersectObject(o,false)[0]}
 cvs.addEventListener('pointerdown',e=>{if(e.button>0||!bookHit232(e))return;bookTap232={pointer:e.pointerId,x:e.clientX,y:e.clientY};cvs.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation()},true);
@@ -5332,6 +5864,10 @@ const v17Hero=window.makeHero17?.(T,L,A,detail);
 const v17Inside=window.makeV17Interior?.(T,{hall,room,detail,interiors16,optic,scene});
 
 function displays265(){
+ for(let id of ['wq_xingyuan','wq_zhixue','wq_admin']){
+    let q=sites15[id]?.site16;
+    if(q)q.room.prepare(cam16.id===id&&cam16.phase!=='outside'||actualCampus230()==='W'&&C.position.y<20&&C.position.distanceToSquared(q.face.doorMid)<1024)
+ }
  const site=sites15.wq_arts?.site16;if(!site)return;
  const v=site.room?.group?.xgExhibition;if(!v)return;
  const gate=site.face.doorMid,near=actualCampus230()==='W'&&C.position.y<40&&C.position.distanceToSquared(gate)<4900;
@@ -6408,7 +6944,7 @@ function freeNavTick203(){let t=remoteNav203;if(!t)return;freeTickSoon203();if(w
    r=storyPhysicalExit201(s);if(r==='left'){t.phase=t.phase==='exit'?'travel':'launch';t.next=0;return}
  }else if(t.phase==='travel'){
    if(s.campus!==t.campus){storyReleaseExterior201();storyRebase201();r=startTransit()===false?false:'moving'}
-   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.way266?.arrived({id:t.id});window.postcard205?.mark(t.id);dirty=true;if(t.id==='kl_gate2008')openArchivePreview237();else if(t.id==='wq_history')el('archiveAction').click();else if(t.id!=='wq_auditorium'&&!diningID(t.id))note15(t.id,true);return}
+   else if(t.reached){freeLog203.push({phase:'at',id:t.id,p:C.position.toArray()});remoteSite203=t.id;remoteNav203=null;window.way266?.arrived({id:t.id});window.postcard205?.mark(t.id);dirty=true;if(t.id==='kl_gate2008')openArchivePreview237();else if(t.id==='wq_history')el('archiveAction').click();else if(t.id!=='wq_auditorium'&&!diningID(t.id)&&!schoolSite286(t.id))note15(t.id,true);return}
    else if(t.historic){r=guideHistoryArrival231({id:t.id},s);if(r==='arrived')t.reached=true}
    else{r=guideApproach20_1(t.id,true);if(r)t.reached=true;}
  }else if(t.phase==='launch'){
@@ -8368,10 +8904,10 @@ if(K){
      treePaved(side*32.7,z,6.2+.7*Math.sin(z),z,z%3===1?0x538054:0x3f7655)
    }
    // Low hedges on the lawn at each side of the teaching wings.
-   for(const [start,end,z] of side===1?[[76,121,228],[76,121,244]]:[[61,103,89],[61,103,114],[67,114,152]]){
+   for(const [start,end,z] of side===1?[[76,121,228],[76,121,244]]:[[67.6,109.6,99.21],[67.6,109.6,114],[67,114,152]]){
     const mid=(start+end)*.5;
     pit(mid,z,end-start,5.72,.246,0x84a769);
-    for(let j=start+4;j<end;j+=7.72)treePaved(j*side,z,4.7+.4*Math.cos(j),j,z===89?0x6b9656:0x4c7e58)
+    for(let j=start+4;j<end;j+=7.72)treePaved(j*side,z,4.7+.4*Math.cos(j),j,z===99.21?0x6b9656:0x4c7e58)
    }
   }
  }
@@ -9379,9 +9915,14 @@ section='科技楼';
    const e=(u,y,off,w,h,d,c)=>k===1?box(fix+side*off,y,u,d,h,w,c):box(u,y,fix+side*off,w,h,d,c);
    if(width<.12||top-start<.3)return;
    const plinth=Math.min(3.32,top*.285);
+   const openRoom286=!start&&((k===1&&side===-1&&fix===64.3)||(k===0&&side===1&&fix===46.73));
+   const jacket286=(y,offset,w,h,d,c)=>{
+     if(!openRoom286)return e(mid,y,offset,w,h,d,c);
+     for(let dir of [-1,1])e(mid+dir*(w/4+1.52),y,offset,w/2-3.04,h,d,c)
+   };
    if(start<.12){
-     e(mid,plinth/2,.025,width-.014,plinth,.178,tone===3?0x9a6251:0x995648);
-     e(mid,.315,.132,width,.466,.188,0x805546);
+     jacket286(plinth/2,.025,width-.014,plinth,.178,tone===3?0x9a6251:0x995648);
+     jacket286(.315,.132,width,.466,.188,0x805546);
      e(mid,plinth+.071,.147,width,.207,.278,0xe2c295);
    }
    e(mid,top-.576,.084,width,.394,.242,0x934e43);
@@ -9395,7 +9936,7 @@ section='科技楼';
    // threshold, leaving those plaques as the sole interaction targets.
    const glazed=(!start&&(k===1&&side===-1&&fix===64.3||k===0&&side===1&&fix===46.73||k===0&&side===1&&fix===1.13||k===0&&side===1&&fix===48.13));
    const half=glazed?(n%2?dx*.47:dx*.844):0;
-   if(glazed){
+   if(glazed&&!openRoom286){
       const a=half*2;
       e(mid,1.523,.208,a,2.931,.328,0x714338);
       for(let j=0;j<4;j++){
@@ -9425,7 +9966,7 @@ section='科技楼';
       for(let row=0;row<floors;row++){
          const y=(row+.58)*H,h=H*(row?.549:.521),w=row?W:W*.923;
          if(y-h*.5<start+.12)continue;
-         if(!row&&glazed&&Math.abs(x-mid)<half)continue;
+         if(!row&&glazed&&Math.abs(x-mid)<(openRoom286?3.41+w/2:half))continue;
          const off=row&&j%3===1?.096:.135;
          e(x,y,off-.104,w+.171,h+.15,.261,row?0x906c52:0x693f32);
          e(x,y,off+.067,w,h,.114,screen[(tone*2+row+3*j)%7]);
@@ -9444,7 +9985,23 @@ section='科技楼';
      const a=solid[j],[u,U1,z,Z,top]=a,cx=(u+U1)/2,cz=(z+Z)/2,w=U1-u,l=Z-z;
      const ref=j?'academic277-'+id+'-'+j:id;
      rectGuard(ref,u,U1,z,Z,top+.25);
-     box(cx,(top-.28)/2,cz,w,top+.136,l,tubes[tone]);
+     if(id===1530158498 || id===1530158504&&j===2){
+       const xing=id===1530158498,ceiling=xing?8.39:7.82;
+       // Leave a genuine void behind each front wall, from lintel to back wall.
+       const fill=(a,b,c,d,lo=-.208,hi=top-.072)=>box((a+b)*.5,(lo+hi)*.5,(c+d)*.5,b-a,hi-lo,d-c,tubes[tone]);
+       fill(u,U1,z,Z,ceiling);
+       if(xing){
+         fill(u,cx-6.43,z,Z,-.208,ceiling);fill(cx+6.43,U1,z,Z,-.208,ceiling);
+         fill(cx-6.43,cx+6.43,z,z+.87,-.208,ceiling);
+         fill(cx-6.43,cx+6.43,Z-.24,Z,3.04,ceiling);
+         for(let d of [-1,1])fill(cx+(d<0?-6.43:3.028),cx+(d<0?-3.028:6.43),Z-.24,Z,-.208,3.04)
+       }else{
+         fill(u,U1,z,cz-5.82,-.208,ceiling);fill(u,U1,cz+5.82,Z,-.208,ceiling);
+         fill(U1-.32,U1,cz-5.82,cz+5.82,-.208,ceiling);
+         fill(u,u+.24,cz-5.82,cz+5.82,3.04,ceiling);
+         for(let d of [-1,1])fill(u,u+.24,cz+(d<0?-5.82:3.028),cz+(d<0?-3.028:5.82),-.208,3.04)
+       }
+     }else box(cx,(top-.28)/2,cz,w,top+.136,l,tubes[tone]);
      box(cx,top-.061,cz,w-.022,.216,l-.022,tone===3?0xb7beb0:0xd9c8a9);
      for(let k=0;k<2;k++)for(let side of [-1,1]){
        const fix=a[(k?0:2)+(side>0?1:0)],t=k?2:0,low=a[t],high=a[t+1];
@@ -13148,6 +13705,7 @@ window.way266=(()=>{
    if(state===4&&window.northGallery238?.hasStairsLink())return window.northGallery238.downToFoyer();
    if(phase16()==='inside'&&field15){
      const id=field15.id,room=q16(id)?.room;
+     if(schoolSite286(id)&&room?.restoreStep()){show16();dirty=true;input19?.refresh();shell19?.refresh?.();return true}
      if(id==='kl_main509'&&room?.getState?.().page===1){el('scUse16').click();return true}
      if(id==='kl_gym'&&room?.getState?.()?.moment!=='graduation'&&!el('openSeat203')?.hidden&&openSeat203Show){
         openSeat203Show=false;renderOpenSeat203();return true
