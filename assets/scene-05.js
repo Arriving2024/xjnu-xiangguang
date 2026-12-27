@@ -595,7 +595,20 @@ const k=id==='K',profile=dem[id].horizon,N=profile[0].length,buf=B();
       {base:.154,half:2.4,edge:.67,lanes:[],ink:0x7c877b,median:0,taper:16});
   });
 }
-const kPad=ge.world(64,0,-129),wPad=V(42,.18,83);const btnW=window.makeV14Beacon(T,wenNear,wPad,'温泉',Math.atan2(kPad.x-wPad.x,kPad.z-wPad.z)),btnK=window.makeV14Beacon(T,scene,kPad,'昆仑',Math.atan2(wPad.x-kPad.x,wPad.z-kPad.z));
+const northApron={side:13.36,out:-10.84,level:.355};
+const kPad=kunlunGate211.P(northApron.side,northApron.out,northApron.level),wPad=V(42,.18,83);const btnW=window.makeV14Beacon(T,wenNear,wPad,'温泉',Math.atan2(kPad.x-wPad.x,kPad.z-wPad.z)),btnK=window.makeV14Beacon(T,scene,kPad,'昆仑',Math.atan2(wPad.x-kPad.x,wPad.z-kPad.z));
+{
+ const rim=(name,top,bottom,hi,lo,color)=>{
+   const part=new T.Mesh(new T.CylinderGeometry(top,bottom,hi-lo,64),new T.MeshStandardMaterial({color,roughness:.91}));
+   part.name=name;part.position.y=(lo+hi)*.5-northApron.level;
+   part.receiveShadow=true;part.castShadow=true;part.raycast=()=>{};btnK.group.add(part)
+ };
+ rim('昆仑 · 起飞点石座',2.65,2.79,.313,.041,0xb9aa93);
+ rim('昆仑 · 浅色踏面',2.56,2.63,northApron.level,.313,0xe3d8bd)
+}
+function portalEye278(campus){
+ return campus==='K'?kunlunGate211.P(3.65,-23.32,6.98):wPad.clone().add(V(10,7.5,15))
+}
 const paper=new T.Color('#e9dfc8'),sky=new T.Color(0xc7d5cf);const ringM=new T.LineDashedMaterial({color:0x8a7965,linewidth:1,dashSize:74,gapSize:62,depthTest:false,toneMapped:false}),lineGeom=new T.BufferGeometry().setFromPoints([ge.anchors.wenTower.clone().setY(7),kOr.clone().setY(7)]),crossLine=new T.Line(lineGeom,ringM);crossLine.computeLineDistances();crossLine.renderOrder=1;ge.cityGroup.add(crossLine);
 let seenMic=false;let menuUp=true,lastStick=0;let transit=null,epsOpen=false,stickOn=false,stick=null,ep=null,arrivals=0,crossSamples=0,lastPlace=null,lastM=-1,protocol=[];const hiddenX=()=>document.body.classList.contains('travel')||document.body.classList.contains('optMode')||document.body.classList.contains('filmMode')||stickOn;
 function region(n){return n>=5?'K':'W'}function groundRegions(which){ext203.mix(1);let k=which==='K';ge.cityGroup.visible=k;kg.visible=k;wenNear.visible=!k;ge.kunFarGroup.visible=false;ge.wenFarGroup.visible=false;ge.cityRoadGroup.visible=false;ge.markers.visible=false;crossLine.visible=false;ge.cityGroup.children.filter(q=>q!==ge.markers&&q!==ge.wenFarGroup&&q!==ge.kunFarGroup&&q!==ge.cityRoadGroup&&q!==crossLine).forEach(q=>q.visible=k);btnK.group.visible=k;btnW.group.visible=!k;wenHills.visible=!k;scene.background.copy(sky);scene.fog.color.copy(sky);scene.fog.near=440;scene.fog.far=k?1100:1800;C.near=.13;C.far=6200;C.updateProjectionMatrix();scene.updateMatrixWorld(true)}
@@ -613,7 +626,7 @@ function sstep(a,b,x){x=clamp(0,(x-a)/(b-a),1);return x*x*(3-2*x)}
  const bridgeProof201={cross:[],history:[]};window.bridgeRoute201Proof=()=>bridgeProof201;
  function tour201(name){let r=window.story20Proof?.();return !!r?.active&&(!name||name===r.id)}
  function bridgeTrack201(start,q,end,look,campus,site){const tr=planGuide202(()=>{const S=localSafety19(site||'guide',campus==='K');return ap19.plan({startP:start,startQ:q,external:end,inside:[],destP:end,destAim:look,bounds:S.bounds,boxes:S.boxes})});if(!tr?.exteriorSafe)return null;guideView201(tr);tr.preAlign229=guideDirectional229(tr,{prealign:true});return tr}
- function startTransit(){window.releaseFlightVisit18?.();if(transit||epsOpen||stickOn||optic.active()||hist||atPanel||flight)return;clearResume();const src=region(state),dst=src==='K'?'W':'K',op=src==='K'?kPad:wPad,dp=src==='K'?wPad:kPad,n=dst==='K'?5:0,[endP,endA]=CP(n),p=C.position.clone(),a=target.clone(),padEye=op.clone().add(V(10,7.5,15)),padLook=op.clone().add(V(0,1.7,0));let prep=[];
+ function startTransit(){window.releaseFlightVisit18?.();if(transit||epsOpen||stickOn||optic.active()||hist||atPanel||flight)return;clearResume();const src=region(state),dst=src==='K'?'W':'K',op=src==='K'?kPad:wPad,dp=src==='K'?wPad:kPad,n=dst==='K'?5:0,[endP,endA]=CP(n),p=C.position.clone(),a=target.clone(),padEye=portalEye278(src),padLook=op.clone().add(V(0,1.7,0));let prep=[];
 if(state===4)prep=[scienceTarget.clone().add(V(0,.15,0)),wp(A,0,17,35),wp(A,3,44,49),wp(L,-45,56,30)];if(state===1||state===2)prep=room.exitWay.map(v=>v.clone());if(state===6)prep=[...hall.hallRoute.slice(0,-1).reverse(),kDoor.clone().add(V(30,16,0))];const getClose=p.distanceTo(padEye)>200? p.clone().lerp(padEye,.58).setY(Math.max(46,p.y*.68)):p.clone().lerp(padEye,.45).add(V(0,Math.max(8,p.y*.19),0));if(!prep.length)prep=[getClose];else prep.push(padEye.clone().add(V(9,23,2)));
 const fixed229=[0,5].includes(state),guided201=fixed229,source230=portalHover230(src,op),dest230=portalHover230(dst,dp);
  if(!source230||!dest230){noticeFix19("跨校门户暂未找到安全航拍高度，请稍后再试。");return false}
@@ -6615,7 +6628,7 @@ function autoHistoryTarget222(m){
  return null
 }
 function auto222Portal(m){
- const op=m.campus==='K'?kPad:wPad,eye=op.clone().add(V(10,7.5,15)),look=op.clone().add(V(0,1.7,0));
+ const op=m.campus==='K'?kPad:wPad,eye=portalEye278(m.campus),look=op.clone().add(V(0,1.7,0));
  return dockExterior22('guide',C.position.clone(),C.quaternion.clone(),eye,look,'move');
 }
 function autoClick222(m,button){
@@ -7222,91 +7235,31 @@ window.qualityDefault222Proof=()=>({initialized:quality222.initialized,mode:qual
 const warm202={state:'waiting',jobs:0,done:0,initialPrograms:0,finalPrograms:0,ms:0,error:null,reused:false,longestCall:0};let warmPromise202=null,warmChosen202=false,warmPending202=false;
 const pauseWarm202=()=>window.scheduler?.yield?window.scheduler.yield().catch(()=>new Promise(r=>setTimeout(r,16))):new Promise(r=>setTimeout(r,16));
 function warmNote202(text){let e=document.getElementById('warm202');if(!e){e=document.createElement('p');e.id='warm202';e.setAttribute('role','status');e.style.cssText='font-size:12px;color:#687064;text-align:center;line-height:1.5;margin:8px 0 0;';document.getElementById('pickX')?.append(e)}e.textContent=text;e.hidden=!text;}
-function startWarm202(){
+// Wait for the visitor's choice. Compilation creates programs only for the selected campus.
+// On handheld devices the first visible pass remains the only request for local resources.
+function startWarm202(free=true){
  if(warmPromise202)return warmPromise202;
- if(window.xgPocket.mobile){
-   window.xgPocket.begin();
-   warm202.state='compiling';warm202.configs=[];
-   warmPromise202=(async()=>{
-     const at=performance.now();warm202.initialPrograms=R.info.programs?.length||0;
-     await pauseWarm202();
-     warm202.state='ready';warm202.finalPrograms=warm202.initialPrograms;
-     warm202.ms=performance.now()-at;warm202.onDemand=true;
-     return warm202.state
-   })();return warmPromise202
- }
- warmPromise202=(async()=>{let t=performance.now();warm202.state='compiling';warm202.initialPrograms=R.info.programs?.length||0;
-  try{
-   // Shader keys include the number and kinds of visible lights. The two campuses
-   // have different local auditorium/room lights, and the airborne city hides these.
-   // Compiling all materials while ONLY Kunlun's lights are active does not warm
-   // Wenquan; each lighting state needs its own asynchronous compile.
-   const parts=scene.children.filter(g=>!g.isLight&&!g.isCamera),vis=new Map();
-   scene.traverse(o=>vis.set(o,o.visible));
-   const currentExterior206=window.exterior206Proof?.()?.opacity;const saved={extOpacity206:Number.isFinite(currentExterior206)&&currentExterior206>=0?currentExterior206:1,bg:scene.background.clone(),fog:scene.fog.color.clone(),near:scene.fog.near,far:scene.fog.far,cnear:C.near,cfar:C.far},configs=['K','W','city','K-trip','W-trip'];
-   warm202.configs=[];window.warmVis202=true;
-   function restore202(){ext203.mix(saved.extOpacity206);for(let [o,v] of vis)o.visible=v;scene.background.copy(saved.bg);scene.fog.color.copy(saved.fog);scene.fog.near=saved.near;scene.fog.far=saved.far;C.near=saved.cnear;C.far=saved.cfar;C.updateProjectionMatrix();dirty=true;}
+ window.xgPocket.begin();
+ warm202.state='compiling';warm202.configs=[];
+ warmPromise202=(async()=>{
+   const at=performance.now();warm202.initialPrograms=R.info.programs?.length||0;
    try{
-     for(let k of configs){restore202();
-       if(k==='K'||k==='W'){groundRegions(k);zone15.K.visible=k==='K';zone15.W.visible=k==='W'}
-       else if(k==='city'){visibilityDuringTrip(4200,(kOr.x)*.5,(kOr.z)*.5);zone15.K.visible=zone15.W.visible=false}
-       else if(k==='K-trip'){visibilityDuringTrip(30,kOr.x,kOr.z);zone15.K.visible=true;zone15.W.visible=false}else {visibilityDuringTrip(500,0,0);zone15.K.visible=false;zone15.W.visible=true}
-              let warmCam=C.clone(),view=CP(k==='K'||k==='K-trip'?5:0);warmCam.position.copy(view[0]);warmCam.lookAt(view[1]);warmCam.updateMatrixWorld(true);
-       const campus=k.startsWith('K')?'K':'W',low=window.v15Quality==='low',travel=k==='city';
-       place18?.update(warmCam,campus,low,travel);v17Hero?.update?.(warmCam,k==='W',low);v17Print?.update?.(warmCam,campus,low,travel);grounds16?.update?.(warmCam,low);nativeGrove17?.setLow?.(low);v17Inside?.update?.(warmCam,campus,low,travel);core16?.update?.(warmCam,k==='W',low);
-       // Compile only material/geometry combinations that can genuinely be rendered in
-       // this lighting state. Passing a traversal view avoids cloning/reparenting objects.
-       // This removes the K-material×W-light Cartesian product and vice versa.
-       let lights=0,list=[],seen=new Set();scene.traverseVisible(g=>{if(g.isLight){lights++;return}if(!(g.isMesh||g.isLine||g.isPoints||g.isSprite)||!g.material)return;const m=Array.isArray(g.material)?g.material:[g.material],attrs=Object.keys(g.geometry?.attributes||{}).sort().join(','),morph=Object.keys(g.geometry?.morphAttributes||{}).sort().join(','),key=[m.map(x=>x.uuid).join(','),g.type,!!g.isInstancedMesh,!!g.isBatchedMesh,!!g.isSkinnedMesh,!!g.instanceColor,attrs,morph].join('|');if(!seen.has(key)){seen.add(key);list.push(g)}});
-       let j=[];for(let i=0;i<list.length;i+=12){await pauseWarm202();const batch=list.slice(i,i+12),view={traverse:fn=>batch.forEach(fn),traverseVisible:fn=>batch.forEach(fn)};let before=performance.now();if(typeof R.compileAsync==='function')j.push(R.compileAsync(view,C,scene).then(()=>warm202.done++));else{R.compile(view,C,scene);warm202.done++}
-        warm202.jobs++;warm202.longestCall=Math.max(warm202.longestCall,performance.now()-before);}
-              await Promise.all(j);let linkedBefore=R.info.programs?.length||0;
-       // Real first-use warming, not an entire-campus synchronous draw: one representative
-       // per linked program in tiny batches, scissored to 8x8 on the covered entry canvas.
-       // This exercises exactly the default-output shader state rather than an offscreen
-       // render-target color variant. All actual mesh visibility is restored after each batch.
-       if(k!=='K'){
-        const all=[],parentsOfLight=new Set(),uniq=new Map();
-        scene.traverseVisible(o=>{if(o.isLight){for(let p=o.parent;p;p=p.parent)parentsOfLight.add(p)}if(o.isMesh||o.isLine||o.isPoints||o.isSprite)all.push(o)});
-        for(let o of list){const mm=Array.isArray(o.material)?o.material:[o.material],ids=mm.map(m=>R.properties?.get(m)?.currentProgram?.id??m.uuid).join(',');if(!uniq.has(ids))uniq.set(ids,o)}
-        const drawList=[...uniq.values()],oldScissor=R.getScissor(new T.Vector4()),oldTest=R.getScissorTest(),oldShadow=R.shadowMap.needsUpdate;let peak=0;
-        try{R.shadowMap.needsUpdate=false;
-          for(let i=0;i<drawList.length;i+=6){await pauseWarm202();let batch=drawList.slice(i,i+6),fc=batch.map(o=>o.frustumCulled);
-           try{for(let o of all)if(!parentsOfLight.has(o))o.visible=false;for(let o of batch){for(let p=o;p;p=p.parent)p.visible=true;o.frustumCulled=false}
-            R.setScissor(0,0,8,8);R.setScissorTest(true);let t=performance.now();R.render(scene,warmCam);peak=Math.max(peak,performance.now()-t)
-           }finally{for(let o of all)o.visible=true;batch.forEach((o,j)=>o.frustumCulled=fc[j]);R.setScissor(oldScissor);R.setScissorTest(oldTest)}
-          }
-        }finally{R.setScissor(oldScissor);R.setScissorTest(oldTest);R.shadowMap.needsUpdate=oldShadow}
-        warm202.configs.push({id:k,lights,materials:list.length,representatives:drawList.length,compilePrograms:linkedBefore,programs:R.info.programs?.length||0,peakFirstUse:peak})
-       }else warm202.configs.push({id:k,lights,materials:list.length,programs:linkedBefore});
+     await pauseWarm202();
+     if(!window.xgPocket.mobile){
+        const campus=(free?null:story20?.proof?.().campusOnly)||region(state);
+        await travelBudget.start(campus==='W'?'W':'K')
      }
-   }finally{restore202();frame17();core16?.update?.(C,region(state)==='W',window.v15Quality==='low');R.shadowMap.needsUpdate=true;window.warmVis202=false}
-   // Populate static map/normal-map textures in short batches. Existing photo bytes unchanged.
-   const textures=new Set();scene.traverse(obj=>{let mm=Array.isArray(obj.material)?obj.material:obj.material?[obj.material]:[];for(let m of mm)for(let x of ['map','normalMap','roughnessMap','metalnessMap','aoMap','alphaMap','emissiveMap']){let a=m[x];if(a?.isTexture&&!a.isVideoTexture&&a.image&&a.image.complete!==false)textures.add(a)}});
-   if(R.initTexture){let i=0;for(let tex of textures){if((i++%5)===0)await pauseWarm202();try{R.initTexture(tex)}catch{}}}
-      // The shadow pass uses depth programs not visited by the normal scene compile.
-   // Retain a small representative set in memory, without rendering the complete campus.
-   if(R.shadowMap.enabled&&T.MeshDepthMaterial){
-     const depthGroup=new T.Group(),seen=new Set();
-     scene.traverse(o=>{if(!o.isMesh||!o.castShadow||o.isSkinnedMesh||!o.geometry)return;let m=Array.isArray(o.material)?o.material[0]:o.material;if(!m)return;let side=m.shadowSide??(m.side===T.FrontSide?T.BackSide:m.side===T.BackSide?T.FrontSide:m.side),alpha=m.alphaTest||0,signature=[!!o.isInstancedMesh,side,alpha,!!m.alphaMap,!!m.map,!!m.displacementMap,Object.keys(o.geometry.attributes||{}).sort().join(',')].join(':');if(seen.has(signature))return;seen.add(signature);
-       let mat=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side,alphaTest:alpha,map:m.map,alphaMap:m.alphaMap,displacementMap:m.displacementMap,displacementScale:m.displacementScale??1,displacementBias:m.displacementBias??0});
-       let sub=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,1):new T.Mesh(o.geometry,mat);if(o.isInstancedMesh)sub.setMatrixAt(0,new T.Matrix4());depthGroup.add(sub);});
-     window.warmDepthKeep202=depthGroup;if(depthGroup.children.length){await pauseWarm202();if(R.compileAsync)await R.compileAsync(depthGroup,C,scene);else R.compile(depthGroup,C,scene);warm202.depthVariants=depthGroup.children.length;}
-   }
-   // Three r170 lazily resolves uniforms on the first use even after shader linking.
-   // Resolve already-linked programs individually across task boundaries, not in a moving frame.
-   let longest=0,ready=0;
-   let resolvedIndex=0;for(let shader of (R.info.programs||[]).slice()){if((resolvedIndex++%4)===0)await pauseWarm202();if(shader.isReady&&!shader.isReady())continue;let t0=performance.now();try{shader.getUniforms?.();shader.getAttributes?.();ready++}catch{}longest=Math.max(longest,performance.now()-t0)}
-   warm202.linkedPrograms=ready;warm202.longestResolve=longest;
-   warm202.finalPrograms=R.info.programs?.length||0;warm202.state='ready';
-  }catch(e){warm202.error=String(e);warm202.state='fallback'}
-  warm202.ms=performance.now()-t;warmNote202('');return warm202.state;
+     warm202.state='ready'
+   }catch(e){warm202.error=String(e);warm202.state='fallback'}
+   warm202.finalPrograms=R.info.programs?.length||0;
+   warm202.ms=performance.now()-at;warm202.onDemand=true;
+   return warm202.state
  })();
- return warmPromise202;
+ return warmPromise202
 }
 window.warm202Proof=()=>({...warm202,ext:!!R.getContext().getExtension('KHR_parallel_shader_compile'),programs:R.info.programs?.length||0});
 function pickAfterWarm202(free){if(!free)window.cancelFlightGuide224?.();if(warmChosen202||warm202.state==='ready'||warm202.state==='fallback'){warm202.reused=warmChosen202;warmChosen202=true;quality222Init();return free?(story20?.stop(),beginStoryFree20()):(enterMode(false),story20?.start())}
- if(warmPending202)return;warmPending202=true;warmNote202('正在准备校园光影，即将出发…');let b=[el('pickFree'),el('pickGuide'),el('introReplay'),el('introSkip'),el('introManual'),...el('route203').querySelectorAll('button')];b.forEach(x=>x.disabled=true);startWarm202().finally(()=>{warmPending202=false;b.forEach(x=>x.disabled=false);warmChosen202=true;warmNote202('');quality222Init();if(free){story20?.stop();beginStoryFree20()}else{enterMode(false);story20?.start()}})
+ if(warmPending202)return;warmPending202=true;warmNote202('正在准备校园光影，即将出发…');let b=[el('pickFree'),el('pickGuide'),el('introReplay'),el('introSkip'),el('introManual'),...el('route203').querySelectorAll('button')];b.forEach(x=>x.disabled=true);startWarm202(free).finally(()=>{warmPending202=false;b.forEach(x=>x.disabled=false);warmChosen202=true;warmNote202('');quality222Init();if(free){story20?.stop();beginStoryFree20()}else{enterMode(false);story20?.start()}})
 }
 
 /* Flight virtual camera. Only the WebGL scene output is copied immediately after a completed main-world render.
@@ -10546,7 +10499,7 @@ const landscapeLight=(()=>{
  addEventListener('resize',()=>{if(held)held.fov=C.fov;if(!matchMedia('(orientation:portrait)').matches)hideRotate()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hideRotate()});
 })();
 
-if(!window.xgPocket.mobile)setTimeout(startWarm202,100);
+
 if(location.hash==='#chalk-replay'){try{history.replaceState(null,'',location.href.split('#')[0])}catch{}initialBoard16=false;playIntro();end16.hidden=true}else{boardOpen16('start')}
 
 
@@ -12506,11 +12459,11 @@ function band(group,radius){
 for(const [id,r] of Object.entries(interiors16)){
  const group=r.group;
  if(id.endsWith('_canteen'))band(group?.getObjectByName('桌椅与餐具'),112);
- else band(group,id==='wq_arts'?194:id==='kl_gym'?153:105)
+ else band(group,id==='wq_arts'?127:id==='kl_gym'?153:105)
 }
 for(const obj of zone15.W.children)if(obj.name.startsWith('探索路标 · '))band(obj,139);
-for(const obj of L.children)if(/虚拟阅览室|门口原书/.test(obj.name))band(obj,145);
-for(const obj of A.children)if(/laboratory room|microscope|科研观察册|First-floor exhibit|entrance lobby/.test(obj.name))band(obj,132);
+for(const obj of L.children)if(/虚拟阅览室|门口原书/.test(obj.name))band(obj,74);
+for(const obj of A.children)if(/laboratory room|microscope|科研观察册|First-floor exhibit|entrance lobby/.test(obj.name))band(obj,78);
 function before(world,camera){
  if(world!==scene||camera!==C||window.warmVis202||window.boardHold16||R.getRenderTarget())return;
  const k=actualCampus230(),eye=camera.position;
@@ -12561,27 +12514,86 @@ function before(world,camera){
    const t=performance.now();let n=0;
    while(q.length&&n++<30&&performance.now()-t<1.24){q.pop().dispose();audit.retired++}
  }
- function plan(k){
+ // Depth shader selection depends on the previous lighting layout for the first shadow
+// pass after a transition. Stagger both layouts; no depth texture or geometry is allocated.
+function shadowVariants(list) {
+ const result=[],seen=new Set();
+ for(const o of list){
+  if(!o.isMesh||!o.castShadow||o.isSkinnedMesh||!o.geometry)continue;
+  for(const m of materials(o)){
+   if(!m)continue;
+   const side=m.shadowSide??(m.side===T.FrontSide?T.BackSide:m.side===T.BackSide?T.FrontSide:m.side);
+   const key=[+!!o.isInstancedMesh,+!!o.instanceColor,side,!!m.alphaTest,!!m.alphaMap,!!m.map,!!m.displacementMap].join('.');
+   if(seen.has(key))continue;seen.add(key);
+   const mat=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side,alphaTest:m.alphaTest||0,map:m.map||null,alphaMap:m.alphaMap||null,displacementMap:m.displacementMap||null});
+   result.push(Object.create(o,{material:{value:mat}}))
+  }
+ }
+ return result
+}
+const shadows={K:shadowVariants(sources.K),W:shadowVariants(sources.W)};
+function look(lights){
+ const view=new T.Scene();
+ view.fog=scene.fog;view.environment=scene.environment;view.background=scene.background;
+ view.traverseVisible=fn=>lights.forEach(fn);
+ return view
+}
+// Stagger uploads after the old campus disappears. Labels in rooms remain on demand.
+const outside={K:[],W:[]};
+const flatSurface=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial());
+for(const k of ['K','W']){
+ const seen=new Set();
+ for(const o of sources[k]){
+  if(interiors.has(o))continue;
+  for(const m of materials(o)){
+   const t=m?.map;
+   if(!t?.isTexture||!t.image||t.isVideoTexture||seen.has(t)||t.image.width*t.image.height<32768)continue;
+   seen.add(t);
+   if(texOwn.get(t)!==(k==='K'?1:2))continue;
+   if(o.xgPaintBound||o.isSprite)continue;
+   let shown=true;
+   for(let p=o;p&&!group.has(p);p=p.parent)if(!p.visible){shown=false;break}
+   if(!shown)continue;
+   outside[k].push(t)
+  }
+ }
+ outside[k].sort((a,b)=>b.image.width*b.image.height-a.image.width*a.image.height)
+}
+let tiles=null;
+function prepareSheet(){
+ if(!tiles||!tiles.length||!R.initTexture)return;
+ const start=performance.now();
+ while(tiles.length&&performance.now()-start<1.6){
+   const t=tiles.pop();
+   if(R.properties.has(t)&&R.properties.get(t).__webglTexture)continue;
+   if(t.image.width<=1||!t.image.height)continue;
+   try{R.initTexture(t);audit.primed=(audit.primed||0)+1}catch{audit.errors++}
+   break
+ }
+}
+ function plan(k,initial=false){
    if(!k)return;
-   const hdr=quality209.mode==='ultra'&&!!quality209.target;
+   const hdr=initial?quality222.saved!=='smooth'&&R.extensions.has('EXT_color_buffer_float'):quality209.mode==='ultra'&&!!quality209.target;
    const signature=k+(hdr?'H':'S')+(R.shadowMap.enabled?'Y':'N');
    if(prepared.has(signature))return null;
-   const proxy=new T.Scene();proxy.fog=scene.fog;proxy.environment=scene.environment;proxy.background=scene.background;
-   proxy.traverseVisible=fn=>lighting[k].forEach(fn);
-   const todo=variants[k].slice();
+   const proxy=look(lighting[k]),depthView=look(lighting[k]),mapView=look([hemi,sun]);
+   mapView.fog=depthView.fog=null;
+   const todo=variants[k].slice(),ground=R.shadowMap.enabled?shadows[k]:[],city=ground.slice();
+   todo.push(flatSurface);
    audit.scheduled=k;audit.visits++;
-   return {k,signature,proxy,todo,programs:new Set(),hdr,offset:0,staged:false}
+   return {k,signature,proxy,mapView,depthView,todo,city,depth:ground.slice(),programs:new Set(),hdr}
  }
  function work(j){
    const rt=R.getRenderTarget(),vp=R.getViewport(new T.Vector4()),sc=R.getScissor(new T.Vector4()),was=R.getScissorTest();
    const at=performance.now();
    try{
-     if(j.todo.length){
-       if(j.hdr&&!quality209.target)return;
-       const batch=j.todo.splice(0,6);
+     if(j.todo.length||j.city.length||j.depth.length){
+       if(j.hdr&&!quality209.target&&!j.target)return;
+       const queue=j.todo.length?j.todo:j.depth.length?j.depth:j.city;
+       const lightingView=queue===j.todo?j.proxy:queue===j.depth?j.depthView:j.mapView,batch=queue.splice(0,5);
        const view={traverse:fn=>batch.forEach(fn),traverseVisible:fn=>batch.forEach(fn)};
-       if(j.hdr)R.setRenderTarget(quality209.target);
-       const mats=R.compile(view,C,j.proxy);
+       if(j.hdr)R.setRenderTarget(j.target||quality209.target);
+       const mats=R.compile(view,C,lightingView);
        for(const m of mats){const p=R.properties.get(m).currentProgram;if(p)j.programs.add(p)}
        audit.compiled+=batch.length;
        return
@@ -12600,22 +12612,43 @@ function before(world,camera){
      audit.ms=Math.max(audit.ms,performance.now()-at)
    }
  }
+ async function start(k){
+   const j=plan(k,true);if(!j)return;
+   const at=performance.now(),limit=at+5500;
+   j.city.length=0;
+   if(j.hdr){
+     j.target=new T.WebGLRenderTarget(1,1,{depthBuffer:false,stencilBuffer:false});
+     j.target.texture.colorSpace=T.LinearSRGBColorSpace
+   }
+   const record={id:k,lights:lighting[k].length,representatives:j.todo.length};warm202.configs.push(record);
+   try{
+     while(!prepared.has(j.signature)&&audit.errors===0&&!R.getContext().isContextLost()&&performance.now()<limit){
+       const outstanding=j.todo.length+j.depth.length;
+       work(j);warm202.jobs++;
+       if(outstanding>0)await pauseWarm202();
+       else if(!prepared.has(j.signature))await new Promise(r=>setTimeout(r,14))
+     }
+     record.ready=prepared.has(j.signature);record.ms=performance.now()-at;warm202.longestCall=audit.ms;
+   }finally{j.target?.dispose()}
+ }
  function step(){
    if(window.warmVis202||window.boardHold16||R.getRenderTarget()||R.getContext().isContextLost())return;
    const near=actualCampus230(),trip=transit;
    const toward=trip?(trip.reverse?trip.src:trip.dst):null;
    if(near){queues[near].length=0;loaded[near]=true}
    if(trip!==current||toward!==side){
-     current=trip;side=toward;job=plan(toward)
+     if(side&&side!==toward&&near!==side&&tiles)retire(side);
+     current=trip;side=toward;job=plan(toward);tiles=toward&&toward!==near?outside[toward].slice():null
    }
    if(!near&&last)retire(last);
    else if(near&&last&&last!==near)retire(last);
    if(near!=='K')pump('K');if(near!=='W')pump('W');
    if(job)work(job);
+   if(!near&&toward&&tiles?.length&&!queues[toward].length){loaded[toward]=true;prepareSheet()}
    last=near;audit.drawn=near||'city'
  }
  cvs.addEventListener('webglcontextrestored',()=>{prepared.clear();current=job=null;for(const k of ['W','K'])queues[k].length=0});
- return {step,before,proof:()=>({...audit,bands:bands.length,lights:[lighting.K.length,lighting.W.length],variants:[variants.K.length,variants.W.length],cached:[...prepared],pending:job?.programs.size||0,active:job?.k})}
+ return {step,start,before,proof:()=>({...audit,bands:bands.length,lights:[lighting.K.length,lighting.W.length],variants:[variants.K.length,variants.W.length],priming:[outside.K.length,outside.W.length],cached:[...prepared],pending:job?.programs.size||0,active:job?.k})}
 })();
 window.campusWorkProof=travelBudget.proof;
 if(window.xgPocket.mobile)window.xgPocket.collect(scene);
