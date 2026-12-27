@@ -5313,7 +5313,7 @@ function followRelay(){
 }
 function resume16(){if(initialBoard16){start16();return}boardClose16(false);window.tc17Layout?.();}
 function replay16(){if(initialBoard16){start16();return}try{history.replaceState(null,'',location.href.split('#')[0]+'#chalk-replay')}catch{}location.reload();}
-const about16="《新师·向光》｜从一笔校名到一支粉笔\n\n2002年，启功先生为新疆师范大学题写校名。22年后，他的学生赵仁珪将近200种启功研究资料捐给校内坚净居国学书屋。走进科技楼北鲵馆，你会读到王秀玲和袁亮两代科研团队接续研究新疆北鲵的故事。一路走来，你最想把哪段故事讲给别人听？\n\n创作团队\n主创 周弘烨｜新疆师范大学生命科学学院\n指导教师 阿迪力·阿吾拉｜新疆师范大学党委学生工作部\n\n周弘烨负责选题、实地拍摄与航拍、建筑定位、双校区叙事、交互设计和体验验收。AI 编程智能体参与构思，承担代码实现、程序化建模、部分视觉素材与动画生成、文案初稿和测试排查。配乐含人工智能生成内容。随行配乐《下一笔》通过程序实时合成，随飞行、阅读和操作变化。原版钢琴《校园漫游》由生成式人工智能创作。\n\n校园与故事\n建筑取材于实拍照片、航拍、学校报道和乌鲁木齐市自然资源局总平公示。校园空间、校门字样和导览标记经艺术化重构，历史面貌可对照场景中的校门旧照。走进科技楼，左边是北鲵馆，右边是生物标本馆，沿楼梯可上二楼实验室。数字展厅参考学校展览和馆藏设计。大学生活动中心的六组展品取材于校园活动报道。新疆北鲵保护实训基地位于博州温泉县。胞吐动画与放大的北鲵模型用于教学演示。\n餐厅相遇、宿舍手记和远方课堂是原创情境。结尾的粉笔画取自本次漫游。探索手记保存在当前浏览器，可在手记中清除。\n\n源码公开\n原创程序代码可依项目许可作非商业使用。\n\n资料与署名\n校史与科研资料见各站「资料与来源」和照片折页。2008年校门照片由 jun jin luo 拍摄，采用 CC BY 3.0 许可，局部画面经裁切、缩放。校园建筑轮廓及场地布局参考 Esri World Imagery 影像。地图采用 © OpenStreetMap contributors（ODbL）、OpenMapTiles 和 OpenFreeMap，地形采用 Mapzen Terrain Tiles（含 SRTM 等）。\n\n使用与反馈\n本作使用的相关图文、影像、馆藏资料及可识别人像，均已取得本次参赛与展示所需授权。开放许可素材遵循各自的许可条款。如有署名或使用范围方面的问题，请通过「联系我们」告知具体场景。";
+const about16="《新师·向光》｜从一笔校名到一支粉笔\n\n2002年，启功先生为新疆师范大学题写校名。22年后，他的学生赵仁珪将近200种启功研究资料捐给校内坚净居国学书屋。走进科技楼北鲵馆，你会读到王秀玲和袁亮两代科研团队接续研究新疆北鲵的故事。一路走来，你最想把哪段故事讲给别人听？\n\n创作团队\n主创 周弘烨｜新疆师范大学生命科学学院\n指导教师 阿迪力·阿吾拉｜新疆师范大学党委学生工作部\n\n周弘烨负责选题、实地拍摄与航拍、建筑定位、双校区叙事、交互设计和体验验收。AI 编程智能体参与构思，承担代码实现、程序化建模、部分视觉素材与动画生成、文案初稿和测试排查。配乐含人工智能生成内容。随行配乐《下一笔》通过程序实时合成，随飞行、阅读和操作变化。原版钢琴《校园漫游》由生成式人工智能创作。\n\n校园与故事\n建筑取材于实拍照片、航拍、学校报道和乌鲁木齐市自然资源局总平公示。校园空间、校门字样和导览标记经艺术化重构，历史面貌可对照场景中的校门旧照。走进科技楼，左边是北鲵馆，右边是生物标本馆，沿楼梯可上二楼实验室。数字展厅参考学校展览和馆藏设计。大学生活动中心的九个展位取材于学校的活动报道。新疆北鲵保护实训基地位于博州温泉县。胞吐动画与放大的北鲵模型用于教学演示。\n餐厅相遇、宿舍手记和远方课堂是原创情境。结尾的粉笔画取自本次漫游。探索手记保存在当前浏览器，可在手记中清除。\n\n源码公开\n原创程序代码可依项目许可作非商业使用。\n\n资料与署名\n校史与科研资料见各站「资料与来源」和照片折页。2008年校门照片由 jun jin luo 拍摄，采用 CC BY 3.0 许可，局部画面经裁切、缩放。校园建筑轮廓及场地布局参考 Esri World Imagery 影像。地图采用 © OpenStreetMap contributors（ODbL）、OpenMapTiles 和 OpenFreeMap，地形采用 Mapzen Terrain Tiles（含 SRTM 等）。\n\n使用与反馈\n本作使用的相关图文、影像、馆藏资料及可识别人像，均已取得本次参赛与展示所需授权。开放许可素材遵循各自的许可条款。如有署名或使用范围方面的问题，请点「联系作者」，在邮件中注明具体场景。";
 board16=window.makeV16Blackboard({getCount:()=>nb15?.earnedKeys?.().length||0,aboutText:about16,onStart:start16,onResume:resume16,onReplay:replay16});el("xgRelay").addEventListener("click",followRelay);const routeAgain203=document.createElement("button");routeAgain203.type="button";routeAgain203.className="routeAgain203";routeAgain203.textContent="再选一条路";routeAgain203.hidden=true;document.querySelector("#board16 .board-actions").append(routeAgain203);routeAgain203.onclick=()=>{if(!window.story20Proof?.().finished)return;boardClose16(false);menuWasOpen=true;showChoices();showRoutePicker203()};window.v16End=()=>boardOpen16('end');end16.onclick=()=>boardOpen16('exit');
 window.v16BoardProof=()=>({open:window.boardHold16,mode:document.getElementById('board16')?.dataset?.mode,held:!!held16,count:nb15.earnedKeys().length,menu:menuUp});
 /* Personal field notes: edition-specific bindings for the existing campus; guide remains optional. */
@@ -6667,14 +6667,54 @@ function autoArrived222(id){window.way266?.arrived({id});if(auto222?.id!==id||au
  // When there is a genuine doorway, continue the original room entrance, not a new scene cut.
  if(id!=='kl_gym'&&field15?.id===id&&active16()&&phase16()==='outside')doTravel16(true)
 }
+// Some mobile engines suppress the click after a pan even after a fresh tap.
+// Finish an eligible tap on the same marker, before a later click can reach
+// either the marker or the scene that appears underneath it.
+let multiTouchEpoch222=0;
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length>1)multiTouchEpoch222++;
+},{capture:true,passive:true});
 function markerButton222(title,m){
- title.type='button';title.setAttribute('aria-label',(m.kind==='cross'?'飞往另一校区：':m.kind==='history'?'查看：':'自动飞往：')+m.label);
- let press=null,suppress=false;
- title.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;press={id:e.pointerId,x:e.clientX,y:e.clientY};suppress=false});
- title.addEventListener('pointermove',e=>{if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)suppress=true});
- title.addEventListener('pointerup',e=>{if(press?.id===e.pointerId){if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)suppress=true;press=null}});
- title.addEventListener('pointercancel',()=>{press=null;suppress=true});
- title.addEventListener('click',e=>{e.stopPropagation();if(e.detail!==0&&suppress){suppress=false;return}autoClick222(m,title)});
+ title.type='button';
+ title.setAttribute('aria-label',(m.kind==='cross'?'飞往另一校区：':m.kind==='history'?'查看：':'自动飞往：')+m.label);
+ let press=null,suppress=false,tap=null,touchUntil=0;
+ const left=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)>9;
+ title.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   press=e;suppress=false;
+   if(e.pointerType!=='touch')touchUntil=0;
+ });
+ title.addEventListener('pointermove',e=>{if(press?.pointerId===e.pointerId&&left(press,e))suppress=true});
+ title.addEventListener('pointerup',e=>{
+   if(press?.pointerId===e.pointerId){if(left(press,e))suppress=true;press=null}
+ });
+ const cancel=()=>{press=null;tap=null;suppress=true};
+ title.addEventListener('pointercancel',cancel);
+ title.addEventListener('touchcancel',cancel,{passive:true});
+ title.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){cancel();return}
+   const p=e.touches[0];
+   tap={identifier:p.identifier,clientX:p.clientX,clientY:p.clientY,epoch:multiTouchEpoch222};
+   suppress=false;
+ },{passive:true});
+ title.addEventListener('touchmove',e=>{
+   if(tap&&(e.touches.length!==1||left(tap,e.touches[0])))cancel();
+ },{passive:true});
+ title.addEventListener('touchend',e=>{
+   const t=tap,last=e.changedTouches[0];
+   tap=null;press=null;
+   if(e.cancelable)e.preventDefault();
+   touchUntil=performance.now()+640;
+   if(!t||!last||suppress||e.touches.length||e.changedTouches.length!==1||
+      t.epoch!==multiTouchEpoch222||last.identifier!==t.identifier||left(t,last))return;
+   if(!title.contains(document.elementFromPoint(last.clientX,last.clientY)))return;
+   autoClick222(m,title);
+ },{passive:false});
+ title.addEventListener('click',e=>{
+   e.stopPropagation();
+   if(e.detail!==0&&(suppress||performance.now()<touchUntil)){e.preventDefault();return}
+   autoClick222(m,title);
+ });
 }
 document.addEventListener('keydown',e=>{
  if(window.boardHold16||!auto222||auto222.recovering||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=combobox]'))return;
