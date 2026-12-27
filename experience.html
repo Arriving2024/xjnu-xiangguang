@@ -1256,7 +1256,22 @@ body.stacks281 #locTitle19{display:none!important}
 }
 @media(max-height:415px) and (min-width:551px){#walk281 .wander281 small{display:none}#walk281 .wander281{bottom:calc(62px + env(safe-area-inset-bottom));--r281:clamp(57px,17vh,74px)}}
 
-body.stacks281:has(#walk281 .wander281.held) #nameVisual262[data-kind=library]{visibility:hidden;pointer-events:none}</style>
+body.stacks281:has(#walk281 .wander281.held) #nameVisual262[data-kind=library]{visibility:hidden;pointer-events:none}
+
+/* Keep both trail controls accessible above the books, including 320px phones. */
+@media (orientation:portrait) and (max-height:772px), (orientation:landscape) and (max-height:514px){
+ body.stacks281.shell19Active #story20Panel{width:max-content;max-width:min(218px,69vw);padding:5px 8px;box-sizing:border-box}
+ body.stacks281 #story20Panel #story20Cue,body.stacks281 #story20Panel .lt235{position:absolute!important;overflow:hidden!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;clip-path:inset(100%);pointer-events:none}
+ body.stacks281.shell19Active #story20Panel .story20line{line-height:1.25;font-size:11px}
+ body.stacks281.shell19Active #story20Panel :is(#explore203Open,#story20Skip):not([hidden]){
+  display:inline-flex!important;align-items:center;vertical-align:middle;min-height:31px;padding:3px 6px;margin:3px 2px 0 0;white-space:nowrap;line-height:1.12;font-size:11px
+ }
+}
+@media (orientation:landscape) and (max-height:374px){
+ body.stacks281.shell19Active[data-way266] #story20Panel:not([hidden]){display:flex!important;align-items:center;gap:1px;width:max-content;max-width:min(315px,76vw)!important;padding-block:3px;white-space:nowrap}
+ body.stacks281.shell19Active #story20Panel .story20line{display:none}
+ body.stacks281.shell19Active #story20Panel :is(#explore203Open,#story20Skip):not([hidden]){margin-block:0}
+}</style>
 <style id="practice282">#flightGuide222 [hidden]{display:none!important}
 #flightGuide222[hidden]{display:none!important}
 #flightGuide222 .flight222-card{width:min(672px,100%);box-sizing:border-box;max-height:100%;padding:clamp(18px,3vw,34px);display:block;background:linear-gradient(144deg,#fffaf0,#f3edd9);color:#254437}
@@ -4250,7 +4265,7 @@ window.makeV16Indoor=function(T,C,target,onDirty=()=>{}){
  function enter(n,p,a){if(!isIndoor(n))return false;const eye=p.clone(),d=a.clone().sub(p),L=Math.max(.05,d.length());d.normalize();let yaw=Math.atan2(d.x,d.z),pitch=Math.asin(CL(d.y,-1,1)),q=settings[n];pitch=CL(pitch,q.minP,q.maxP);s={n,eye,yaw,pitch,baseYaw:yaw,basePitch:pitch,distance:L,fov:defaultFov(n),default:defaultFov(n),baseAim:a.clone()};fov(s.fov);apply();return true}
  function ensure(n){if(!isIndoor(n))return false;if(!s||s.n!==n)enter(n,C.position,target);return true}
  function turn(n,dx,dy){if(!ensure(n)||!Number.isFinite(dx)||!Number.isFinite(dy))return false;let q=settings[n];s.yaw=n===1?s.yaw-dx*.0045:s.baseYaw+CL(s.yaw-s.baseYaw-dx*.0045,-q.yaw,q.yaw);s.pitch=CL(s.pitch+dy*.0038,Math.max(q.minP,s.basePitch-q.dp),Math.min(q.maxP,s.basePitch+q.dp));return apply()}
- function zoom(n,f){if(!ensure(n)||!Number.isFinite(f)||f<=0)return false;const q=settings[n],half=C.fov*Math.PI/360;let f2=2*Math.atan(Math.tan(half)*f)*180/Math.PI;s.fov=CL(f2,q.minFov,q.maxFov);fov(s.fov);return apply()}
+ function zoom(n,f){if(!ensure(n)||!Number.isFinite(f)||f<=0)return false;const q=settings[n],half=C.fov*Math.PI/360;let f2=2*Math.atan(Math.tan(half)*f)*180/Math.PI;s.fov=CL(f2,q.minFov,n===1?Math.max(q.maxFov,C.fov):q.maxFov);fov(s.fov);return apply()}
  function pan(n){return ensure(n)} // deliberately suppresses all physical movement on two-finger pan.
  function reset(n){if(!ensure(n))return false;s.yaw=s.baseYaw;s.pitch=s.basePitch;s.default=defaultFov(n);s.fov=s.default;fov(s.fov);return apply()}
  function resize(){if(!s)return false;let q=settings[s.n],scale=Math.tan(s.fov*Math.PI/360)/Math.tan(s.default*Math.PI/360);s.default=defaultFov(s.n);s.fov=CL(2*Math.atan(scale*Math.tan(s.default*Math.PI/360))*180/Math.PI,q.minFov,q.maxFov);fov(s.fov);return apply()}
@@ -4258,7 +4273,7 @@ window.makeV16Indoor=function(T,C,target,onDirty=()=>{}){
  function step281(eye,direction,lens){
     if(s?.n!==1)return false;
     s.eye.copy(eye);
-    if(Number.isFinite(lens)){s.fov=CL(lens,33,76);fov(s.fov)}
+    if(Number.isFinite(lens)){s.fov=CL(lens,33,105);fov(s.fov)}
     if(direction){
       const u=direction.clone().normalize();
       s.yaw=Math.atan2(u.x,u.z);s.pitch=CL(Math.asin(CL(u.y,-1,1)),settings[1].minP,settings[1].maxP);
@@ -7105,7 +7120,7 @@ function setup(){if(el)return;const board=$('#board16'),host=board?.querySelecto
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
 window.postcard205={start,arrive,sample,board,mark,history,proof,close,recordGymMoment,captureNow:captureActual253,chosenMemories:selected253,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
-})();</script><script type="module" src="./assets/scene-05.js?r=e442d8c0d525"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
+})();</script><script type="module" src="./assets/scene-05.js?r=06ad8c535bb3"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
 (()=>{const panel=document.getElementById("still"),retry=document.getElementById("retry");let legacy=false,previous=null,blocked=new Set();function visibleFrame(){try{return !window.frameElement||getComputedStyle(window.frameElement).opacity!=="0"}catch{return true}}function protect(){for(const e of document.body.children){if(e===panel||["SCRIPT","STYLE","LINK","TEMPLATE"].includes(e.tagName)||e.inert)continue;e.inert=true;blocked.add(e)}}function sync(){if(!panel.hidden){if(!visibleFrame())return;if(panel.open||legacy)return;previous=document.activeElement;try{panel.showModal();return}catch{}legacy=true;document.body.classList.add("xgNoDialog");protect();retry.focus();return}if(panel.open){panel.close();return}if(legacy){legacy=false;document.body.classList.remove("xgNoDialog");for(const e of blocked)e.inert=false;blocked.clear();if(previous?.isConnected)previous.focus({preventScroll:true});previous=null}}for(const phase of ["keydown","keyup"]){window.addEventListener(phase,e=>{if(!panel.hidden&&(panel.open||legacy)&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation()}},true)}panel.addEventListener("cancel",e=>e.preventDefault());panel.addEventListener("close",()=>{if(!panel.hidden)sync()});new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["hidden"]});new MutationObserver(()=>{if(legacy)protect()}).observe(document.body,{childList:true});})();
 function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=async e=>{const b=e.currentTarget;if(window.xgStartupError==='required-script'){b.disabled=true;document.getElementById('stillDetail').textContent='正在重新获取校园素材…';const ok=await window.xgRetryStartupAssets();b.disabled=false;if(!ok){window.xgShowRequiredFailure();return}}location.reload()};window.xgShowRequiredFailure();// A stalled initial download may finish after the advisory timeout. Undo only
 // the fallback this timer displayed; a failed or still-lost renderer keeps it.

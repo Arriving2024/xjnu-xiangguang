@@ -847,7 +847,7 @@ function libraryGlide265(start,initial,dest,aim){
    return u>=1?[dest,aim]:[p,p.clone().addScaledVector(V(0,0,-1).applyQuaternion(q),10)]
  }
 }
-function go(next,kind='chapter'){if(state===3&&next===4&&kind!=='reset')return window.northGallery238?.open();if(state===4&&next===3&&window.northGallery238?.hasStairsLink())return window.northGallery238.exitLabWindow242();if(next<0||next>=states.length)return;if(kind==='reset'&&next===state&&indoor16.active){indoor16.reset(state);setText(state,false);refresh();return}indoor16.exit();let p=C.position.clone(),a=target.clone(),[dest,aim]=CP(next);if(flight)flight=null;let pp=[],aa=[],time=2.8,g16=null; hideTransportInfo();
+function go(next,kind='chapter'){if(state===3&&next===4&&kind!=='reset')return window.northGallery238?.open();if(state===4&&next===3&&window.northGallery238?.hasStairsLink())return window.northGallery238.exitLabWindow242();if(next<0||next>=states.length)return;if(kind==='reset'&&next===state&&indoor16.active){if(state===1)window.reader281?.releaseFrame();indoor16.reset(state);setText(state,false);refresh();return}indoor16.exit();let p=C.position.clone(),a=target.clone(),[dest,aim]=CP(next);if(flight)flight=null;let pp=[],aa=[],time=2.8,g16=null; hideTransportInfo();
 if(kind==='reset'){time=1.05;pp=[p,p.clone().lerp(dest,.56).add(V(0,[0,1,3].includes(state)?3:.07,0)),dest];aa=[a,aim]}
 else if(next===1&&state===0&&window.v15DoorApproach){window.v15DoorApproach=false;time=3.98;pp=[p,wp(L,0,5.45,8.3),room.pass,dest];aa=[a,room.pass,room.insideAim,aim]}
 else if(next===1 && state===0){time=6.5;pp=[p,plus(p,0,Math.max(12,105-p.y),0),wp(L,22,67,95),wp(L,4,22,38),room.outside,room.entry,room.pass,dest];aa=[a,wp(L,0,18,-6),door,room.entry,room.pass,room.insideAim,aim]}
@@ -876,8 +876,8 @@ function act(ev){if(ev?.isTrusted&&ev.currentTarget===el('next')&&(document.body
 el('next').onclick=act;el('pin').onclick=()=>{if(state===4)startOptical();else act()};el('home').onclick=()=>{clearResume();if(flight){let f=flight;el('home').textContent='回正视角';settle(f.next,f.dest,f.aim)}else go(state,'reset')};el('back').onclick=()=>{clearResume();if(!flight&&[1,2,3,4,6].includes(state))go(state-1)};
 el('src').onclick=()=>{atPanel=true;el('sources').hidden=false;el('close').focus()};el('close').onclick=()=>{atPanel=false;el('sources').hidden=true;el('src').focus()};
 const ray=new T.Raycaster();let pts=new Map(),press=null,pinch=0,mid=null,sessionMoved=false;
-function tilt(dx,dy){if(indoor16.isIndoor(state)){indoor16.turn(state,dx,dy);return;}let range=(state===0||state===5)?Math.PI:state===2?.90:state===4?.40:state===1?.85:1.17;orbit.theta-=dx*.006;let ba=sphere(...CP(state)).theta;if(state!==0&&state!==5)orbit.theta=ba+clamp(-range,vangle(orbit.theta,ba),range);orbit.phi=clamp(state===2?.36:.33,orbit.phi-dy*.004,state===4?1.64:1.54);cameraOrbit()}
-function zoom(f){if(indoor16.isIndoor(state)){indoor16.zoom(state,f);return;}let st=states[state];orbit.r=clamp(st.lo,orbit.r*f,st.hi*(mini?1.25:1));cameraOrbit()}
+function tilt(dx,dy){if(indoor16.isIndoor(state)){if(state===1)window.reader281?.releaseFrame();indoor16.turn(state,dx,dy);return;}let range=(state===0||state===5)?Math.PI:state===2?.90:state===4?.40:state===1?.85:1.17;orbit.theta-=dx*.006;let ba=sphere(...CP(state)).theta;if(state!==0&&state!==5)orbit.theta=ba+clamp(-range,vangle(orbit.theta,ba),range);orbit.phi=clamp(state===2?.36:.33,orbit.phi-dy*.004,state===4?1.64:1.54);cameraOrbit()}
+function zoom(f){if(indoor16.isIndoor(state)){if(state===1)window.reader281?.releaseFrame();indoor16.zoom(state,f);return;}let st=states[state];orbit.r=clamp(st.lo,orbit.r*f,st.hi*(mini?1.25:1));cameraOrbit()}
 function pan(dx,dy){if(indoor16.isIndoor(state)){indoor16.pan(state);return;}if(![0,3,5].includes(state))return;const sp=orbit.r*.0015,side=V(Math.cos(orbit.theta),0,-Math.sin(orbit.theta)),fore=V(Math.sin(orbit.theta),0,Math.cos(orbit.theta));let off=target.clone().addScaledVector(side,-dx*sp).addScaledVector(fore,-dy*sp).sub(states[state].at),lim=(state===0||state===5)?75:state===1?16:12;if(off.length()>lim)off.setLength(lim);target.copy(states[state].at).add(off);cameraOrbit()}
 // An open doorway has no front-facing mesh. Pick its actual clear aperture, not a nearby upstairs window.
 function scienceDoorHit263(cast){
@@ -13715,25 +13715,40 @@ window.reader281=(()=>{
    return null
  }
 
+ // Keep the three covers in frame on narrow screens.
+ let framed=null;
+ const releaseFrame=()=>{framed=null};
+ function deskFrame(k){
+    const [x,z]=desks[k],a=Math.max(.26,C.aspect);
+    const lift=Math.max(0,Math.min(1,(.885-a)/.418));
+    const y=6.50+lift*.93,depth=1.628;
+    const eye=world(x,y,z+depth),to=world(x,5.35,z),dir=to.clone().sub(eye).normalize();
+    const reach=Math.hypot(y-5.35,depth),near=reach-(.405*depth+.065*(y-5.35))/reach;
+    const width=k===2?1.183:k===3?1.175:1.091;
+    const natural=Math.min(76,Math.max(47,Math.atan(.848/a)*360/Math.PI));
+    const fov=Math.min(105,Math.max(natural,Math.atan(width/(near*a))*360/Math.PI));
+    const look=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(eye,to,V(0,1,0)));
+    return {k,y,eye,dir,look,fov,aspect:C.aspect}
+ }
  function lead(k){
    const [x,z]=desks[k],p=local(),end={x,z:z+1.628};
    let route=path(p,end);
    if(!route){guide.textContent='沿中间过道走几步';return}
    close();stop();
    let len=[0];for(let j=1;j<route.length;j++)len.push(len[j-1]+dist(route[j],route[j-1]));
-   const total=len.at(-1),eye=world(x,6.50,end.z),to=world(x,5.35,z);
-   const look=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(eye,to,V(0,1,0)));
-   trip={route,len,total,t:0,duration:reduce?390:Math.max(840,Math.min(3700,530+total*286)),k,q:C.quaternion.clone(),f0:C.fov,f1:Math.min(76,Math.max(47,Math.atan(.848/C.aspect)*360/Math.PI)),look};
+   const total=len.at(-1);releaseFrame();
+   trip={route,len,total,t:0,duration:reduce?390:Math.max(840,Math.min(3700,530+total*286)),k,q:C.quaternion.clone(),f0:C.fov,shot:deskFrame(k)};
    dirty=true
  }
  function glide(dt){
    const a=trip;a.t+=dt;const t=Math.min(1,a.t/a.duration),f=t*t*(3-2*t),l=a.total*f;
    let i=0;while(i<a.route.length-2&&l>a.len[i+1])i++;
    const u=(l-a.len[i])/Math.max(.00001,a.len[i+1]-a.len[i]),b=a.route[i],c=a.route[i+1];
-   const p=world(mix(b.x,c.x,u),mix(a.route[0].y,6.50,f),mix(b.z,c.z,u));
-   const dir=V(0,0,-1).applyQuaternion(a.q.clone().slerp(a.look,f));
-   indoor16.step281(p,dir,mix(a.f0,a.f1,f));
-   if(t===1)trip=null
+   if(Math.abs(C.aspect-a.shot.aspect)>.00001)a.shot=deskFrame(a.k);
+   const p=world(mix(b.x,c.x,u),mix(a.route[0].y,a.shot.y,f),mix(b.z,c.z,u));
+   const dir=V(0,0,-1).applyQuaternion(a.q.clone().slerp(a.shot.look,f));
+   indoor16.step281(p,dir,mix(a.f0,a.shot.fov,f));
+   if(t===1){framed=a.shot;trip=null}
  }
  function stop(){
    const old=stick;stick=null;ux=uz=0;keys.clear();dot.style.transform='';pad.classList.remove('held');
@@ -13768,7 +13783,8 @@ window.reader281=(()=>{
    e.preventDefault();e.stopImmediatePropagation()
  }
  addEventListener('keydown',key,true);addEventListener('keyup',e=>keys.delete(e.code),true);
- for(const k of ['pagehide','blur','resize'])addEventListener(k,()=>{if(!panel.hidden){stop();trip=null}});
+ addEventListener('resize',()=>{if(!panel.hidden)stop()});
+ for(const k of ['pagehide','blur'])addEventListener(k,()=>{if(!panel.hidden){stop();trip=null}});
  d.addEventListener('visibilitychange',()=>{stop();trip=null});
  function walk(dt){
    const x=ux+keys.has('KeyD')-keys.has('KeyA'),z=uz+keys.has('KeyW')-keys.has('KeyS');
@@ -13783,7 +13799,8 @@ window.reader281=(()=>{
      else if(valid(nx,nz+dz))nz+=dz;
    }
    if(nx===p.x&&nz===p.z)return;
-   indoor16.step281(world(nx,mix(p.y,6.18,1-Math.exp(-dt*.004)),nz))
+   releaseFrame();const ease=1-Math.exp(-dt*.004);
+   indoor16.step281(world(nx,mix(p.y,6.18,ease),nz),null,C.fov>76?mix(C.fov,76,ease):null)
  }
 
  function point(x,y,margin=0){
@@ -13826,10 +13843,16 @@ window.reader281=(()=>{
  cvs.addEventListener('pointerleave',()=>{mx=null});
  function hide(){if(panel.hidden)return;stop();trip=null;mx=null;panel.hidden=true;d.body.classList.remove('stacks281');shade(-1)}
  function tick(now){
-   if(state!==1){if(pick.open)close();hide();return}
+   if(state!==1){releaseFrame();if(pick.open)close();hide();return}
    if(!ready()){hide();return}
    if(panel.hidden){panel.hidden=false;d.body.classList.add('stacks281');last=now;lastCheck=0}
    const dt=Math.max(0,Math.min(60,now-last));last=now;
+   if(framed){
+      if(C.position.distanceToSquared(framed.eye)>.0001)releaseFrame();
+      else if(Math.abs(framed.aspect-C.aspect)>.00001){
+        framed=deskFrame(framed.k);indoor16.step281(framed.eye,framed.dir,framed.fov)
+      }
+   }
    if(trip||keys.size||stick!==null)walkedAt=performance.now();
    if(trip)glide(dt);else walk(dt);
    if(now-lastCheck>92){
@@ -13858,5 +13881,5 @@ window.reader281=(()=>{
    }
    return boxes
  }
- return {walking,avoidLabel,isOpen:()=>pick.open,interrupt:()=>{trip=null},proof,back,tick,tap}
+ return {releaseFrame,walking,avoidLabel,isOpen:()=>pick.open,interrupt:()=>{trip=null},proof,back,tick,tap}
 })();
