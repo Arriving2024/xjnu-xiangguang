@@ -790,7 +790,7 @@ library.children.filter(o=>o.isMesh&&o.geometry.index&&o.position.lengthSq()<.00
 // Room remains ahead of the central tower's opaque backing wall at z ~ -6.60.
 // Timber floor in the reading room. Light and contact are baked once into the desk and chair footprints.
 {
- const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=824;
+ const canvas=document.createElement('canvas');window.xgPocket.ready(canvas,()=>{canvas.width=1536;canvas.height=824;
  const q=canvas.getContext('2d');
  q.setTransform(canvas.width/13,0,0,canvas.height/6.95,canvas.width*.5,canvas.height*.5+2.8*canvas.height/6.95);
  q.fillStyle='#bb9e79';q.fillRect(-6.5,-6.275,13,6.95);
@@ -831,7 +831,8 @@ library.children.filter(o=>o.isMesh&&o.geometry.index&&o.position.lengthSq()<.00
   }
   for(let z of [-1.1,-3.95])ground(s*5.783,z,.955,1.633,.52);
  }
- const floorMap=new T.CanvasTexture(canvas);floorMap.colorSpace=T.SRGBColorSpace;floorMap.anisotropy=4;
+ },1536,824);
+const floorMap=new T.CanvasTexture(canvas);floorMap.colorSpace=T.SRGBColorSpace;floorMap.anisotropy=4;
  const oakFloor=m(0xf1e8dc,{map:floorMap,roughness:.91});
  box(room,0,4.515,-2.8,13.0,.08,6.95,oakFloor);
 }
@@ -945,9 +946,10 @@ const bx=3.10,bz=-4.15,by=5.3035;
 let bookG=new T.Group();bookG.name='查阅黄文弼的现代读书笔记';room.add(bookG);bookG.position.set(bx,by,bz);
 box(bookG,-.285,.034,0,.57,.055,.83,edge);box(bookG,.285,.034,0,.57,.055,.83,edge);
 for(let j=0;j<9;j++)for(let s of [-1,1])box(bookG,s*.268,.061+j*.003,0,.534,.004,.789,paper);
-const cn=document.createElement('canvas');cn.width=1200;cn.height=820;const c=cn.getContext('2d');
+const cn=document.createElement('canvas');window.xgPocket.ready(cn,()=>{cn.width=1200;cn.height=820;const c=cn.getContext('2d');
 let grad=c.createLinearGradient(0,0,1200,0);grad.addColorStop(0,'#f4ebd3');grad.addColorStop(.47,'#eee1c3');grad.addColorStop(.5,'#beaa80');grad.addColorStop(.53,'#f1e5cb');grad.addColorStop(1,'#f7efd9');c.fillStyle=grad;c.fillRect(0,0,1200,820);c.strokeStyle='#8e785a';c.lineWidth=3;c.strokeRect(33,33,534,754);c.strokeRect(633,33,534,754);c.textAlign='left';c.fillStyle='#6d6556';c.font='28px Microsoft YaHei, sans-serif';c.fillText('黄文弼图书馆  /  考察手记',66,85);c.fillStyle='#6a4d2f';c.font='bold 118px Georgia,serif';c.fillText('1927',66,224);c.fillStyle='#363b34';c.font='bold 51px Microsoft YaHei,sans-serif';c.fillText('黄文弼',66,307);c.font='37px Microsoft YaHei,sans-serif';c.fillText('加入西北科学考查团',66,380);c.fillStyle='#746c5a';c.font='27px Microsoft YaHei,sans-serif';c.fillText('走向西北，记录与研究。',66,436);c.fillText('假如你也走进旷野，',66,698);c.fillText('会在手记上写下什么？',66,743);
 c.fillStyle='#51574d';c.font='bold 42px Microsoft YaHei,sans-serif';c.fillText('一条求知的路',672,104);c.lineWidth=5;c.strokeStyle='#b4a182';for(let j=0;j<8;j++){c.beginPath();c.moveTo(675,530-j*32);for(let i=0;i<=36;i++){let x=675+i*13,y=530-j*32+(Math.sin(i*.19+j*.58)*40+Math.cos(i*.13)*22);c.lineTo(x,y)}c.stroke()}c.strokeStyle='#8b5935';c.lineWidth=5;c.setLineDash([13,10]);c.beginPath();c.moveTo(690,566);c.quadraticCurveTo(825,230,1115,302);c.stroke();c.setLineDash([]);c.fillStyle='#776a54';c.font='27px Microsoft YaHei,sans-serif';c.fillText('西北考察 · 路线插画',674,712);
+},1200,820);
 let tex=new T.CanvasTexture(cn);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;let book=new T.Mesh(new T.PlaneGeometry(1.064,.788),new T.MeshBasicMaterial({map:tex,toneMapped:false,side:T.DoubleSide}));book.rotation.x=-PI/2;book.position.y=.09;book.name='1927 黄文弼 · 书页';book.userData={action:'read-book',title:'1927 黄文弼加入西北科学考查团',sourceType:'考察资料 · 阅读摘记'};bookG.add(book);
 box(bookG,0,.090,0,.013,.019,.80,edge);
 const world=q=>library.localToWorld(new V(...q));library.updateMatrixWorld(true);
