@@ -1432,6 +1432,21 @@ body.action19Managed:has(#action19[data-action="pop-hist"]:not([hidden])) #histB
  #lib18.xgGift #libraryName262 summary{min-height:0;padding-block:6px}
  #lib18.xgGift #libraryName262 .hnBody262 p{font-size:13px;line-height:1.5}
 }
+/* Keep the first flight tip on its button, clear of the shutter in landscape. */
+@media (orientation:landscape) and (max-height:560px){
+ body.flyMode[data-way266="view"] #wayDock266 #wayHint266,
+ body.flyMode[data-way266="view"] #wayDock266 #wayToast266{top:calc(100% + 76px);max-width:calc(100vw - 32px);font-size:12px;white-space:normal;width:max-content}
+ body.flyMode[data-way266="view"] #wayHint266:before{display:none}
+ @supports selector(:has(*)){
+  body.flyMode[data-way266="view"] #wayDock266 #wayHint266{display:none!important}
+  html body.flyMode[data-way266="view"] #wayDock266:has(>#wayHint266:not([hidden]))>#note19{
+   flex-direction:column;gap:1px;border-radius:15px 22px 22px 15px;background:#245448;color:#fff7df
+  }
+  html body.flyMode[data-way266="view"] #wayDock266:has(>#wayHint266:not([hidden]))>#note19:after{
+   content:"选点直飞";font-size:10.5px;line-height:1.13;font-weight:500;letter-spacing:.03em;color:#f7da99
+  }
+ }
+}
 #northGallery238 [hidden]{display:none!important}
 #northGallery238[data-phase=foyer] .ng-foyer{grid-column:1/-1;grid-row:4;justify-self:center;width:min(460px,100%);gap:9px;display:grid;grid-template-columns:1fr 1fr}
 #northGallery238[data-phase=foyer] .ng-foyer [data-enter]{background:#265948;color:#fff1c9;border-color:#e1bb79}
