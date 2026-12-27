@@ -1418,8 +1418,21 @@ body[data-way266=xgActivities] #xgActivities .xa-zoom .xa-close{top:var(--way-ro
  body[data-way266]{--way-x:max(8px,calc(env(safe-area-inset-right) + 3px));--way-y:max(8px,calc(env(safe-area-inset-top) + 3px));--way-h:44px;--way-w:185px}
  html body[data-way266] #wayDock266:not([hidden]){font-size:12px}
  html body[data-way266] #wayDock266:not([hidden])>button{padding:0 5px!important}
- body[data-way266=xgActivities] #xgActivities:not(.xa-hall) header{padding-right:0}
- body[data-way266=xgActivities] #xgActivities:not(.xa-hall) .xa-article{margin-top:44px}
+
+}
+@media (orientation:landscape){
+ body[data-way266=xgActivities] #xgActivities[open]:not(.xa-hall) header{padding-right:0;max-width:calc(100vw - var(--way-w) - var(--way-x) - 26px)}
+ body[data-way266=xgActivities] #xgActivities[open]:not(.xa-hall) .xa-article{--reserve:calc(var(--way-h) + 9px);margin-top:var(--reserve);max-height:calc(100% - var(--reserve))}
+}
+@media (max-width:1070px) and (orientation:landscape){
+ #xgActivities[open]{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ #xgActivities[open]:not(.xa-hall) nav{grid-column:1/-1}
+ #xgActivities[open]:not(.xa-hall) .xa-article{grid-row:1/3}
+ #xgActivities[open] nav button{font-size:clamp(11px,1.55vw,13px)}
+}
+@media (max-width:650px) and (orientation:landscape){
+ #xgActivities[open] nav,#xgActivities[open].xa-hall nav{display:flex;overflow-x:auto;scrollbar-width:thin;touch-action:pan-x;scroll-snap-type:x proximity}
+ #xgActivities[open] nav button{flex:1 0 54px;scroll-snap-align:start;touch-action:pan-x;font-size:11px}
 }
 @media (max-width:720px) and (orientation:portrait){
  body[data-way266=gallery] #northGallery238,body[data-way266=xgActivities] #xgActivities[open]{padding-top:var(--way-room)!important}
@@ -1457,6 +1470,33 @@ body[data-way266=xgActivities] #xgActivities .xa-zoom .xa-close{top:var(--way-ro
 }
 
 #story20Panel #returnHere266{pointer-events:auto;position:relative;z-index:1;margin:4px 5px 2px 0;background:#fff7e8;color:#214e3d;border:1px solid #b8ab8b;border-radius:18px;cursor:pointer}
+
+/* Reserve the left corner for the location on short landscape phones. */
+@media (max-width:630px) and (orientation:landscape){
+ body[data-way266] #shell19 #place19{top:var(--way-y)!important;max-width:max(66px,calc(100vw - 400px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important}
+}
+@media (max-width:630px) and (orientation:portrait){
+ body[data-way266].shell19Active #story20Panel{top:calc(var(--way-room) + 55px)!important}
+}
+@media (max-width:490px) and (orientation:landscape){
+ body[data-way266] #shell19 #place19{display:none!important}
+}
+@media (max-height:425px) and (orientation:landscape){
+ body[data-way266].shell19Active #story20Panel{max-width:clamp(172px,30vw,222px);top:var(--way-room);padding:6px 8px 5px}
+ body[data-way266].shell19Active #story20Panel #story20Skip{display:inline-flex;vertical-align:middle;align-items:center;min-height:32px;padding:3px;margin:4px 0 0}
+ body[data-way266].shell19Active #story20Panel #explore203Open{vertical-align:middle}
+}
+@media (max-height:355px) and (orientation:landscape){
+ body[data-way266].shell19Active #story20Panel .lt235,body[data-way266] #shell19 #locTitle19{display:none!important}
+ body[data-way266].shell19Active #story20Panel{max-height:calc(100dvh - var(--way-room) - 98px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y}
+ body[data-way266] #shell19 #local19{bottom:max(9px,env(safe-area-inset-bottom));max-width:min(32vw,210px)}
+}
+
+/* A long exhibit caption can scroll without pushing the experiment out of reach. */
+@media (orientation:landscape) and (max-height:455px),(orientation:portrait) and (max-height:760px){
+ #xgActivities[open] .xa-article{scroll-padding-bottom:50px}
+ #xgActivities[open] .xa-article .xa-try{position:sticky;bottom:0;z-index:1;box-shadow:0 9px 0 2px #faf3e4,0 -5px 9px 1px #faf3e4aa}
+}
 #board16 [hidden]#xgCupEntry,#board16[data-mode=start] #xgCupEntry{display:none}
 #board16 .xgDock #xgCupEntry{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:40px;background:transparent;padding:0;margin:0;border:0;letter-spacing:0;white-space:nowrap;width:auto;min-width:0;color:var(--brass);cursor:pointer;font:400 13px/1.4 "Microsoft YaHei",system-ui,sans-serif}
 #board16:not([data-mode=start]) .xgDock{container-type:inline-size;container-name:xcFoot}
@@ -6175,7 +6215,7 @@ function setup(){if(el)return;const board=$('#board16'),host=board?.querySelecto
 let renderToken=0;
 function board(kind){setup();if(!el)return;if(open)close();el.openButton.hidden=kind==='start'||!started;if(kind!=='start'&&started)boardTrail235(snapshot());}
 window.postcard205={start,arrive,sample,board,mark,history,proof,close,recordGymMoment,captureNow:captureActual253,chosenMemories:selected253,carry:id=>{if(started&&themes[id]){mode=id;window.lightTrail235?.carry?.(id);return true}return false}};
-})();</script><script type="module" src="./assets/scene-05.js?r=c904dd3ec10e"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
+})();</script><script type="module" src="./assets/scene-05.js?r=3b569f4cc1b5"></script><script>/* The neutral interruption state never reuses a scene photograph or a production reference. Native modal top layer keeps all live flight HUD behind it; existing slow-load/GPU recovery keeps its own state. */
 (()=>{const panel=document.getElementById("still"),retry=document.getElementById("retry");let legacy=false,previous=null,blocked=new Set();function visibleFrame(){try{return !window.frameElement||getComputedStyle(window.frameElement).opacity!=="0"}catch{return true}}function protect(){for(const e of document.body.children){if(e===panel||["SCRIPT","STYLE","LINK","TEMPLATE"].includes(e.tagName)||e.inert)continue;e.inert=true;blocked.add(e)}}function sync(){if(!panel.hidden){if(!visibleFrame())return;if(panel.open||legacy)return;previous=document.activeElement;try{panel.showModal();return}catch{}legacy=true;document.body.classList.add("xgNoDialog");protect();retry.focus();return}if(panel.open){panel.close();return}if(legacy){legacy=false;document.body.classList.remove("xgNoDialog");for(const e of blocked)e.inert=false;blocked.clear();if(previous?.isConnected)previous.focus({preventScroll:true});previous=null}}for(const phase of ["keydown","keyup"]){window.addEventListener(phase,e=>{if(!panel.hidden&&(panel.open||legacy)&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation()}},true)}panel.addEventListener("cancel",e=>e.preventDefault());panel.addEventListener("close",()=>{if(!panel.hidden)sync()});new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["hidden"]});new MutationObserver(()=>{if(legacy)protect()}).observe(document.body,{childList:true});})();
 function fallback(){document.getElementById('still').hidden=false;document.getElementById('retry').hidden=false;for(let n of ['dock','head','pin','compass','stationPin','transitAction'])document.getElementById(n).style.display='none'}document.getElementById('retry').onclick=async e=>{const b=e.currentTarget;if(window.xgStartupError==='required-script'){b.disabled=true;document.getElementById('stillDetail').textContent='正在重新获取校园素材…';const ok=await window.xgRetryStartupAssets();b.disabled=false;if(!ok){window.xgShowRequiredFailure();return}}location.reload()};window.xgShowRequiredFailure();// A stalled initial download may finish after the advisory timeout. Undo only
 // the fallback this timer displayed; a failed or still-lost renderer keeps it.

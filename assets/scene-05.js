@@ -800,7 +800,12 @@ if(pts.size===2){let [a,b]=[...pts.values()],len=Math.hypot(a.x-b.x,a.y-b.y),m=[
 
 function endPtr(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(e.type==='pointerup'&&!sessionMoved&&pts.size===0)geometryTap(e);if(pts.size<2){mid=null;pinch=0}if(!pts.size)press=null}cvs.addEventListener('pointerup',endPtr);cvs.addEventListener('pointercancel',endPtr);cvs.addEventListener('wheel',e=>{e.preventDefault();if(!hist&&!flight&&!atPanel&&!stickOn&&!transit&&!epsOpen&&!optic.active())zoom(Math.exp(clamp(-1,e.deltaY*.0013,1)))},{passive:false});
 addEventListener('keydown',e=>{if(window.xgActivities?.active?.()||e.defaultPrevented||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=combobox]'))return;if(window.paper18Active?.()||menuUp||stickOn||transit||epsOpen||optic.active())return;if(hist){if(e.key==='Escape')histClose();return}if(e.key==='Escape'){if(atPanel)el('close').click();else if(flight)stopFlight();else if(state>0)el('back').click();return}if(atPanel||flight)return;let m={'ArrowLeft':[16,0],'ArrowRight':[-16,0],'ArrowUp':[0,-13],'ArrowDown':[0,13]};if(m[e.key]){e.preventDefault();tilt(...m[e.key])}else if(e.key==='+'||e.key==='=')zoom(.88);else if(e.key==='-')zoom(1.14);else if(e.key==='Home'){e.preventDefault();el('home').click()}});
-let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud202=true;refreshStation();el('pin').hidden=true}return}flightHud202=false;refreshStation();const pin=pins[state];el('pin').hidden=state===1||!pin||!!flight||atPanel||tagMotion202||stickOn;let head=Math.atan2(C.position.x-target.x,C.position.z-target.z);el('needle').style.transform='rotate('+(-head)+'rad)';if(el('pin').hidden)return;if([0,3,5].includes(state)&&occludedTag202('guided-pin-'+state,pin)){el('pin').hidden=true;return}let proj=pin.clone().project(C);if(proj.z<0||proj.z>1||Math.abs(proj.x)>.92||Math.abs(proj.y)>.89){el('pin').hidden=true;return}let xx=(proj.x*.5+.5)*innerWidth,yy=(-proj.y*.5+.5)*innerHeight;const doc=el('dock').getBoundingClientRect();if(yy>doc.top+8&&xx>doc.left-18&&xx<doc.right+18){el('pin').hidden=true;return}el('pin').style.left=xx+'px';el('pin').style.top=(yy-3)+'px'}
+let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud202=true;refreshStation();el('pin').hidden=true}return}flightHud202=false;refreshStation();const pin=pins[state];el('pin').hidden=state===1||!pin||!!flight||atPanel||tagMotion202||stickOn;let head=Math.atan2(C.position.x-target.x,C.position.z-target.z);el('needle').style.transform='rotate('+(-head)+'rad)';if(el('pin').hidden)return;if([0,3,5].includes(state)&&occludedTag202('guided-pin-'+state,pin)){el('pin').hidden=true;return}let proj=pin.clone().project(C);if(proj.z<0||proj.z>1||Math.abs(proj.x)>.92||Math.abs(proj.y)>.89){el('pin').hidden=true;return}let xx=(proj.x*.5+.5)*innerWidth,yy=(-proj.y*.5+.5)*innerHeight;const doc=el('dock').getBoundingClientRect();if(yy>doc.top+8&&xx>doc.left-18&&xx<doc.right+18){el('pin').hidden=true;return}const guide=el('story20Panel'),pinLabel=el('pin');
+ if(guide&&!guide.hidden&&innerWidth<=980&&el('action19')?.offsetWidth){
+    const g=guide.getBoundingClientRect(),hw=pinLabel.offsetWidth*.5+4;
+    if(g.width&&xx-hw<g.right&&xx+hw>g.left&&yy-24<g.bottom&&yy+24>g.top){pinLabel.hidden=true;return}
+ }
+ pinLabel.style.left=xx+'px';pinLabel.style.top=(yy-3)+'px'}
 // A driver/OS stall must not turn into a skipped piece of spatial animation on resume.
  // Follow normal real time at 60/30/24fps. For a single delayed frame accept at most 50ms
  // of camera travel; the endpoint and safety-tested path are unchanged.
@@ -11801,6 +11806,19 @@ window.way266=(()=>{
    if(t>=nextFrame){nextFrame=t+(held?54:118);if(held)advance();refresh()}
    requestAnimationFrame(spin)
  }
+ // Keep the navigation in the same top layer as each panel before it paints.
+ // The regular camera tick can be more than a hundred milliseconds away.
+ const dialogChange=new MutationObserver(list=>{
+    if(list.some(m=>m.target.tagName==='DIALOG'))refresh()
+ });
+ dialogChange.observe(B,{subtree:true,attributes:true,attributeFilter:['open']});
+ const panelChange=new MutationObserver(list=>{
+    if(list.some(m=>m.target!==B||m.oldValue!==B.className))refresh()
+ });
+ for(const n of all('#v15nb,#history23,#lib18,#archive15,#hallDoc16,#v14-epi,#northGallery238,#sources')){
+    panelChange.observe(n,{attributes:true,attributeFilter:['hidden']})
+ }
+ panelChange.observe(B,{attributes:true,attributeOldValue:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>{if(held&&!document.hidden)held.t=now()});
  D.addEventListener('pointerdown',e=>{if(!banner.hidden&&!dock.contains(e.target))banner.hidden=true},true);
  for(const name of ['pointerdown','touchstart','click','wheel'])dock.addEventListener(name,e=>e.stopPropagation());
