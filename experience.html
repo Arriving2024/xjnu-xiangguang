@@ -1155,6 +1155,32 @@ body.north-gallery238-open > :not(#view):not(#northGallery238):not(#wayDock266):
  #xgActivities .xa-article .xa-text{font-size:12px}
  #xgActivities .xa-links{margin-top:0}#xgActivities nav button{padding-block:4px}
 }
+/* The line belongs to the drawing, with the route buttons below it. */
+#board16[data-mode=start] .board-begin .board-prompt{
+ display:flex;gap:.65em;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
+ margin:5px 0 0;font-size:clamp(14px,1.4vw,17px);line-height:1.55;letter-spacing:.03em;color:#fff2ce;
+ font-family:inherit;white-space:nowrap;user-select:none;-webkit-user-select:none
+}
+#board16[data-mode=start] .board-prompt strong{font-weight:650;color:#ffdf9e}
+#board16[data-mode=start] .board-prompt span{display:flex;align-items:center;gap:.65em;font-size:.92em;color:#eee9d5}
+#board16[data-mode=start] .board-prompt span:before{content:"";width:1.8em;height:1px;background:currentColor;opacity:.52}
+#board16[data-mode=start] .board-prompt svg{width:1.8em;height:1.3em;flex:none;color:#ffdf9e}
+#board16[data-mode=start] .board-prompt[data-stroke=drawing] strong{color:#e4eadb;font-weight:500}
+#board16[data-mode=start] .board-prompt[data-stroke=drawing] span{color:#ffdf9e;font-weight:650}
+#board16[data-mode=start] .board-canvas{cursor:crosshair;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:440px){
+ #board16[data-mode=start] .board-begin .board-prompt{font-size:clamp(13px,3.75vw,16px);gap:.4em;letter-spacing:0}
+ #board16[data-mode=start] .board-prompt span{gap:.4em}
+ #board16[data-mode=start] .board-prompt span:before{width:1em}
+}
+@media(max-width:364px){
+ #board16[data-mode=start] .board-prompt svg{display:none}
+ #board16[data-mode=start] .board-prompt span:before{width:.75em}
+}
+@media(max-width:315px){#board16[data-mode=start] .board-prompt span{display:none}}
+@media(orientation:landscape) and (max-height:500px){
+ #board16[data-mode=start] .board-begin .board-prompt{font-size:14px;margin:1px 0 0}
+}
 #northGallery238 header #music225[data-location=gallery]{position:static!important;inset:auto!important;margin-inline-start:auto!important;pointer-events:auto;flex:0 0 44px;align-self:flex-start;background:#f3eedc!important;color:#305444!important;border:1px solid #a79c80!important}
 #northGallery238 header [data-close]{flex:none}
 @media(max-width:450px){
@@ -3012,7 +3038,7 @@ setLow(!!opts.low);return {W,K,groups:{W,K},setLow,setCampus,source:'OSM actual 
 window.setBoardTitle203=function(h,parts){if(!h||!Array.isArray(parts)||!parts.length)return;h.classList.add("boardTitle203");h.setAttribute("aria-label",parts.join("，"));h.replaceChildren(...parts.map(t=>{const a=document.createElement("span");a.className="boardPhrase203";a.textContent=t;a.setAttribute("aria-hidden","true");return a}))};window.makeV16Blackboard=function({onStart,onResume,onReplay,aboutText,getCount}={}){
  if(document.getElementById('board16'))throw Error('V16 blackboard already exists');
  const root=document.createElement('section');root.id='board16';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','新师·向光');
- root.innerHTML=`<div class="board-sheet"><div id="boardTip267" hidden></div><div class="board-kicker">新师 · 向光　/　CAMPUS FIELDNOTES</div><h1 class="boardTitle203" aria-label="从一笔，出发"><span class="boardPhrase203" aria-hidden="true">从一笔</span><span class="boardPhrase203" aria-hidden="true">出发</span></h1><p class="board-deck">从启功先生题写的校名，到你想留下的那一笔。</p><p class="map-credit251" aria-label="地图数据来源"><span>底图 </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span aria-hidden="true"> · </span><a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a><span aria-hidden="true"> · </span><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></p><p class="xgCredit">含 AI 生成的画面与配乐</p><div class="board-begin"><canvas class="board-canvas" tabindex="0" role="button" aria-label="在黑板上画一笔开始，或按空格继续"></canvas><p class="board-prompt">在黑板上画一笔，或直接选择下方的路线。</p></div><div class="board-finish" hidden><p class="board-count"></p><p class="board-sub">这段路可以暂歇，也可以从头再走一遍。</p></div><div class="board-actions"><button data-action="start" type="button">开始漫游 →</button><button id="xgRelay" type="button" aria-label="一笔相传，约三分钟，自动导览四站">一笔相传 <span>· 约3分钟</span></button><button data-action="resume" type="button" hidden>继续现场</button><button data-action="replay" type="button" hidden>重看开场</button></div><div class="board-about xgDock">
+ root.innerHTML=`<div class="board-sheet"><div id="boardTip267" hidden></div><div class="board-kicker">新师 · 向光　/　CAMPUS FIELDNOTES</div><h1 class="boardTitle203" aria-label="从一笔，出发"><span class="boardPhrase203" aria-hidden="true">从一笔</span><span class="boardPhrase203" aria-hidden="true">出发</span></h1><p class="board-deck">从启功先生题写的校名，到你想留下的那一笔。</p><p class="map-credit251" aria-label="地图数据来源"><span>底图 </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span aria-hidden="true"> · </span><a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a><span aria-hidden="true"> · </span><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></p><p class="xgCredit">含 AI 生成的画面与配乐</p><div class="board-begin"><canvas class="board-canvas" tabindex="0" role="button" aria-label="在黑板上画一笔开始，或按空格继续"></canvas><p class="board-prompt" aria-live="polite" aria-atomic="true"><svg aria-hidden="true" viewBox="0 0 34 23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19 Q16 21 18 18 T12 15 Q3 15 10 12 L16 10"/><path d="m17 8 12-6 2.6 4.6-12 6Z" fill="#f9e5b5"/><path d="m17 8 2.6 4.6-4.5.05Z"/></svg><strong>在图上画一笔</strong><span>松手出发</span></p></div><div class="board-finish" hidden><p class="board-count"></p><p class="board-sub">这段路可以暂歇，也可以从头再走一遍。</p></div><div class="board-actions"><button data-action="start" type="button">开始漫游 →</button><button id="xgRelay" type="button" aria-label="一笔相传，约三分钟，自动导览四站">一笔相传 <span>· 约3分钟</span></button><button data-action="resume" type="button" hidden>继续现场</button><button data-action="replay" type="button" hidden>重看开场</button></div><div class="board-about xgDock">
  <details><summary>关于作品</summary>
 <section id="xgScoreChoice" aria-label="配乐设置"><div role="group" aria-label="选择配乐"><span>配乐</span><button type="button" data-score="live">随行配乐</button><button type="button" data-score="piano">原版钢琴</button></div><p role="status" id="xgScoreCaption"></p></section><div class="board-about-text"></div><p class="license-links251"><a href="./licenses/index.html" target="_blank" rel="noopener noreferrer">资料与许可 ↗</a>　<button type="button" data-xg-contact>联系创作团队</button></p></details>
  <nav aria-label="作品与交流">
@@ -3180,6 +3206,94 @@ window.setBoardTitle203=function(h,parts){if(!h||!Array.isArray(parts)||!parts.l
    }
  }
  let mode='start',opened=false,pen=false,penId=null,last=null,distance=0,started=false,oldFocus=null,width=0,height=0,ink=[];
+// Keep the demonstration on the illustration. It never creates pointer events or notebook entries.
+ const writingLine=begin.querySelector('.board-prompt'),actionWord=writingLine.querySelector('strong'),tailWord=writingLine.querySelector('span');
+ const calmInk=matchMedia('(prefers-reduced-motion: reduce)'),coarseInk=matchMedia('(pointer: coarse)');
+ let cueFrame=0,cueTime=0,cueProgress=0,cueAlpha=1,cueVisible=false,cueStart=0;
+ let cueInput=coarseInk.matches?'touch':'mouse',cueStep='invitation';
+ const chalkGesture=new Path2D('M 2 16 L 2 2.5 C 2 -1 -3 -1 -3 2.5 L -3 19 L -7.2 15.2 C -10.6 12.3 -13.7 16 -11.2 19.6 L -4.5 28.3 Q -2.2 32 2.6 32 L 10.8 32 Q 16.5 32 17.6 25 L 18.2 14.5 Q 18.2 10.9 14 11.7 Q 12.8 8.5 9.1 9.6 Q 7.2 6.4 2 8.2 Z M 8 9 L 8 14 M 13 11 L 13 16');
+ const mouseGesture=new Path2D('M 1 1 L 5 25 L 10.5 19 L 16.4 29 L 20.8 26.4 L 14.9 16.8 L 23.2 15 Z');
+ function wordsForInk(state='invitation'){
+   cueStep=state;
+   const touch=cueInput==='touch',stylus=cueInput==='pen';
+   const first=state==='retry'?(touch?'按住图面，划一下':stylus?'落笔后，划一下':'按住左键，拖一下'):state==='drawing'?'随手画，长短都好':touch?'用手指在图上画一笔':stylus?'用笔在图上画一笔':'按住鼠标，在图上画一笔';
+   const next=stylus?'提笔出发':'松手出发';
+   actionWord.textContent=first;tailWord.textContent=next;
+   canvas.setAttribute('aria-label',first+'，'+next+'。也可以按空格或回车键开始漫游');
+   writingLine.dataset.stroke=state;
+ }
+ function touchHintAs(e){
+   const type=e.pointerType;
+   if(pen||!type||type===cueInput||mode!=='start'||!opened||started)return;
+   cueInput=type;wordsForInk(cueStep);if(cueVisible&&width)paint();
+ }
+ function inkMediaChange(){
+   if(!opened||started||mode!=='start'||pen)return;
+   cueInput=coarseInk.matches?'touch':'mouse';
+   wordsForInk(cueStep);showCue(false)
+ }
+ function stopCue(){
+   if(cueFrame)cancelAnimationFrame(cueFrame);
+   cueFrame=0;cueVisible=false;
+ }
+ function showCue(demonstrate=true){
+   stopCue();
+   if(!opened||started||mode!=='start'||pen||!width||!height)return;
+   cueProgress=0;cueTime=0;cueAlpha=1;cueVisible=true;cueStart=performance.now();
+   paint();
+   if(!demonstrate||calmInk.matches||document.hidden||details.open||contact.open)return;
+   function demo(now){
+     cueFrame=0;
+     if(!cueVisible||!opened||started||mode!=='start'||pen)return;
+     if(document.hidden||calmInk.matches||details.open||contact.open){showCue(false);return}
+     const t=cueTime=Math.max(0,now-cueStart);
+     if(t>2520){showCue(false);return}
+     const u=Math.max(0,Math.min(1,(t-480)/1240));
+     cueProgress=u*u*(3-2*u);
+     cueAlpha=t<1900?1:Math.max(0,1-(t-1900)/420);
+     if(t>=2320){cueProgress=0;cueAlpha=Math.min(1,(t-2320)/200)}
+     paint();cueFrame=requestAnimationFrame(demo);
+   }
+   cueFrame=requestAnimationFrame(demo)
+ }
+ function drawCue(){
+   if(!cueVisible||pen||!opened||started||mode!=='start'||!width||!height)return;
+   const sx=width/700,sy=Math.min(sx,height/168),oy=(height-190*sy)*.54;
+   const t=cueProgress,rad=Math.max(.76,Math.min(1.12,width/580,height/144));
+   // The end of the little stroke meets the fold of the paper plane.
+   const at=k=>[sx*(226+k*(52+k*(97+29*k))),oy+sy*(116+k*(-178+k*(73+21*k)))];
+   const [x,y]=at(t),[a,b]=at(0);
+   ctx.save();ctx.globalAlpha=cueAlpha;
+   ctx.lineCap=ctx.lineJoin='round';
+   function circle(cx,cy,r,fill,outline,weight){
+     ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+     if(fill){ctx.fillStyle=fill;ctx.fill()}
+     if(outline){ctx.strokeStyle=outline;ctx.lineWidth=weight;ctx.stroke()}
+   }
+   circle(a,b,11.6*rad,'#214435ba','#ffe3a9',1.65*rad);
+   circle(a,b,4.1*rad,'#ffdf96');
+   if(cueTime<570&&cueTime>0&&!calmInk.matches){
+     const k=cueTime/570;circle(a,b,(12+12*k)*rad,null,'rgba(255,219,144,'+(.72*(1-k))+')',1.4)
+   }
+   if(t>0){
+     ctx.beginPath();ctx.moveTo(a,b);for(let i=1;i<=42;i++)ctx.lineTo(...at(t*i/42));
+     ctx.shadowColor='#f8dfa570';ctx.shadowBlur=3;ctx.lineWidth=Math.max(2,rad*3.1);ctx.strokeStyle='#fff3cd';ctx.stroke();ctx.shadowBlur=0;
+     circle(x,y,4.4*rad,'#fff0c2')
+   }
+   const cursor=cueInput==='mouse'?mouseGesture:chalkGesture;
+   ctx.translate(x+1.4*rad,Math.min(y+2.5*rad,height-33*rad-1));
+   ctx.scale(rad,rad);ctx.rotate(cueInput==='mouse' ? .04 : -.28);
+   ctx.fillStyle='#ffefcc';ctx.strokeStyle='#19392f';ctx.shadowColor='#09181280';ctx.shadowBlur=3;ctx.lineWidth=1.8;
+   ctx.fill(cursor);ctx.shadowBlur=0;ctx.stroke(cursor);ctx.restore();
+ }
+ for(const m of [coarseInk,calmInk])m.addEventListener?.('change',inkMediaChange);
+ canvas.addEventListener('pointerenter',touchHintAs);
+ canvas.addEventListener('contextmenu',e=>e.preventDefault());
+ function addInkPoint(ev){
+   const p=point(ev),d=Math.hypot((p[0]-last[0])*width,(p[1]-last[1])*height);
+   if(d<.12)return;
+   distance+=d;last=p;ink[ink.length-1].push(p)
+ }
  function resize(){if(pen)cancelStroke();let rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;width=rect.width;height=rect.height;let d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);ctx.setTransform(d,0,0,d,0,0);paint();}
 // A miniature chalk panorama. Cached between pointer samples so the first stroke stays direct.
  let chalkCache=null;
@@ -3298,7 +3412,7 @@ window.setBoardTitle203=function(h,parts){if(!h||!Array.isArray(parts)||!parts.l
    ctx.save();ctx.globalAlpha=pen?.45:1;ctx.drawImage(chalkCache,0,0,width,height);ctx.restore()
  }
  root.addEventListener('pointerdown',()=>{delete root.dataset.keyframe},true);
- function paint(){ctx.clearRect(0,0,width,height);ctx.lineCap='round';ctx.lineJoin='round';chalkDrawing();ctx.strokeStyle='rgba(249,241,218,.92)';ctx.lineWidth=3.2;ctx.shadowColor='rgba(248,239,215,.3)';ctx.shadowBlur=2;for(const stroke of ink){ctx.beginPath();stroke.forEach((p,i)=>i?ctx.lineTo(p[0]*width,p[1]*height):ctx.moveTo(p[0]*width,p[1]*height));ctx.stroke()}ctx.shadowBlur=0;}
+ function paint(){ctx.clearRect(0,0,width,height);ctx.lineCap='round';ctx.lineJoin='round';chalkDrawing();drawCue();ctx.strokeStyle='rgba(249,241,218,.92)';ctx.lineWidth=3.2;ctx.shadowColor='rgba(248,239,215,.3)';ctx.shadowBlur=2;for(const stroke of ink){ctx.beginPath();stroke.forEach((p,i)=>i?ctx.lineTo(p[0]*width,p[1]*height):ctx.moveTo(p[0]*width,p[1]*height));ctx.stroke()}ctx.shadowBlur=0;if(pen&&last){ctx.beginPath();ctx.arc(last[0]*width,last[1]*height,2.55,0,Math.PI*2);ctx.fillStyle='#fff4d8';ctx.fill()}}
  function point(ev){let r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))]}
  function go(cb){if(started)return;started=true;let veil=null;
  if(cb===onStart&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=canvas.getBoundingClientRect(),w=innerWidth,h=innerHeight,old=ink[ink.length-1]||[],off=document.createElement('canvas');off.width=w;off.height=h;off.setAttribute('aria-hidden','true');off.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147482005;pointer-events:none';document.body.append(off);
@@ -3306,16 +3420,26 @@ window.setBoardTitle203=function(h,parts){if(!h||!Array.isArray(parts)||!parts.l
  function layer(t){let u=Math.min(1,(t-start)/730),q=u*u*(3-2*u);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);let bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#29433a');bg.addColorStop(1,'#182d28');g.fillStyle=bg;g.fillRect(0,0,w,h);g.lineJoin=g.lineCap='round';g.beginPath();path.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.globalCompositeOperation='destination-out';g.lineWidth=2.4+max*q;g.stroke();if(u<1)requestAnimationFrame(layer);else off.remove()}layer(start);veil=off}
  close();if(typeof cb==='function')cb();}
 
- function cancelStroke(ev){if(!pen||(ev?.pointerId!=null&&ev.pointerId!==penId))return;pen=false;penId=null;last=null;distance=0;ink.pop();paint()}
+ function cancelStroke(ev){if(!pen||(ev?.pointerId!=null&&ev.pointerId!==penId))return;pen=false;penId=null;last=null;distance=0;ink.pop();wordsForInk();showCue(false)}
  document.addEventListener('pointerdown',ev=>{if(pen&&ev.pointerId!==penId)cancelStroke()},true);
  window.addEventListener('blur',()=>cancelStroke());document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelStroke()});
- canvas.addEventListener('pointerdown',ev=>{if(!opened||mode!=='start'||!ev.isPrimary||ev.button!==0||pen)return;pen=true;penId=ev.pointerId;distance=0;last=point(ev);ink.push([last]);try{canvas.setPointerCapture(ev.pointerId)}catch{};paint();});
- canvas.addEventListener('pointermove',ev=>{if(!pen||ev.pointerId!==penId)return;let p=point(ev);distance+=Math.hypot((p[0]-last[0])*width,(p[1]-last[1])*height);last=p;ink[ink.length-1].push(p);paint();});
- canvas.addEventListener('pointerup',ev=>{if(!pen||ev.pointerId!==penId)return;pen=false;penId=null;if(distance>7){window.xgScoreStroke?.(ev);window.pendingInk18=ink.at(-1).map(q=>[q[0],q[1]]);go(onStart)}else{ink.pop();paint()};});canvas.addEventListener('pointercancel',cancelStroke);canvas.addEventListener('lostpointercapture',cancelStroke);
+ canvas.addEventListener('pointerdown',ev=>{if(!opened||mode!=='start'||!ev.isPrimary||ev.button!==0||pen||started)return;touchHintAs(ev);stopCue();pen=true;penId=ev.pointerId;distance=0;wordsForInk('drawing');last=point(ev);ink.push([last]);try{canvas.setPointerCapture(ev.pointerId)}catch{};paint();});
+ canvas.addEventListener('pointermove',ev=>{if(!pen||ev.pointerId!==penId)return;addInkPoint(ev);paint();});
+ canvas.addEventListener('pointerup',ev=>{if(!pen||ev.pointerId!==penId)return;
+   addInkPoint(ev);pen=false;penId=null;
+   if(distance>7){
+     window.xgScoreStroke?.(ev);
+     window.pendingInk18=ink.at(-1).map(q=>[q[0],q[1]]);
+     canvas.dispatchEvent(new CustomEvent('firststroke',{detail:window.pendingInk18}));
+     go(onStart);
+   }else{ink.pop();last=null;wordsForInk('retry');showCue(true)}
+ });canvas.addEventListener('pointercancel',cancelStroke);canvas.addEventListener('lostpointercapture',cancelStroke);
  root.addEventListener('click',ev=>{let b=ev.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action;if(a==='start')go(onStart);if(a==='resume')go(onResume);if(a==='replay')go(onReplay);});
  function key(ev){if(cup.open){cupKey(ev);return}if(contact.open){handleContactKey(ev);return}if(window.chalkFinale222?.active()){if(ev.key==='Escape'||ev.key==='Tab'){ev.preventDefault();ev.stopImmediatePropagation();if(ev.key==='Escape')window.chalkFinale222.skip();else document.getElementById('chalkSkip222')?.focus({preventScroll:true})}return}if(!opened||window.paper18Active?.())return;if(ev.key==='Tab')root.dataset.keyframe='1';if(ev.key==='Escape'&&mode!=='start'){ev.preventDefault();go(onResume);return}if((ev.key===' '||ev.key==='Enter')&&ev.target===canvas){ev.preventDefault();window.xgScoreStroke?.(ev);go(onStart);return}if(ev.key==='Tab'){let a=[...root.querySelectorAll('button:not([hidden]):not([disabled]),canvas:not([hidden]),summary,a[href]')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],[inert]')&&getComputedStyle(x).visibility==='visible'&&(!x.closest('details:not([open])')||x.matches('summary')));if(!a.length)return;let i=a.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();a[a.length-1].focus()}else if(!ev.shiftKey&&(i<0||i===a.length-1)){ev.preventDefault();a[0].focus()}}}
- function open(m='start'){mode=['start','end','exit'].includes(m)?m:'start';if(!opened)oldFocus=document.activeElement;opened=true;started=false;pen=false;penId=null;ink=[];root.hidden=false;root.scrollTop=0;details.open=false;about.scrollTop=0;const first=mode==='start';root.dataset.mode=mode;cupEntry.hidden=first;details.hidden=false;begin.hidden=!first;finish.hidden=first;root.querySelector('[data-action=start]').hidden=!first;root.querySelector('#xgRelay').hidden=!first;root.querySelector('[data-action=resume]').hidden=first;root.querySelector('[data-action=replay]').hidden=first;window.setBoardTitle203(title,first?['从一笔','出发']:mode==='end'?['这一笔','仍在延续']:['在这里','稍作停留']);deck.textContent=first?'从启功先生题写的校名，到你想留下的那一笔。':mode==='end'?'这一趟漫游，你想把哪一刻寄给谁？':'把喜欢的一刻寄出去，也可以回来接着逛。';let n=typeof getCount==='function'?getCount():0;if(Array.isArray(n))n=n.length;if(!Number.isFinite(Number(n)))n=0;count.textContent='已收集 '+Math.max(0,Math.floor(Number(n)))+' 枚印记';document.addEventListener('keydown',key,true);window.addEventListener('resize',resize);requestAnimationFrame(()=>{if(!opened)return;if(first){resize();canvas.focus({preventScroll:true})}else root.querySelector('[data-action=resume]').focus({preventScroll:true})});}
- function close(){if(!opened)return;closeCup();closeContact();cancelStroke();opened=false;root.hidden=true;document.removeEventListener('keydown',key,true);window.removeEventListener('resize',resize);if(oldFocus?.isConnected)try{oldFocus.focus({preventScroll:true})}catch{}}
+ function open(m='start'){mode=['start','end','exit'].includes(m)?m:'start';if(!opened)oldFocus=document.activeElement;opened=true;started=false;pen=false;penId=null;ink=[];root.hidden=false;root.scrollTop=0;details.open=false;about.scrollTop=0;const first=mode==='start';root.dataset.mode=mode;stopCue();
+ if(first){window.pendingInk18=null;cueInput=coarseInk.matches?'touch':'mouse';wordsForInk()}
+ cupEntry.hidden=first;details.hidden=false;begin.hidden=!first;finish.hidden=first;root.querySelector('[data-action=start]').hidden=!first;root.querySelector('#xgRelay').hidden=!first;root.querySelector('[data-action=resume]').hidden=first;root.querySelector('[data-action=replay]').hidden=first;window.setBoardTitle203(title,first?['从一笔','出发']:mode==='end'?['这一笔','仍在延续']:['在这里','稍作停留']);deck.textContent=first?'从启功先生题写的校名，到你想留下的那一笔。':mode==='end'?'这一趟漫游，你想把哪一刻寄给谁？':'把喜欢的一刻寄出去，也可以回来接着逛。';let n=typeof getCount==='function'?getCount():0;if(Array.isArray(n))n=n.length;if(!Number.isFinite(Number(n)))n=0;count.textContent='已收集 '+Math.max(0,Math.floor(Number(n)))+' 枚印记';document.addEventListener('keydown',key,true);window.addEventListener('resize',resize);requestAnimationFrame(()=>{if(!opened)return;if(first&&mode==='start'){resize();canvas.focus({preventScroll:true});showCue()}else root.querySelector('[data-action=resume]').focus({preventScroll:true})});}
+ function close(){if(!opened)return;closeCup();closeContact();cancelStroke();stopCue();opened=false;root.hidden=true;document.removeEventListener('keydown',key,true);window.removeEventListener('resize',resize);if(oldFocus?.isConnected)try{oldFocus.focus({preventScroll:true})}catch{}}
  return {open,close,isOpen:()=>opened,element:root};
 };})();
 </script><script>/* Continuous, conservative V16 guided cameras. Path controls never overshoot by more
@@ -4160,11 +4284,11 @@ window.makeV18Notebook=function(opts={}){
  function put(k,record){k=aliases[k]||k;if(!STATIONS.some(s=>s[0]===k))return false;const t=clean(record);if(!t)return false;d.records[k]=t;save();if(mode==='summary')summary();return true}
  function captureStroke(points){let s=stroke(points);if(!s.length)return false;d.strokes=[...d.strokes.slice(-9),s];save();if(mode==='summary')summary();return true}
  function setStrokes(a){if(!Array.isArray(a))return false;d.strokes=a.slice(-10).map(stroke).filter(a=>a.length);save();if(mode==='summary')summary();return true}
- function bindBlackboard(canvas){if(!canvas)return ()=>{};let path=null,pid=null;
- const down=e=>{if(e.button!==0||!e.isPrimary)return;pid=e.pointerId;path=[box(canvas,e)]};
- const move=e=>{if(e.pointerId===pid&&path)path.push(box(canvas,e))};const up=e=>{if(e.pointerId===pid&&path){path.push(box(canvas,e));const s=path;path=null;pid=null;captureStroke(s)}};
- const cancel=e=>{if(e.pointerId===pid){path=null;pid=null}};const events=[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',cancel]];
- for(const [type,f] of events)canvas.addEventListener(type,f,true);return ()=>{for(const [type,f] of events)canvas.removeEventListener(type,f,true)};
+ function bindBlackboard(canvas){
+   if(!canvas)return ()=>{};
+   const accept=e=>captureStroke(e.detail);
+   canvas.addEventListener('firststroke',accept);
+   return ()=>canvas.removeEventListener('firststroke',accept);
  }
  function open(m){if(!mode)savedFocus=document.activeElement;mode=m;root.dataset.mode=m;root.hidden=false;root.inert=false;if(!root.open){try{root.showModal()}catch{root.setAttribute('open','')}}
  root.scrollTop=0;requestAnimationFrame(()=>{if(mode===m)q('#paper18title')?.focus({preventScroll:true})});}
