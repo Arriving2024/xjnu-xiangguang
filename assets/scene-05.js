@@ -4710,7 +4710,8 @@ function localSafety19(id,k){
   if((id==='wq_library_archive'||(!k&&window.__guidePlan202&&C.position.distanceTo(room.outside)<28))&&box===wBlock.at(-2))continue;
   retained.push(box)
  }
- const bounds={...B,blockers:mapped};return{bounds,boxes:retained,safe:ap19.safety(bounds,retained)}
+ const outer=B.airRoute268&&(stick?.active||stick?.suspended||!B.contains(C.position,1.52));
+ const bounds={...B,polygon:outer?B.airRoute268:B.polygon,blockers:mapped};return{bounds,boxes:retained,safe:ap19.safety(bounds,retained)}
 }
 let fixLast19=null,fixToast19=null,fixTimer19=null;
 function noticeFix19(msg){el('sr').textContent=msg;window.routeNotice191?.(msg);}
@@ -6184,9 +6185,116 @@ window.graduationEndProof203=()=>({...GRAD_END203,ink:graduationInk203().length}
 
 /* Opt-in, global realtime illustration finish. Native camera and scene geometry remain intact. */
 const quality209={mode:'smooth',target:null,rendered:0,sceneFrames:0,opticalFrames:0,scissorFrames:0,elapsed:0,meanMs:0,maxMs:0,lastFrame:null,slow:0,guard:0,reason:null,shadowTile:0,lastScene:null,shadowCenter:null,lastRatio:null,base:null};
-const quality209PixelBudget=6_000_000,quality209GL=R.getContext(),quality209Raw=R.render.bind(R);
-const normalRatio209=()=>window.v15Quality==='low'?.72:Math.min(devicePixelRatio||1,mini?1.20:1.52);
-function ultraRatio209(){let w=Math.max(1,innerWidth),h=Math.max(1,innerHeight),cap=Math.min(R.capabilities.maxRenderbufferSize||R.capabilities.maxTextureSize,R.capabilities.maxTextureSize);return Math.max(.8,Math.min(Math.max(devicePixelRatio||1,1.75),2.15,Math.sqrt(quality209PixelBudget/(w*h)),cap/Math.max(w,h)))}
+// Display preference and render path are separate. Automatic mode may run the
+// same effects at several resolutions or temporarily use the light renderer.
+const framePlan269=(()=>{
+ let prefs='ultra',tier=3,slowAt=-Infinity,epoch=0,blockedUntil=0,queued=false;
+ let sample=[],prior=null,fast=0,last=null,changes=0,why='startup',ceiling=4,latch=false;
+ const ctx=R.getContext(),limit=Math.min(R.capabilities.maxTextureSize,ctx.getParameter(ctx.MAX_RENDERBUFFER_SIZE)||4096);
+ const pixels=[1150000,1650000,3300000,6000000,8000000];
+ const boost=()=>limit>=4096&&(R.capabilities.maxSamples||0)>=2&&!matchMedia('(update: slow)').matches;
+ const selection=()=>prefs==='auto'?'auto':quality209.mode;
+ function ratio(){
+   const screen=Math.max(1,innerWidth)*Math.max(1,innerHeight),ratio=devicePixelRatio||1;
+   const px=[.94,1.18,1.55,Math.max(1.75,Math.min(ratio,2.15)),Math.max(2.08,Math.min(ratio*1.16,2.6))][tier];
+   return Math.min(px,Math.sqrt(pixels[tier]/screen),limit/Math.max(1,innerWidth,innerHeight))
+ }
+ function shadow(){return Math.min(limit,tier<=1?2048:tier===2?3072:4096)}
+ function hold(reason,duration=0){
+   prior=null;sample.length=0;queued=false;fast=0;epoch++;why=reason;blockedUntil=performance.now()+duration
+ }
+ function busy(){
+   return document.hidden||window.boardHold16||menuUp||window.warmVis202||nb15?.isOpen||window.capturePreview215Open?.()||
+      window.flightOnboarding222Open?.()||cap215Live(window.flightCapture215?.getState?.())||quality209GL.isContextLost()
+ }
+ function setLevel(n,manual){
+   let next=Math.max(0,Math.min(n,ceiling));
+   if(!manual&&next===tier)return true;
+   const previous=tier;let ok=true;
+   tier=next;
+   try{
+     if(next===0){
+       if(quality209.mode==='ultra')disable209();
+       const r=normalRatio209();if(Math.abs(r-R.getPixelRatio())>.002)resizeRatio209(r)
+     }else if(quality209.mode!=='ultra'){
+       ok=enable209();
+       if(!ok){tier=0;ceiling=0;latch=true}
+     }else{
+       const q=shadow();
+       if(q!==quality209.shadowTile){quality209.shadowTile=q;shadowTile209(q);quality209.shadowCenter=null;R.shadowMap.needsUpdate=true}
+       const r=ratio();if(Math.abs(R.getPixelRatio()-r)>.002)resizeRatio209(r)
+     }
+   }catch{
+     tier=0;ceiling=0;latch=true;ok=false;
+     try{disable209('设备暂不支持高精度画面，已启用流畅画质。')}catch{quality209.mode='smooth'}
+   }
+   if(!manual&&tier!==previous)changes++;
+   dirty=true;hold(manual?'selected':tier>previous?'raise':'lower',manual?1100:1850);
+   return ok
+ }
+ function choose(mode){
+   if(!['ultra','smooth','auto'].includes(mode))return false;
+   const before=prefs;prefs=mode;ceiling=boost()?4:3;latch=false;last=null;changes=0;slowAt=-Infinity;
+   const ok=setLevel(mode==='smooth'?0:3,true);
+   if(mode==='smooth')quality209.reason=null;
+   if(!ok&&mode!=='auto'){prefs=before==='auto'?'auto':'smooth';return false}
+   return true
+ }
+ function propose(n){
+   if(queued||n===tier)return;queued=true;const token=epoch;
+   requestAnimationFrame(()=>{
+     if(token!==epoch)return;queued=false;
+     if(busy()||R.getRenderTarget()||R.getScissorTest()){hold('hold',650);return}
+     if(n<tier){slowAt=performance.now();if(tier===4)ceiling=3}
+     setLevel(n,false)
+   })
+ }
+ function metrics269(values){
+   const sorted=values.slice().sort((a,b)=>a-b),n=sorted.length;
+   const p85=sorted[Math.floor(.85*(n-1))],mid=sorted[n>>1];
+   const mean=sorted.reduce((a,b)=>a+b,0)/n;
+   return {n,mean,p85,mid,slow:mid>32||mean>35&&p85>41,fast:mean<20.4&&p85<25.1}
+ }
+ function review(now){
+   const m=last=metrics269(sample);sample=[];why='stable';
+   const min=prefs==='auto'?0:3;
+   if(m.slow&&tier>min){fast=0;propose(Math.max(min,m.mid>61&&tier<4?tier-2:tier-1));return}
+   if(tier>=ceiling||!m.fast||now-slowAt<14500){fast=0;return}
+   const clear=tier<3||m.mean<18.1&&m.p85<21.1;
+   fast=clear?fast+1:0;
+   if(fast>=2)propose(Math.min(tier+1,ceiling))
+ }
+ // Only the real moving view contributes. A still reading page, a slow network,
+ // a capture pass and a hidden tab must not bias the next choice.
+ function observe(world,lens){
+   if(!quality222.initialized||prefs==='smooth'||latch||world!==scene||!lens?.isPerspectiveCamera||R.getRenderTarget()||R.getScissorTest())return;
+   if(quality209.mode==='smooth'&&tier>0){tier=0;latch=true;hold('compatibility');return}
+   const now=performance.now();
+   if(now<blockedUntil||queued)return;
+   if(busy()){if(prior||sample.length)hold('inactive');return}
+   const p=lens.position,q=lens.quaternion;
+   if(!prior||prior.camera!==lens){prior={t:now,camera:lens,p:p.clone(),q:q.clone(),f:lens.fov};sample.length=0;return}
+   const dt=now-prior.t;if(dt<2)return;
+   const moving=p.distanceToSquared(prior.p)>1e-7||1-Math.abs(q.dot(prior.q))>1e-9||Math.abs(lens.fov-prior.f)>.0001;
+   prior.t=now;prior.p.copy(p);prior.q.copy(q);prior.f=lens.fov;
+   if(dt>320||!moving){
+     if(dt>320){sample.length=0;fast=0;why='idle'}
+     return
+   }
+   if(!sample.length)sample.first=now-dt;
+   sample.push(dt);
+   if(sample.length>=14&&(now-sample.first>=2420||sample.length>=780))review(now)
+ }
+ const stats=()=>({preference:prefs,selected:selection(),tier,backend:quality209.mode,cap:pixels[tier],shadow:quality209.shadowTile,changes,why,frames:sample.length,summary:last&&{...last},hint:ctx.getContextAttributes?.()?.powerPreference||'default'});
+ document.addEventListener('visibilitychange',()=>hold('visibility',1100));
+ addEventListener('resize',()=>hold('size',850));
+ cvs.addEventListener('webglcontextlost',()=>{latch=true;tier=0;hold('context')});
+ return {choice:selection,choose,hold,observe,ratio,shadow,proof:stats,light:()=>prefs==='auto'&&tier===0}
+})();
+window.autoQuality269={choice:framePlan269.choice,proof:framePlan269.proof};
+const quality209PixelBudget=8_000_000,quality209GL=R.getContext(),quality209Raw=R.render.bind(R);
+const normalRatio209=()=>framePlan269.light()?framePlan269.ratio():window.v15Quality==='low'?.72:Math.min(devicePixelRatio||1,mini?1.20:1.52,Math.sqrt(3600000/Math.max(1,innerWidth*innerHeight)));
+function ultraRatio209(){return framePlan269.ratio()}
 window.qualityRatio209=()=>quality209.mode==='ultra'?ultraRatio209():normalRatio209();
 const post209=new T.Scene(),postCamera209=new T.OrthographicCamera(-1,1,1,-1,0,2);postCamera209.position.z=1;
 const u209={colorMap:{value:null},depthMap:{value:null},resolution:{value:new T.Vector2(1,1)},cameraNear:{value:.13},cameraFar:{value:6200},projectionY:{value:1.7},worldKind:{value:1.0}};
@@ -6274,7 +6382,7 @@ function enable209(){
  if(quality209.mode==='ultra')return true;
  if(quality209GL.isContextLost()||!R.extensions.has('EXT_color_buffer_float')){quality209.reason='当前设备不支持高精度颜色缓存，保留流畅画质。';return false}
  quality209.base=saveShadow209();quality209.mode='ultra';quality209.reason=null;quality209.guard=0;quality209.slow=0;quality209.lastFrame=null;quality209.shadowCenter=null;quality209.rendered=quality209.sceneFrames=quality209.opticalFrames=quality209.scissorFrames=0;quality209.meanMs=quality209.maxMs=0;quality209.elapsed=0;
- window.v15Quality='auto';quality15.textContent='画质：极致';quality15.setAttribute('aria-pressed','false');quality209.shadowTile=Math.min(R.capabilities.maxTextureSize>=4096?4096:2048,R.capabilities.maxTextureSize);shadowTile209(quality209.shadowTile);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;resizeRatio209(ultraRatio209());frame17();dirty=true;return true
+ window.v15Quality='auto';quality15.textContent='画质：极致';quality15.setAttribute('aria-pressed','false');quality209.shadowTile=framePlan269.shadow();shadowTile209(quality209.shadowTile);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;resizeRatio209(ultraRatio209());frame17();dirty=true;return true
 }
 function qualityState209(){const t=quality209.target;return{mode:quality209.mode,reason:quality209.reason,dpr:R.getPixelRatio(),size:t?[t.width,t.height]:null,msaa:t?.samples||0,linearFloat:quality209.mode==='ultra',depthAO:quality209.mode==='ultra',shadowMap:[sun.shadow.mapSize.x,sun.shadow.mapSize.y],shadowExtent:quality209.shadowExtent||null,rendered:quality209.rendered,sceneFrames:quality209.sceneFrames,opticalFrames:quality209.opticalFrames,scissorFrames:quality209.scissorFrames,meanMs:quality209.meanMs,maxMs:quality209.maxMs,device:R.capabilities.maxTextureSize,lastScene:quality209.lastScene,legacy:window.v15Quality};}
 window.visualQuality209={set:mode=>mode==='ultra'?enable209():mode==='smooth'?disable209():false,getState:qualityState209};
@@ -6298,6 +6406,8 @@ R.render=function(sceneArg,cameraArg){
  }catch(e){R.info.autoReset=oldReset;try{R.setRenderTarget(oldTarget);R.setViewport(oldViewport);R.setScissor(oldScissor);R.setScissorTest(oldScissorTest)}catch{}disable209('极致画质遇到设备限制，已返回流畅。');return quality209Raw(sceneArg,cameraArg)}
 };
 /* V22.6 — depth precision for high outdoor campus views, independent of quality. */
+const measured269=R.render.bind(R);
+R.render=function(world,lens){const value=measured269(world,lens);framePlan269.observe(world,lens);return value};
 const depth226={applied:0,normal:0,last:null,minAltitude:65,maxNear:5.2};
 const depth226Raw=R.render.bind(R);
 R.render=function(sceneArg,cameraArg){
@@ -6318,23 +6428,23 @@ R.render=function(sceneArg,cameraArg){
 };
 window.depthPrecision226Proof=()=>({...depth226,last:depth226.last?{...depth226.last}:null,nominalNear:C.near});
 
-/* Explicit quality choice, renderer-backed advisory. No automatic speed-based downshift. */
+/* Quality preference. Manual presets stay selected during low-frame-rate guidance. */
 const quality222KEY='xjnu.xiangguang/quality/v22.2';
 const quality222={initialized:false,requested:null,saved:null,hint:null,shown:false,visible:false,timer:0,readyAt:Infinity,last:null,frames:[],summary:{n:0,ms:0,slowFraction:0,mean:0},reason:'idle'};
-try{let x=localStorage.getItem(quality222KEY);quality222.saved=x==='ultra'||x==='smooth'?x:null;quality222.shown=sessionStorage.getItem(quality222KEY+'/hint')==='yes'}catch{}
+try{let x=localStorage.getItem(quality222KEY);quality222.saved=['ultra','auto','smooth'].includes(x)?x:null;quality222.shown=sessionStorage.getItem(quality222KEY+'/hint')==='yes'}catch{}
 const quality222Read=()=>quality209.mode;
 function quality222Reset(reason='idle'){quality222.last=null;quality222.frames.length=0;quality222.summary={n:0,ms:0,slowFraction:0,mean:0};quality222.reason=reason}
 function quality222Hide(){if(quality222.hint)quality222.hint.hidden=true;quality222.visible=false;clearTimeout(quality222.timer);document.getElementById('menu19')?.classList.remove('quality222-cue')}
 function quality222Init(){
  if(quality222.initialized)return quality222Read();quality222.initialized=true;quality222.requested=quality222.saved||'ultra';quality222.readyAt=performance.now()+1500;quality222Reset('startup');
- try{if(quality222.requested==='ultra')enable209();else disable209()}catch(e){if(quality209.mode==='ultra')try{disable209('当前设备暂不支持极致画质，已保留流畅。')}catch{quality209.mode='smooth'};if(!quality209.reason)quality209.reason='当前设备暂不支持极致画质，已保留流畅。'}
+ try{framePlan269.choose(quality222.requested)}catch(e){if(quality209.mode==='ultra')try{disable209('当前设备暂不支持极致画质，已保留流畅。')}catch{quality209.mode='smooth'};if(!quality209.reason)quality209.reason='当前设备暂不支持极致画质，已保留流畅。'}
  return quality222Read()
 }
 window.chooseQuality222=function(mode){
- if(mode!=='ultra'&&mode!=='smooth')return false;
+ if(mode!=='ultra'&&mode!=='smooth'&&mode!=='auto')return false;
  quality222Hide();quality222Reset('manual');quality222.readyAt=performance.now()+1300;
- let ok=false;try{ok=window.visualQuality209.set(mode)}catch(e){return false}
- if(ok&&quality222Read()===mode){quality222.initialized=true;quality222.saved=mode;quality222.requested=mode;if(mode==='smooth')quality209.reason=null;try{localStorage.setItem(quality222KEY,mode)}catch{}}
+ let ok=false;try{ok=framePlan269.choose(mode)}catch(e){return false}
+ if(ok&&framePlan269.choice()===mode){quality222.initialized=true;quality222.saved=mode;quality222.requested=mode;if(mode==='smooth')quality209.reason=null;try{localStorage.setItem(quality222KEY,mode)}catch{}}
  return ok
 };
 function quality222RectVisible(node){if(!node||node.hidden||!node.getClientRects().length)return null;let s=getComputedStyle(node);if(s.display==='none'||s.visibility==='hidden')return null;let r=node.getBoundingClientRect();return r.width>0&&r.height>0?r:null}
@@ -6355,6 +6465,7 @@ function quality222UI(){
  if(quality222Read()!=='ultra'||document.hidden||window.boardHold16||menuUp||nb15?.isOpen||window.capturePreview215Open?.()||!quality222RectVisible(m)||m.getAttribute('aria-expanded')==='true'||!quality222Place())quality222Hide();
 }
 function quality222Watch(sceneArg,cameraArg,now){
+ if(framePlan269.choice()==='auto')return;
  if(!quality222.initialized||quality222Read()!=='ultra'){quality222Reset('smooth');return}
  const blocked=document.hidden||window.boardHold16||menuUp||window.warmVis202||window.capturePreview215Open?.()||nb15?.isOpen||hist||epsOpen||optic.active()||atPanel||window.paper18Active?.()||flight||transit||cam16.leg||activeApproach19()||field15&&field15.mode!=='at'||document.body.classList.contains('studentEnd203Active');
  if(blocked||sceneArg!==scene||cameraArg!==C||now<quality222.readyAt||quality209.rendered<8){quality222Reset(blocked?'blocked':'warmup');if(blocked&&quality222.visible)quality222Hide();return}
@@ -6373,13 +6484,13 @@ function quality222Watch(sceneArg,cameraArg,now){
 }
 document.addEventListener('visibilitychange',()=>{quality222Reset(document.hidden?'hidden':'foreground');if(document.hidden&&quality222.visible)quality222Hide();quality222.readyAt=performance.now()+1000});
 addEventListener('resize',()=>{quality222Reset('resize');quality222.readyAt=performance.now()+700;if(quality222.visible&&!quality222Place())quality222Hide()});
-document.addEventListener('click',e=>{if(e.target.closest('#menu19,#quality209-smooth,#quality209-ultra'))quality222Hide()},true);
+document.addEventListener('click',e=>{if(e.target.closest('#menu19,#quality209-smooth,#quality209-ultra,#quality209-auto'))quality222Hide()},true);
 window.qualityDefault222Proof=()=>({initialized:quality222.initialized,mode:quality222Read(),preferred:quality222.saved,requested:quality222.requested,reason:quality209.reason,advisoryReason:quality222.reason,summary:{...quality222.summary},shown:quality222.shown,visible:quality222.visible&&!!quality222RectVisible(quality222.hint)});
 
 /* The chosen quality is stable. Compatibility errors still fall back inside the renderer. */ window.qualityGuard209=()=>true;
 // Compile the actual scene materials before any camera begins to move. No resolution reduction.
 const warm202={state:'waiting',jobs:0,done:0,initialPrograms:0,finalPrograms:0,ms:0,error:null,reused:false,longestCall:0};let warmPromise202=null,warmChosen202=false,warmPending202=false;
-const pauseWarm202=()=>new Promise(r=>setTimeout(r,16));
+const pauseWarm202=()=>window.scheduler?.yield?window.scheduler.yield().catch(()=>new Promise(r=>setTimeout(r,16))):new Promise(r=>setTimeout(r,16));
 function warmNote202(text){let e=document.getElementById('warm202');if(!e){e=document.createElement('p');e.id='warm202';e.setAttribute('role','status');e.style.cssText='font-size:12px;color:#687064;text-align:center;line-height:1.5;margin:8px 0 0;';document.getElementById('pickX')?.append(e)}e.textContent=text;e.hidden=!text;}
 function startWarm202(){
  if(warmPromise202)return warmPromise202;
