@@ -1776,6 +1776,8 @@ html body #shell19 #tools19 #full221[aria-pressed=true]::before {
 /* WebKit can make a CJK flex label one character wide between two fixed-size siblings. */
 #dockStatus22 { width:auto; min-width:fit-content; white-space:nowrap; }
 #dockStatus22 .dock22-text { flex:0 0 auto; white-space:nowrap; }
+/* WebKit must count the unfilled track when sizing the fixed-position status pill. */
+#dockStatus22 .dock22-progress { width:42px; min-width:42px; flex:0 0 42px; }
 #board16:not([data-mode=start]) #boardTip267,.wide267[hidden],#flightGuide222 #flightTip267[hidden],#board16 #boardTip267[hidden],html body .wide267 button[hidden]{display:none!important}
 #board16 #boardTip267,#flightGuide222 #flightTip267{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;box-sizing:border-box;padding:11px 13px 8px;border:1px solid #dbbd8375;background:linear-gradient(112deg,#dbc58d24,#b9dcc10d);color:#f9e5b9;border-radius:12px;width:100%;margin:0 0 clamp(17px,4vh,36px);font:500 14px/1.35 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:.01em}
 .wide267 .turn267,.wide267 .choices267{display:flex;align-items:center;gap:9px}
