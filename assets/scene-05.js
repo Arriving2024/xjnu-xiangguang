@@ -259,8 +259,8 @@ const kunlunGate211=(()=>{
  function block(id,n,t,s,w,d,hi,lo=0){const r=[[-w*.5,-d*.5],[w*.5,-d*.5],[w*.5,d*.5],[-w*.5,d*.5]].map(([a,b])=>P(t+a,s+b,0).toArray()).map(p=>[p[0],p[2]]);let o={id:'kun-gate211-'+id,name:n,footprint:[...r,r[0]],min:[Math.min(...r.map(p=>p[0])),lo,Math.min(...r.map(p=>p[1]))],max:[Math.max(...r.map(p=>p[0])),hi,Math.max(...r.map(p=>p[1]))],source:'校方新医路北门资料、公开航卫图及校园导览照片',heightKind:'artistic approximate model'};B.push(o);return o}
  // New shallow entrance apron makes the existing campus road meet the surveyed-looking gate envelope;
  // the original user-approved route itself is unchanged.
- add('pave',0,-.03,6,41,.07,24); add('road',0,.026,12.5,21,.035,33.5);
- add('road',0,.029,-6,19,.038,15);add('concrete',-17.4,.095,6,5,.15,24);add('concrete',17.6,.094,4,6,.15,22);
+ add('pave',0,-.03,6,41,.07,24); add('road',0,.026,12.5,19,.035,33.5);
+ add('concrete',-17.4,.095,6,5,.15,24);add('concrete',17.6,.094,4,6,.15,22);
  // East side of the north-facing entrance: grey stone, a low continuous monument name wall,
  // red lettering, stepped masonry plinth. Details are artistic reconstruction, not a dimension survey.
  const nameT=15.2,nameW=12.3,nameY=3.35,nameD=2.9;
@@ -7934,8 +7934,8 @@ if(K){
       }
    }
  }
- const crossing=plane(695,343,.211);
- crossing.rect(0,15.5,19,6.85,.134,0x9d9e91);
+ const crossing=plane(695,340.5,.211);
+
  const northLeg=plane(682,294,.116);
  northLeg.rect(0,-41,18.5,92,.068,kerb);
  northLeg.rect(0,-41,15.66,92,.084,asphalt);
@@ -7948,10 +7948,81 @@ if(K){
  for(let k of [-1,1])crossing.rect(k*3.32,k*7.21,.29,13.47,.124,line);
  let corner=plane(1263,127,.374);
  for(let i=-12;i<=12;i++)corner.rect(-.71,i*1.09,3.28,.49,.141,0xe5d9bc);
- // The retained gate apron ends at the first painted crossing.
- const entrance=plane(708,434,.224);
- entrance.rect(0,-16.1,19.08,10.4,.164,0xb6ac97);
- for(let sign of [-1,1])entrance.rect(sign*10.68,-16.1,2.48,10.6,.166,0xd9c7a7);
+// The forecourt and the crossing meet on one tessellated surface. All vertices
+// are in the surveyed north gate frame. Join to the actual bends in Xinyi Road.
+{
+ const angle=Math.atan2(.222,.975),co=Math.cos(angle),si=Math.sin(angle);
+ const point=(x,z,y)=>[78.5+co*x+si*z,y,-153.5-si*x+co*z];
+ const edge=segs.slice(3,10).map(s=>{
+   const [x,z]=s.frame(14.33),a=x-78.5,b=z+153.5;
+   return [a*co-b*si,a*si+b*co]
+ });
+ const curb=x=>{
+   let i=1;while(i<edge.length-1&&edge[i][0]<x)i++;
+   const [a,b]=edge[i-1],[c,d]=edge[i];
+   return b+(d-b)*(x-a)/(c-a)
+ };
+ const paving=(p,q,r,s,color)=>{
+   ink.setHex(color);
+   for(const xyz of [p,s,r,p,r,q]){avenueKunlun.push(...xyz);shade.push(ink.r,ink.g,ink.b)}
+ };
+ const strip=(a,b,z0,z1,y,color)=>{
+   paving(point(a,z0,y),point(b,z0,y),point(b,z1,y),point(a,z1,y),color)
+ };
+ const road=0x9da29b,verge=0xe3d4b9,shoulder=0xc1b294;
+ // Each stripe is an inlay in the road. It shares its edges and its elevation
+ // with adjacent asphalt so there is no transparent plane or raised marking.
+ const level=.3135;
+ strip(-9.5,9.5,-12,-4.25,level,0xb3b4a6);
+ let left=-9.5;
+ for(let i=-8;i<=8;i+=2){
+   strip(left,i-.525,-15,-12,level,road);
+   strip(i-.525,i+.525,-15,-12,level,0xede5ce);left=i+.525
+ }
+ strip(left,9.5,-15,-12,level,road);
+ strip(-9.5,9.5,-16.2,-15,level,road);
+ // A warm stone margin and the two promenades leading to the crosswalk.
+ // Leave the original planting beds and bollards where they are.
+ const walk=.275, border=0xd1bfa2;
+ for(const sign of [-1,1]){
+   const row=(a,b,s,t,y,color)=>strip(sign<0?-b:a,sign<0?-a:b,s,t,y,color);
+   row(9.5,9.78,-16.2,-6,walk,shoulder);
+   row(9.78,21.72,-8.035,-6,walk,verge);
+   for(let off=0;off<3;off++){
+     const s=-16.2+off*2.7216666667,t=-16.2+(off+1)*2.7216666667;
+     for(let i=0;i<6;i++){
+       const a=9.78+i*4.295,b=a+4.295;
+       row(a,b,s,t,walk,[0xe3d5bb,0xe6d8c0,0xe5d7bd,0xe3d5bb][(i+off)%4]);
+     }
+   }
+
+   const x=sign*9.5;
+   paving(point(x,-16.2,level),point(x,-4.25,level),point(x,-4.25,walk),point(x,-16.2,walk),border);
+   for(let end of [21.72,35.55]){
+     const a=sign*end,z=end===21.72?-6:-8.035;
+     const near=end===21.72?-8.035:-16.2;
+     paving(point(a,near,walk),point(a,z,walk),point(a,z,.075),point(a,near,.075),border)
+   }
+ }
+ // Keep all paving within the kerb. The edge descends to the asphalt along
+ // the same vertices as the road. A stone edge is inset rather than overlaid.
+ const cuts=[-35.55,-9.78,-9.5,9.5,9.78,35.55,...edge.filter(a=>Math.abs(a[0])<35.55).map(a=>a[0])].sort((a,b)=>a-b);
+ for(let j=1;j<cuts.length;j++){
+   let a=cuts[j-1],b=cuts[j],d=Math.abs((a+b)*.5),lane=d<9.5;
+   const z0=curb(a),z1=curb(b),h=lane?level:walk,c=lane?road:d<9.78?shoulder:verge;
+   const joint=(x,z,t)=>point(x,z+(-16.2-z)*t,.073+(h-.073)*t);
+   if(lane)paving(joint(a,z0,0),joint(b,z1,0),joint(b,z1,1),joint(a,z0,1),c);
+   else for(const [l,r,cc] of [[0,.08,shoulder],[.08,1,c]])paving(joint(a,z0,l),joint(b,z1,l),joint(b,z1,r),joint(a,z0,r),cc);
+   for(const x of [a,b])if(Math.abs(x)===35.55){
+     const y=curb(x),p=point(x,y,.073),q=point(x,-16.2,walk),r=point(x,-16.2,.073);
+     ink.setHex(border);for(const v of [p,q,r]){avenueKunlun.push(...v);shade.push(ink.r,ink.g,ink.b)}
+   }
+   if(Math.abs(a)===9.5){
+    const p=point(a,z0,.073),q=point(a,-16.2,walk),r=point(a,-16.2,level);
+    ink.setHex(border);for(const v of [p,q,r]){avenueKunlun.push(...v);shade.push(ink.r,ink.g,ink.b)}
+   }
+ }
+}
  // Parking rows orient to the main building. Planting strips break the longer rows.
  function parking(anchor,w,h,columns,N,v0){
    const {rect,box,local}=anchor;
@@ -8286,8 +8357,7 @@ if(K){
     gate.b(x,2.624,-.639,.312,3.44,.096,0x917461);
     gate.b(x,2.743,-.699,.154,2.764,.042,0xfbdfa9);
   }
-  gate.b(0,.273,-13.64,19.289,.081,4.94,0x8c9290);
-  for(let x=-8;x<=8;x+=2)gate.b(x,.355,-13.475,1.05,.054,2.972,0xe9e0c6);
+
  }
  if(K){
   // Golden crowns, chalk-whitened trunks and shadows along the established road margins.

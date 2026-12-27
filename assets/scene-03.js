@@ -533,7 +533,7 @@ function makeV14Geography(THREE, scene) {
  function cyl(x,y,z,r,h,m,p,r2=r){return mesh(new THREE.CylinderGeometry(r2,r,h,10),m,x,y,z,p)}
  function sh(ps){let s=new THREE.Shape();ps.forEach(([x,z],i)=>i?s.lineTo(x,-z):s.moveTo(x,-z));s.closePath();return s}
  function poly(pts,h,y,m,p){const g=h?new THREE.ExtrudeGeometry(sh(pts),{depth:h,bevelEnabled:false,steps:1,curveSegments:1}):new THREE.ShapeGeometry(sh(pts));g.rotateX(-Math.PI/2);return mesh(g,m,0,y,0,p)}
- function loop(pts,y,color,p){let a=pts.map(q=>new V(q[0],y,q[1]));let o=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(a),new THREE.LineBasicMaterial({color,transparent:true,opacity:.5}));p.add(o);return o}
+ function loop(pts,y,color,p,Line=THREE.LineLoop){let a=pts.map(q=>new V(q[0],y,q[1]));let o=new Line(new THREE.BufferGeometry().setFromPoints(a),new THREE.LineBasicMaterial({color,transparent:true,opacity:.5}));p.add(o);return o}
  // One mesh for each road/water class. Preserve actual line locations and use schematic line widths.
  function ribbonBatch(lines,width,y,m,p){
   let a=[];for(let pts of lines)for(let j=1;j<pts.length;j++){let A=pts[j-1],B=pts[j],dx=B[0]-A[0],dz=B[1]-A[1],len=Math.hypot(dx,dz);if(len<.1)continue;let x=-dz/len*width/2,z=dx/len*width/2;
@@ -595,7 +595,13 @@ function makeV14Geography(THREE, scene) {
  }
  for(let f of V14_GEO.kun){if(f.g!=='Polygon')continue;let pts=f.c[0].map(kLocal),bb=bbox(pts);kunBounds=[Math.min(kunBounds[0],bb[0]),Math.min(kunBounds[1],bb[1]),Math.max(kunBounds[2],bb[2]),Math.max(kunBounds[3],bb[3])];
   let name=f.name||'',c=[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]; if(name)namedAnchors[name]=new V(kxy[0]+c[0],0,kxy[1]+c[1]);
-  if(f.kind==='boundary'){poly(pts,.25,-.15,ground,kunGroup);loop(pts,.24,0x978d75,kunGroup)}
+  if(f.kind==='boundary'){poly(pts,.25,-.15,ground,kunGroup);// The two sides of the north boundary meet at the gate. End the outline at the paving.
+   const axis=q=>((q[0]-78.5)*.975-(q[1]+153.5)*.222)/Math.hypot(.975,.222);
+   const trim=(a,b)=>{let k=(Math.sign(axis(b))*35.55-axis(a))/(axis(b)-axis(a));return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+   const edge=pts.slice(1,-1);
+   if(Math.abs(axis(pts[0]))<4&&axis(edge[0])>36&&axis(edge.at(-1))<-36){
+     loop([trim(pts[0],edge[0]),...edge,trim(pts.at(-1),edge.at(-1))],.24,0x978d75,kunGroup,THREE.Line)
+   }else loop(pts,.24,0x978d75,kunGroup)}
   else if(f.kind==='building'){
    if([116609761,116609733,116609745,116609747,116609740,116609742,116609739].includes(Number(f.id)))continue;let h=(f.id===mainId?21:f.id===wenshiId?17:f.id===gymId?11:f.id===libId?14:Math.max(7,Math.min(16,Math.max(bb[2]-bb[0],bb[3]-bb[1])*.22)));
    // Main, Wenshi and sports building each occupy the actual OSM polygon; height and roof are artistic.
@@ -612,7 +618,7 @@ function makeV14Geography(THREE, scene) {
  let kunRoads=V14_GEO.kun.filter(f=>f.kind==='road'&&f.g==='LineString').map(f=>f.c.map(kLocal));
  ribbonBatch(kunRoads,6.2,.20,tan,kunGroup);
  // Only the verified user-drawn road path, as a quiet existing pavement, not arrow/ribbon decoration.
- const gatePavement211=[[95,-177],[78.5,-153.5],[86,-135],...kunRoute.slice(2)];ribbonBatch([gatePavement211],7.8,.25,pale,kunGroup);ribbonBatch([gatePavement211],5.5,.27,tan,kunGroup);
+ const gatePavement211=[[78.5,-153.5],[86,-135],...kunRoute.slice(2)];ribbonBatch([gatePavement211],7.8,.25,pale,kunGroup);ribbonBatch([gatePavement211],5.5,.27,tan,kunGroup);
  // Modern main gate, schematic stone piers: user confirmed position, not original 2008 arch.
  let gate=new THREE.Group();gate.position.set(95,.12,-177);gate.name='现代主楼前新门（示意）';kunGroup.add(gate);
  for(let s of [-1,1]){box(s*5.6,1.15,0,1.1,2.3,1.15,pale,gate);box(s*5.6,2.36,0,1.4,.16,1.4,roof,gate);for(let j=0;j<2;j++)box(s*(7.3+j*2),.83,0,1.7,1.65,.14,windows,gate)}
