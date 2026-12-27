@@ -887,8 +887,8 @@ function scienceDoorHit263(cast){
  const world=wp(A,x,y,14.15),end=cast.ray.origin.distanceTo(world);
  const blocked=cast.intersectObjects(scene.children,true).some(h=>{if(h.distance<=.15||h.distance>=end-.12)return false;let a=h.object;while(a){if(!a.visible)return false;a=a.parent}const m=Array.isArray(h.object.material)?h.object.material[h.face?.materialIndex||0]:h.object.material;return m&&m.visible!==false&&m.colorWrite!==false&&m.opacity>.24});return !blocked;
 }
-function geometryTap(ev){if(flight||atPanel||optic.active()||epsOpen||transit)return;if(transportHit(ev)||window.v15Hit?.(ev))return;if(state===4&&scienceNotebook235.hit(ev))return;let rect=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-rect.left)/rect.width*2-1,1-(ev.clientY-rect.top)/rect.height*2),C);if(state===3){if(scienceDoorHit263(ray))act();return}let obj=state===0?L:state===1?room.book:state===4?optic.scope:state===5?kShape:state===2?A:null;if(!obj)return;let hits=ray.intersectObject(obj,true);if(!hits.length)return;let actual=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.distance>.15);if(actual&&actual.distance<hits[0].distance-.42)return;if(state===4){startOptical();return}act()}
-cvs.addEventListener('pointerdown',e=>{if(window.v15Busy?.()||stickOn||transit||epsOpen||optic.active()||hist||atPanel||flight)return;cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){press={x:e.clientX,y:e.clientY};sessionMoved=false}if(pts.size===2){let [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);mid=[(a.x+b.x)/2,(a.y+b.y)/2];sessionMoved=true}});
+function geometryTap(ev){if(state===1&&window.reader281?.tap(ev))return;if(flight||atPanel||optic.active()||epsOpen||transit)return;if(transportHit(ev)||window.v15Hit?.(ev))return;if(state===4&&scienceNotebook235.hit(ev))return;let rect=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-rect.left)/rect.width*2-1,1-(ev.clientY-rect.top)/rect.height*2),C);if(state===3){if(scienceDoorHit263(ray))act();return}let obj=state===0?L:state===1?room.book:state===4?optic.scope:state===5?kShape:state===2?A:null;if(!obj)return;let hits=ray.intersectObject(obj,true);if(!hits.length)return;let actual=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.distance>.15);if(actual&&actual.distance<hits[0].distance-.42)return;if(state===4){startOptical();return}act()}
+cvs.addEventListener('pointerdown',e=>{if(window.v15Busy?.()||stickOn||transit||epsOpen||optic.active()||hist||atPanel||flight)return;if(state===1)window.reader281?.interrupt();cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){press={x:e.clientX,y:e.clientY};sessionMoved=false}if(pts.size===2){let [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);mid=[(a.x+b.x)/2,(a.y+b.y)/2];sessionMoved=true}});
 cvs.addEventListener('pointermove',e=>{let last=pts.get(e.pointerId);if(!last||flight||atPanel)return;let dx=e.clientX-last.x,dy=e.clientY-last.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>4)sessionMoved=true;
 if(pts.size===2){let [a,b]=[...pts.values()],len=Math.hypot(a.x-b.x,a.y-b.y),m=[(a.x+b.x)/2,(a.y+b.y)/2];if(len>2&&pinch>2)zoom(pinch/len);if(mid)pan(m[0]-mid[0],m[1]-mid[1]);pinch=len;mid=m;dragCount++}else if(sessionMoved){if(e.shiftKey)pan(dx,dy);else if(indoor16.isIndoor(state))tilt(-gazeDelta279(dx)/.0045,gazeDelta279(dy)/.0038);else tilt(dx,dy);dragCount++}});
 
@@ -905,7 +905,7 @@ let flightHud202=false;function refresh(){if(flight){if(!flightHud202){flightHud
  // of camera travel; the endpoint and safety-tested path are unchanged.
  function glideTime202(job,now,origin){let c=job.glide202;if(!c||c.origin!==origin)c=job.glide202={origin,last:origin,elapsed:0};let t=Math.max(c.last,now);c.elapsed+=Math.min(50,Math.max(0,t-c.last));c.last=t;return c.elapsed}
  let recover252=null,lastWorld252=null,lastLens252=null;
-function frame(now){requestAnimationFrame(frame);if(recover252)return;if(window.xgActivities?.paint(now))return;if(window.northGallery238?.frame(now))return;cap215Frame(now);if(window.capturePreview215Open?.()||window.flightOnboarding222Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
+function frame(now){requestAnimationFrame(frame);if(recover252)return;window.reader281?.tick(now);if(window.xgActivities?.paint(now))return;if(window.northGallery238?.frame(now))return;cap215Frame(now);if(window.flightOnboarding222Open?.()){window.practice282?.paint(now);return}if(window.capturePreview215Open?.())return;historyTick204(now);window.host18Frame?.();window.host19Clock?.();updateTagMotion202();if(!markerEligible212())markerHide212();if(document.hidden||menuUp||window.paper18Active?.()||window.warmVis202)return;if(south209.tick(now))dirty=true;if(window.approach19Frame?.(now))return;if(window.v15Step?.(now))return;if(epsOpen||archivePreview237)return;if(stickOn){stick.tick(Math.min(.08,(now-lastStick)/1000));lastStick=now;markerFrame212(now);R.render(scene,C);window.flightOnboarding222Tick?.(now);return}if(optic.frame(now,C,R,scene,target))return;if(transitFrame(now))return;if(historyFrame(now))return;
 if(flight){let f=flight,u=clamp(0,glideTime202(f,now,f.t0)/f.duration,1),v=ease(u);if(f.door265)setCam(...f.door265(u));else setCam(f.cp.getPoint(v),f.ca.getPoint(v));if(u>=1){el('home').textContent='回正视角';clearResume();settle(f.next,f.dest,f.aim)}}
 if(false&&state===4&&!flight&&observing&&now-lastCell>(reduce?1100:110)){paintCell((now-stageClock)/1000);lastCell=now;dirty=true}
 if(dirty){refresh();R.render(scene,C);nDraw++;dirty=false}}
@@ -5300,7 +5300,7 @@ function fitCueRing241(now,p,o,sx,sy,size,depth){
 }
 function glowFrame232(now){if(now-glow232.tick<90)return;glow232.tick=now;const active=glowTargets232(),w=el('scReset16');if(w){let ok=field15?.id==='kl_gym'&&usable16()&&!w.hidden&&!gymWish20?.isOpen?.()&&!window.history23?.isOpen()&&el('archive15').hidden&&!document.querySelector('dialog[open]')&&(q16('kl_gym').room.getState().selected>=0)&&!glow232.done.has('gym-wish');w.classList.toggle('glow232Button',!!ok);document.body.classList.toggle('glow232Wish',!!ok)}if(!active.length){if(glow232.shown.length){for(let p of glow232.pool)p.visible=false;glow232.shown=[];dirty=true}return}glowPool232();let list=[],ix=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,breath=reduced?.84:.78+.15*Math.sin(now*.003);for(const {id,o} of active){if(ix>=glow232.pool.length)break;const p=glow232.pool[ix],bb=new T.Box3().setFromObject(o);if(bb.isEmpty())continue;const center=bb.getCenter(V()),size=bb.getSize(V()),view=C.position.clone().sub(center),dist=view.length();if(dist<.25||dist>45)continue;view.normalize();const pr=center.clone().project(C);if(pr.z<0||pr.z>1||Math.abs(pr.x)>.99||Math.abs(pr.y)>.99)continue;const sx=(pr.x*.5+.5)*innerWidth,sy=(.5-pr.y*.5)*innerHeight;if(document.elementFromPoint(sx,sy)!==cvs)continue;const extent=.5*(Math.abs(view.x)*size.x+Math.abs(view.y)*size.y+Math.abs(view.z)*size.z);p.position.copy(center).addScaledVector(view,extent+.045);const viewHeight=2*dist*Math.tan(C.fov*Math.PI/360),pixels=Math.max(35,Math.min(98,Math.max(size.x,size.y,size.z)*innerHeight/viewHeight*1.65)),scale=pixels*viewHeight/innerHeight;const cueIndoor=usable16()&&['kl_gym','kl_main509','wq_dorm','kl_dorm231','wq_arts','wq_qixue','kl_canteen','wq_canteen'].includes(field15.id),smallCue=cueIndoor||usable16()&&field15.id==='kl_tjb104',spDepth=smallCue?-p.position.clone().applyMatrix4(C.matrixWorldInverse).z:0,sz=smallCue&&spDepth>0?Math.min(scale,46*2*spDepth*Math.tan(C.fov*Math.PI/360)/innerHeight):scale;const fit=smallCue?fitCueRing241(now,p,o,sx,sy,sz,spDepth):sz;if(!fit)continue;p.scale.set(fit,fit,1);p.userData.cueMesh241=cueIndoor?o:null;p.material.opacity=breath;p.visible=true;list.push({id,name:o.name||o.userData?.action||'物品',x:(pr.x*.5+.5)*innerWidth,y:(.5-pr.y*.5)*innerHeight});ix++;}for(;ix<glow232.pool.length;ix++)glow232.pool[ix].visible=false;glow232.shown=list;dirty=true;}
 window.glow232Proof=()=>({shown:glow232.shown.map(x=>({...x})),done:[...glow232.done],spriteCount:glow232.pool.length,wish:!!el('scReset16')?.classList.contains('glow232Button')});
-let bookTap232=null;function readingReady235(){return !field15&&state===1&&!flight&&!cam16.leg&&!transit&&!stickOn&&!menuUp&&!nb15.isOpen&&!lib18.isOpen()&&!window.history23?.isOpen()&&!document.querySelector('dialog[open]')&&!window.boardHold16&&!atPanel;}function bookHit232(e){let o=bookReady232()?nod15.hit:readingReady235()?room.book:null;if(!o)return false;let b=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),C);return !!ray.intersectObject(o,false)[0]}
+let bookTap232=null;function readingReady235(){return !field15&&state===1&&!flight&&!cam16.leg&&!transit&&!stickOn&&!menuUp&&!nb15.isOpen&&!lib18.isOpen()&&!window.history23?.isOpen()&&!document.querySelector('dialog[open]')&&!window.boardHold16&&!atPanel;}function bookHit232(e){let o=bookReady232()?nod15.hit:null;if(!o)return false;let b=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),C);return !!ray.intersectObject(o,false)[0]}
 cvs.addEventListener('pointerdown',e=>{if(e.button>0||!bookHit232(e))return;bookTap232={pointer:e.pointerId,x:e.clientX,y:e.clientY};cvs.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation()},true);
 cvs.addEventListener('pointerup',e=>{if(!bookTap232||e.pointerId!==bookTap232.pointer)return;let p=bookTap232;bookTap232=null;if(Math.hypot(p.x-e.clientX,p.y-e.clientY)<=8&&bookHit232(e)){e.preventDefault();e.stopImmediatePropagation();if(bookReady232()){glowDone232('library-door');el('scNext15').click();}else openBook18()}},true);cvs.addEventListener('pointercancel',()=>{bookTap232=null},true);
 
@@ -5865,7 +5865,7 @@ function restore18(){
 }
 backFly18.onclick=restore18;
 window.releaseFlightVisit18=()=>{if(!anchorFlight18)return;let p=C.position.clone(),a=target.clone();anchorFlight18=null;backFly18.hidden=true;stick.close();setOrb(p,a);dirty=true;};
-window.paper18Active=()=>journal18.isOpen()||lib18.isOpen()||scr18.open||dormBook234.isOpen();
+window.paper18Active=()=>!!window.reader281?.isOpen()||journal18.isOpen()||lib18.isOpen()||scr18.open||dormBook234.isOpen();
 let prev18=-1;
 window.host18Frame=()=>{let tm=performance.now();if(tm-prev18<100)return;prev18=tm;let skip=!!transit||menuUp||flight||window.approach19Active?.()||nb15?.isOpen||!hd16.hidden||hist||optic.active()||epsOpen||window.paper18Active()||!!atPanel||(!el('archive15').hidden);let hide=!anchorFlight18||!!skip||window.boardHold16||!!cam16.leg||!!(field15&&field15.mode!=='at');if(backFly18.hidden!==hide)backFly18.hidden=hide;};
 const oldApproachFrame20=window.approach19Frame,oldApproachActive20=window.approach19Active;
@@ -5969,13 +5969,13 @@ function performAction19(a){if(!a||getAction19()?.id!==a.id)return false;if(a.id
 }
 function leaveReading19(){
  const f=anchorFlight18,o=sites15.wq_library_archive;if(!f?.route19||!o||!window.makeApproach19||activeApproach19())return;
- const actual=f.route19.points.at(-1),actualAim=f.route19.destAim;const a=ap19.plan({startP:C.position.clone(),startQ:C.quaternion.clone(),external:room.pass,inside:[room.entry,room.outside],destP:actual,destAim:actualAim});
+ const actual=f.route19.points.at(-1),actualAim=f.route19.destAim;const a=ap19.plan({startP:C.position.clone(),startQ:C.quaternion.clone(),external:room.inside,inside:[room.pass,room.entry,room.outside],destP:actual,destAim:actualAim});
  if(!a)return;a.duration=Math.max(.8,Math.min(2.55,a.total/13+.52));indoor16.exit();flight=null;
  startMotion19(a,false,()=>{state=0;setText(0,false);setOrb(actual,actualAim);plan15(f.id);field15.mode='at';field15.focus.copy(actual);field15.look.copy(actualAim);field15.save=[V(...f.snapshot.position),actualAim.clone()];setCam(actual,actualAim);display15();});
 }
 function snap19(){
  let near=stickOn?stick.getState().near:null,field=field15?.id||null;
- let modal=document.getElementById('gymGradNote236')?.open?'gymGradNote':window.northGallery238?.isOpen()?'northGallery238':window.history23?.isOpen()?'heritage23':gymWish20?.isOpen?.()?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'notebook':!hd16.hidden?'hallAlbum':!el('archive15').hidden?'archive':atPanel?'sources':null;
+ let modal=window.reader281?.isOpen()?'reading281':document.getElementById('gymGradNote236')?.open?'gymGradNote':window.northGallery238?.isOpen()?'northGallery238':window.history23?.isOpen()?'heritage23':gymWish20?.isOpen?.()?'wish':journal18.isOpen()?'paper':lib18.isOpen()?'library':scr18.open?'science':nb15.isOpen?'notebook':!hd16.hidden?'hallAlbum':!el('archive15').hidden?'archive':atPanel?'sources':null;
  return {state,region:region(state),campus:region(state),stickOn,near,armed:anchorFlight18?.id||null,field,fieldMode:field15?.mode||null,indoor:phase16()==='inside',roomLeg:!!cam16.leg,trip:!!transit,tripPaused:!!transit?.paused,flight:!!flight,modal,board:!!window.boardHold16,menuUp,optics:optic.active(),epilogue:epsOpen,hist:!!hist,panel:atPanel,notebook:!!nb15.isOpen,busy:!!window.approach19Active?.()||!!window.storySwitchBusy20?.()||!!story20?.moving?.(),focusAction:getAction19(),seenMic};
 }
 input19=window.makeV19Action({getAction:getAction19,onAction:performAction19});
@@ -10723,11 +10723,299 @@ const landscapeLight=(()=>{
    if(layer)return;
    const host=document.getElementById('place19');if(!host)return;
    bulb=document.createElement('button');bulb.type='button';bulb.id='flightBulb222';bulb.hidden=true;bulb.setAttribute('aria-label','查看飞行操作');bulb.title='查看飞行操作';bulb.innerHTML='<span class="bulb222-inner">'+bulbSvg+'</span>';host.append(bulb);bulb.onclick=()=>open(true);
-   layer=document.createElement('section');layer.id='flightGuide222';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-labelledby','flightTitle222');layer.innerHTML='<div class="flight222-scrim" aria-hidden="true"></div><div class="flight222-card"><header class="flight222-header"><small>新师 · 向光 / 自由航拍</small><h2 id="flightTitle222">让想去的地方带路</h2><p>用自己的视角，航拍两座校园。</p></header><div class="flight222-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-13a7 7 0 0 0-14 0c0 7 7 13 7 13z"/><circle cx="12" cy="8" r="2.4"/></svg><div><b>点选建筑 · 自动航点巡航</b><span>点击空中建筑标签，就能自动飞往并进入现场。找不到目的地？打开印记手记选地点。</span></div></div><p class="flight222-manual">想亲自驾驶？这些操作随时可用</p><div class="flight222-grid"></div><div class="flight222-rotate">'+rotateSvg+'<span>横屏，体验更开阔</span></div><footer class="flight222-footer"><div class="flight222-footHint"><span class="flight222-local"></span><br>完成提示后，小灯泡可随时打开帮助。</div><button id="flightGuideStart222" type="button">开始飞行　→</button></footer><div class="flight222-foldbulb" aria-hidden="true">'+bulbSvg+'</div></div>';document.body.append(layer);card=layer.querySelector('.flight222-card');layer.querySelector('#flightGuideStart222').onclick=close;
+   layer=document.createElement('section');layer.id='flightGuide222';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-labelledby','flightTitle222');layer.innerHTML="<div class=\"flight222-scrim\" aria-hidden=\"true\"></div>\n<div class=\"flight222-card\">\n  <header class=\"flight222-header\"><small>新师 · 向光　/　自由航拍</small><h2 id=\"flightTitle222\">第一次飞无人机？先试这两下</h2>\n    <p id=\"flightHint282\"></p>\n  </header>\n  <div class=\"choice282\">\n   <button id=\"lesson282\" type=\"button\">\n    <svg viewBox=\"0 0 48 42\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M15 11H33Q39 11 41 19L45 33Q45 39 40 38L32 32H16L8 38Q2 39 3 33L7 19Q9 11 15 11ZM16 11L12 3M32 11L36 3\"/><circle cx=\"15\" cy=\"22\" r=\"5\"/><circle cx=\"33\" cy=\"22\" r=\"5\"/><path d=\"M15 22V17M33 22V17\"/></svg>\n    <span><b>我没飞过，带我试飞</b><small>在校门口练一练</small></span><i aria-hidden=\"true\">→</i>\n   </button>\n   <button id=\"flightGuideStart222\" type=\"button\">我会飞，直接进入</button>\n  </div>\n  <div class=\"flight222-rotate\"></div>\n  <div class=\"auto282\"><p>也可以点建筑名称，或打开「手记导航」选地点，自动飞过去。</p><button id=\"ref282\" type=\"button\" aria-expanded=\"false\" aria-controls=\"table282\">操作速查</button></div>\n  <div id=\"table282\" hidden><div class=\"flight222-grid\"></div><p class=\"flight222-local\"></p></div>\n  <div class=\"flight222-foldbulb\" aria-hidden=\"true\"></div>\n</div>\n<div id=\"yard282\" hidden>\n <div class=\"brief282\">\n  <div><span id=\"training282\"></span><span id=\"count282\"></span></div>\n  <strong id=\"ask282\" tabindex=\"-1\" role=\"status\" aria-live=\"polite\"></strong>\n  <span id=\"why282\"></span>\n </div>\n <div class=\"yardMenu282\"><button type=\"button\" id=\"stop282\">跳过练习</button></div>\n <div class=\"target282\" aria-hidden=\"true\"><i></i></div>\n <div class=\"pad282 left282\" data-side=\"0\" aria-label=\"左摇杆，上升、下降、向左转、向右转\"></div>\n <div class=\"pad282 right282\" data-side=\"1\" aria-label=\"右摇杆，前进、后退、向左移、向右移\"></div>\n <div class=\"readout282\">\n   <div id=\"heading282\" aria-hidden=\"true\"><i></i><span></span></div>\n   <b id=\"motion282\"></b>\n   <span id=\"control282\"></span>\n </div>\n <button type=\"button\" id=\"flyGate282\" hidden>开始航拍</button>\n</div>";document.body.append(layer);card=layer.querySelector('.flight222-card');layer.querySelector('#flightGuideStart222').onclick=close;
+   layer.querySelector('.flight222-foldbulb').innerHTML=bulbSvg;
+   learn282.mount();
    window.viewAdvice267.bind(layer.querySelector('.flight222-rotate'),true);
    rotate=document.createElement('div');rotate.id='flightRotateHint222';rotate.hidden=true;rotate.setAttribute('role','status');rotate.innerHTML=rotateSvg+'<span>横过手机，视野更开阔</span>';document.body.append(rotate);
  }
- function updateMode(m,replay){layer.dataset.mode=m;layer.querySelector('.flight222-grid').innerHTML=diagrams[m].map(([name,desc,svg])=>'<div class="flight222-cardlet">'+svg+'<b>'+name+'</b><p>'+desc+'</p></div>').join('');layer.querySelector('.flight222-local').textContent=m==='touch'?'自行飞近时，点击现场探索按钮。':'点「接管航拍」亲自飞行，靠近后按 F 进入现场。';layer.querySelector('#flightGuideStart222').textContent=replay?'继续航拍　→':'开始航拍　→'}
+
+// In-place practice. Use the campus already resident, the same coordinate system as flight
+// and the same WebGL context. A replay always resumes the exact suspended flight.
+const learn282=(()=>{
+ const $=s=>layer.querySelector(s),D=document,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pi=Math.PI;
+ const pads=[],keys=new Set();
+ let live=false,entry=false,base=null,forward,right,last=0,dt=0,repaint=false,yard=null;
+ let z=0,x=0,h=0,turn=0,aim=0,step=0,correct='',hold='',until=0,notice='',rightWas=0,leftWas=0,sceneAt=null;
+ let completing=false,entered=0,flown=[],lastCommand='';
+ const K=()=>held?.campus==='K',name=()=>K()?'昆仑北门':'温泉南门',pc=()=>mode==='desktop';
+ const axis=['上','下','左','右'],words=[['上升','下降','左转','右转'],['前进','后退','左移','右移']],buttons=['W','S','A','D'];
+ const w=(sel,t)=>{const a=$(sel);if(a&&a.textContent!==t)a.textContent=t};
+ function mount(){
+  yard=$('#yard282');
+  $('#lesson282').onclick=start;
+  $('#stop282').onclick=close;
+  $('#flyGate282').onclick=launch;
+  $('#ref282').onclick=()=>{
+   const t=$('#table282');t.hidden=!t.hidden;
+   $('#ref282').setAttribute('aria-expanded',String(!t.hidden));w('#ref282',t.hidden?'操作速查':'收起速查');
+   if(!t.hidden)t.scrollIntoView({block:'nearest'});else card.scrollTop=0
+  };
+  for(const side of [0,1]){
+   const root=$('#yard282 [data-side="'+side+'"]');
+   const q={root,side,id:null,ux:0,uy:0,dirs:[],fixed:-1};pads.push(q);
+   const label=D.createElement('b');root.append(label);q.label=label;
+   const ring=D.createElement('span');ring.className='padRing282';root.append(ring);q.ring=ring;
+   ring.innerHTML='<i></i><i></i><span class="dot282"></span>';
+   q.knob=ring.lastElementChild;
+   for(let i=0;i<4;i++){
+     const a=D.createElement('button');a.type='button';a.dataset.axis=i;
+     a.setAttribute('aria-label',(side?'右':'左')+'杆向'+axis[i]+'，'+words[side][i]);
+     a.textContent=words[side][i];root.append(a);q.dirs.push(a);
+     a.addEventListener('keydown',e=>{if(!(e.key==='Enter'||e.key===' ')||q.id!==null)return;e.preventDefault();e.stopPropagation();q.id=-1;q.fixed=i;drag(q,0,0)});
+     a.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(q.id===-1)release(q)}});
+     a.onblur=()=>{if(q.id===-1)release(q)}
+   }
+   root.addEventListener('pointerdown',e=>{
+    if(!live||q.id!==null||e.button>0)return;
+    e.preventDefault();e.stopPropagation();q.id=e.pointerId;
+    q.fixed=Number(e.target.closest?.('[data-axis]')?.dataset.axis??-1);
+    try{q.root.setPointerCapture(e.pointerId)}catch{release(q);return}
+    drag(q,e.clientX,e.clientY)
+   });
+   root.addEventListener('pointermove',e=>{
+    if(q.id===e.pointerId){e.preventDefault();e.stopPropagation();drag(q,e.clientX,e.clientY)}
+   });
+   for(const key of ['pointercancel','pointerup','lostpointercapture'])root.addEventListener(key,e=>{
+    if(q.id===e.pointerId){e.stopPropagation();release(q)}
+   })
+  }
+  window.addEventListener('keyup',e=>{if(keys.delete(e.code)&&live)showAxes()},true);
+  window.addEventListener('blur',clear);window.addEventListener('pagehide',clear);
+  D.addEventListener('visibilitychange',clear)
+ }
+ function drag(q,a,b){
+   if(q.fixed!==-1){
+    q.ux=Number(q.fixed===3)-Number(q.fixed===2);q.uy=Number(q.fixed===0)-Number(q.fixed===1)
+   }else{
+    const r=q.ring.getBoundingClientRect(),dx=(a-r.x-r.width*.5)/(.329*r.width),dy=(r.y+r.height*.5-b)/(.329*r.width);
+    const n=Math.hypot(dx,dy),scale=n<=.12?0:(Math.min(1,n)-.12)/(.88*n);
+    // Ignore sub-pixel thumb drift on a straight throw. Ease back into diagonals.
+    const settle=(a,b)=>{const t=cap((Math.abs(a)-.065*Math.abs(b))/Math.max(.0001,.095*Math.abs(b)),0,1);return a*t*t*(3-2*t)};
+    q.ux=settle(dx,dy)*scale;q.uy=settle(dy,dx)*scale
+   }
+   showAxes()
+ }
+ function values(){
+   const r=pads[1],l=pads[0],k=c=>keys.has('Key'+c)?1:0;
+   return [r.ux,r.uy,cap(l.ux+k('D')-k('A'),-1,1),cap(l.uy+k('W')-k('S'),-1,1)]
+ }
+ function showAxes(){
+   if(!live)return;
+   const v=values();
+   for(let q of pads){
+     const j=q.side===1?0:2,dx=v[j],dy=v[j+1],r=q.ring.clientWidth*.322;
+     q.knob.style.transform='translate('+r*dx+'px,'+-r*dy+'px)';
+     q.root.classList.toggle('held282',!!(dx||dy));
+     q.dirs.forEach((a,k)=>a.classList.toggle('used282',[dy,-dy,-dx,dx][k]>.28))
+   }
+ }
+ function release(q){
+   const down=q.id;q.id=null;q.fixed=-1;q.ux=q.uy=0;
+   if(down!=null&&down>=0)try{q.root.releasePointerCapture(down)}catch{}
+   showAxes()
+ }
+ function clear(){
+   keys.clear();for(const p of pads)release(p);
+   last=0;rightWas=leftWas=0;repaint=true
+ }
+ function key(e){
+   if(!live||!/^Key[WASD]$/.test(e.code)||e.altKey||e.ctrlKey||e.metaKey)return false;
+   if(!e.repeat||keys.has(e.code))keys.add(e.code);
+   e.preventDefault();e.stopImmediatePropagation();showAxes();return true
+ }
+
+ function reset(fresh){
+   entry=fresh;live=false;yard.hidden=true;card.hidden=false;
+   layer.classList.remove('yardLive282');
+   $('#table282').hidden=true;$('#ref282').setAttribute('aria-expanded','false');w('#ref282','操作速查');card.scrollTop=0;
+   if(entry)$('#flightTitle222').innerHTML='<span>第一次飞无人机？</span><span>先试这两下</span>';else w('#flightTitle222','想再练一练吗？');
+   w('#flightHint282',entry?'没摸过摇杆，先看看怎么前进、上升，再试试转向。':'试飞结束后，回到你刚才悬停的位置。');
+   w('#lesson282 b',entry?'我没飞过，带我试飞':'带我再试飞一次');
+   w('#lesson282 small',name()+'　·　'+(pc()?'鼠标和键盘':'双摇杆')+'练习');
+   w('#flightGuideStart222',entry?'我会飞，直接进入':'继续航拍');
+   w('.flight222-local',pc()?'按 F 探索附近的地点。按 Esc 松开鼠标，点小灯泡再看操作。':'飞近后点「现场探索」。上下滑动画面调云台，点小灯泡再看操作。');
+ }
+ function start(){
+   if(!opened||closing||live||!held)return;
+   if(K()){
+      const P=kunlunGate211.P;base=P(-.85,0);forward=P(-.85,1).sub(base).normalize()
+   }else{
+      const s=window.south209Proof();base=V(...s.gate);forward=V(...s.fountain).sub(base).setY(0).normalize()
+   }
+   right=V(-forward.z,0,forward.x);
+   clear();x=0;z=0;h=0;turn=0;aim=0;step=0;correct=hold=notice=lastCommand='';until=0;
+   completing=false;entered=performance.now();flown=[];
+   yard.hidden=false;card.hidden=true;live=true;repaint=true;layer.classList.add('yardLive282');
+   layer.setAttribute('aria-labelledby','ask282');
+   w('#training282',name()+' · 试飞');w('#stop282','跳过练习');
+   $('#flyGate282').hidden=true;
+   for(const q of pads){
+     q.label.textContent=pc()?(q.side?'鼠标拖右杆':'左杆 · WASD'):(q.side?'右杆':'左杆');
+     q.dirs.forEach((a,i)=>{a.textContent=(pc()&&!q.side?buttons[i]+' ':'')+words[q.side][i]})
+   }
+   $('#ask282').focus({preventScroll:true});
+   showAxes();guide();paint(entered)
+ }
+ function view(){
+   const aspect=Math.max(.28,innerWidth/innerHeight);
+   const back=(K()?25.7:40.4)+(aspect<.75?(1-aspect)*11:0);
+   const eye=base.clone().addScaledVector(forward,z-back).addScaledVector(right,x);
+   eye.y=Math.max(4.04,(K()?5.95:6.45)+h);
+   const dir=forward.clone().multiplyScalar(Math.cos(turn)).addScaledVector(right,Math.sin(turn));
+   dir.y=-(K()?.179:.117)-.012*h;dir.normalize();
+   return {eye,dir,aspect,fov:Math.atan(Math.min(1.13,1.012/aspect))*360/pi}
+ }
+ function paintView(){
+   const {eye,dir,aspect,fov}=view(),q=C.quaternion.clone(),p=C.position.clone(),old=C.fov,a=C.aspect;
+   try{
+      C.aspect=aspect;C.fov=fov;C.updateProjectionMatrix();
+      C.position.copy(eye);C.lookAt(eye.clone().add(dir));C.updateMatrixWorld(true);
+      R.render(scene,C);nDraw++;repaint=false;
+      sceneAt={eye:eye.toArray(),look:dir.toArray(),safe:stick.fits222(eye)}
+   }finally{
+      C.position.copy(p);C.quaternion.copy(q);C.fov=old;C.aspect=a;C.updateProjectionMatrix();C.updateMatrixWorld(true)
+   }
+ }
+ function end(){
+   const value=live;clear();live=false;yard.hidden=true;layer.classList.remove('yardLive282');layer.setAttribute('aria-labelledby','flightTitle222');card.hidden=false;
+   return value
+ }
+ function launch(){
+   if(!live||closing||!held||step<2)return;
+   if(entry&&K()){
+    const v=view(),pos=v.eye.clone(),d=v.dir.clone();
+    if(stick.fits222(pos)){
+      const yaw=Math.atan2(d.x,d.z),pitch=Math.asin(d.y);
+      const q=new T.Quaternion().setFromEuler(new T.Euler(pitch,yaw+Math.PI,0,'YXZ'));
+      held={...held,position:pos.toArray(),target:pos.clone().addScaledVector(d,24).toArray(),yaw,pitch,quaternion:q.toArray()}
+    }
+   }
+   close()
+ }
+ function resize(){if(live)clear()}
+ function prompt(side,i){
+   if(pc()&&!side)return '按 '+buttons[i]+' 键';
+   if(pc())return '鼠标向'+axis[i]+'拖右杆';
+   return (side?'右杆':'左杆')+'向'+axis[i]+'拨'
+ }
+ function light(side,i){
+    const label=side+':'+i;
+    if(label===lastCommand)return;
+    lastCommand=label;
+    for(let q of pads){
+     q.root.classList.toggle('next282',q.side===side);
+     q.root.dataset.prompt=q.side===side?String(i):'';
+     q.dirs.forEach((a,k)=>a.classList.toggle('light282',q.side===side&&k===i))
+    }
+ }
+
+ const targetWord=()=>K()?'门洞':'校名';
+ const course=[[1,0],[0,0],[1,3],[0,3]];
+ function guide(){
+    const [rx,ry,lx,ly]=values();
+    const active=[ry,-ry,-rx,rx,ly,-ly,-lx,lx],mx=Math.max(...active),i=active.indexOf(mx);
+    const hit=mx>.08?words[i<4?1:0][i%4]:'悬停';
+    w('#count282',step===4?'自由练习':step<2?'第 '+(step+1)+' / 2 步':'再试一下 '+(step-1)+' / 2');
+    const a=$('#heading282');
+    a.style.setProperty('--yaw282',Math.round(turn*180/pi)+'deg');
+    a.style.setProperty('--side282',(x*4.5)+'px');
+    const sign=turn>0?'右':'左';
+    w('#motion282',hit+(Math.abs(turn)>.052?'　朝'+sign+Math.round(Math.abs(turn)*180/pi)+'°':''));
+    w('#control282',pc()?'正式飞行先点「接管航拍」':'轻拨慢飞，松手悬停');
+    let label,sub,side=-1,k=-1;
+    if(correct){
+      [side,k]=correct==='turn'?[0,turn>0?2:3]:correct==='offset'?[1,x>0?2:3]:correct==='low'?[0,0]:[1,0];
+      const msg=correct==='turn'?'机头偏'+sign+'了':correct==='offset'?'飞到'+(x>0?'右':'左')+'边了':correct==='low'?'飞低了':'退远了';
+      label=msg+'，'+prompt(side,k);
+      sub=correct==='turn'?Math.abs(x)<.65?'让'+targetWord()+'回到正中，箭头朝上就松手。':'看下方小箭头，转到朝上就松手。':correct==='offset'?'横着移回中线，机头朝向保持不变。':correct==='low'?'回到能看清门头的高度。':K()?'飞回斑马线附近。':'朝校名飞近一点。'
+    }else if(hold){
+      label=hold==='turn'?'机头已回正，松手悬停':hold==='offset'?'回到中线了，松手悬停':'回到练习区了，松手悬停';
+      sub=pc()?'松开按键或鼠标。':'把手指从摇杆上抬起来。'
+    }else if(completing){
+      label=(['近了','升起来了','移到右边了','向右转了'][step]||'到位了')+'，'+(pc()?'松开':'松手')+'悬停';
+      sub=step===0?'看，'+targetWord()+'比刚才大了。':step===1?'现在可以看到门顶了。':step===2?'机头没转，校门向左挪了。':'机头转向了右边。'
+    }else if(step<4){
+      [side,k]=course[step];
+      const why=['前进','上升','向右平移','向右转头'][step];
+      label=prompt(side,k)+'，'+why;
+      sub=[pc()?'按住右边的圆点往上拖，再松开。':'往校门飞。看到'+targetWord()+'变大，就松手。',pc()?'按住 W 看见门顶，再松开。':'看见门顶就松手。向下拨会降低高度。','右杆管移动。看看机头有没有转。','左杆管转向。盯住'+targetWord()+'，看看它往哪边走。'][step];
+      if(step===1)sub=pc()?'按住 W 升高，松开就能停住。':'刚才是前进，这次试试升高。看见门顶就松手。';
+    }else{
+      label='学会了，自己试试吧';
+      sub=pc()?'W / S 升降，A / D 转向。接管后移动鼠标就能平移，回中悬停。':'左杆升降、转向，右杆前后、左右移动。飞进校园后，上下滑动画面调云台。'
+    }
+    if(!correct&&!hold&&step>=2&&step<4&&!completing)sub=step===2?'横着飞，机头方向不变。':'原地转头，留意眼前的'+targetWord()+'。';
+    if(!correct&&!hold&&!completing&&performance.now()<until)sub=notice;
+    w('#ask282',label);w('#why282',sub);
+    light(side,k);
+    const ok=step>=2&&!correct&&!hold;
+    const finish=$('#flyGate282');if(finish.hidden===ok)finish.hidden=!ok;
+    if(ok)w('#flyGate282',entry&&K()&&sceneAt?.safe?'从这里起飞':entry?'开始航拍':'回到刚才的位置');
+    w('#stop282',entry?(step>=2?'结束练习':'跳过练习'):'返回航拍')
+ }
+ function outside(){
+    if(Math.abs(turn)>.221)return 'turn';
+    if(Math.abs(x)>3.72)return 'offset';
+    if(h< -1.73)return 'low';
+    if(z< -4.15)return 'far';
+    return ''
+ }
+ function paint(now){
+   if(!live||!held||!opened||D.hidden||closing)return;
+   dt=last?cap((now-last)/1000,0,.066):0;last=now;
+   let [rx,ry,lx,ly]=values();
+   const left=Math.abs(lx)+Math.abs(ly),rightVal=Math.abs(rx)+Math.abs(ry),quiet=left+rightVal<.05,changed=left!==leftWas||rightVal!==rightWas;
+   if(quiet&&!changed&&!repaint&&!completing&&!hold&&!until)return;
+   leftWas=left;rightWas=rightVal;
+   if(quiet&&hold){
+     hold='';
+     // A diagonal manoeuvre can reach two limits before either stick is released.
+     correct=outside();if(correct&&flown.length<64)flown.push(correct)
+   }
+   if(!quiet&&!hold){
+     const old=turn,ox=x,oh=h,oz=z;
+     turn=cap(turn+lx*dt*.54,-.296,.296);
+     const sin=Math.sin(turn),cos=Math.cos(turn);
+     x=cap(x+(rx*cos+ry*sin)*dt*4.1,-4.5,4.5);
+     z=cap(z+(ry*cos-rx*sin)*dt*5.6,-4.5,6.5);
+     h=cap(h+ly*dt*3.55,-1.87,4.45);
+     if(x!==ox||z!==oz||h!==oh||turn!==old)repaint=true;
+     const limit=outside();
+     if(!correct||limit==='turn'&&correct!=='turn'){
+       correct=limit;
+       if(correct&&flown.length<64)flown.push(correct)
+     }
+     if(correct){
+       const solved=correct==='turn'?Math.abs(turn)<.025||turn*old<0:correct==='offset'?Math.abs(x)<.18||x*ox<0:correct==='low'?h>=-.04:z>=-.08;
+       if(solved){
+         if(correct==='turn')turn=0;
+         if(correct==='offset')x=0;
+         if(correct==='low')h=0;
+         if(correct==='far')z=0;
+         hold=correct;correct='';if(flown.length<64)flown.push('home-'+hold);repaint=true
+       }
+     }
+     if(!correct&&!hold&&step<4&&!completing){
+      const input=[ry,ly,rx,lx][step];
+      aim+=dt*Math.max(0,input);
+      if(aim>=[.27,.30,.29,.20][step])completing=true
+     }
+   }
+   if(completing&&!correct&&quiet){
+     flown.push(['forward','lift','strafe','yaw'][step]);step++;aim=0;completing=false;
+     if(step===2){notice='已经学会起飞。再试试右移和右转的区别。';until=now+2000}
+   }
+   else if(quiet&&changed&&!correct&&!hold&&step<4&&aim>0){
+     notice=pc()?(course[step][0]?'再把圆点拖远一点，看到“松开”再放手。':'再按久一点，看到“松开”再放手。'):'再把摇杆推远一点，看到“松手”再停。';
+     until=now+2050
+   }
+   if(until&&now>=until)until=0;
+   if(repaint)paintView();guide()
+ }
+ return {mount,reset,paint,resize,key,end,proof:()=>({live,entry,step,correct,hold,site:base&&name(),x,z,h,turn,axes:pads.length?values():[],scene:sceneAt,track:[...flown],lesson:yard&&$('#ask282').textContent})}
+})();
+ function updateMode(m,replay){layer.dataset.mode=m;layer.querySelector('.flight222-grid').innerHTML=diagrams[m].map(([name,desc,svg])=>'<div class="flight222-cardlet">'+svg+'<b>'+name+'</b><p>'+desc+'</p></div>').join('');layer.querySelector('.flight222-local').textContent=m==='touch'?'自行飞近时，点击现场探索按钮。':'点「接管航拍」亲自飞行，靠近后按 F 进入现场。';learn282.reset(!!pendingEntry224)}
  function hideRotate(){if(rotate)rotate.hidden=true;clearTimeout(rotateTimer)}
  function briefRotate(){if(rotationShown||inputMode()!=='touch'||!window.viewAdvice267.portrait()||opened||recordLive())return;rotationShown=true;rotate.hidden=false;rotateTimer=setTimeout(hideRotate,3800)}
  function open(replay=false){
@@ -10738,7 +11026,7 @@ const landscapeLight=(()=>{
    updateMode(mode,replay);layer.hidden=false;layer.classList.remove('closing','is-visible');card.style.transform='';card.style.opacity='';card.style.borderRadius='';layer.querySelector('#flightGuideStart222').disabled=false;document.body.classList.add('flightGuide222Active');
    inert=[];for(const n of document.body.children){if(n===layer||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.inert)continue;n.inert=true;inert.push(n)}
    const hint=el('flyStart18');if(hint)hint.hidden=true;
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(opened&&!closing){layer.classList.add('is-visible');layer.querySelector('#flightGuideStart222').focus({preventScroll:true})}}));return true
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(opened&&!closing){layer.classList.add('is-visible');layer.querySelector('#lesson282').focus({preventScroll:true})}}));return true
  }
  function finish(){
    if(!opened)return;let snap=held;held=null;try{localStorage.setItem(KEY+mode,'seen')}catch{}layer.hidden=true;layer.classList.remove('closing','is-visible');card.getAnimations?.().forEach(a=>a.cancel());card.style.transform='';card.style.opacity='';card.style.borderRadius='';
@@ -10749,8 +11037,8 @@ const landscapeLight=(()=>{
    else if(focusBack?.isConnected&&!focusBack.inert)focusBack.focus({preventScroll:true});focusBack=null;
  }
  function close(){
-   if(!opened||closing)return;closing=true;layer.querySelector('#flightGuideStart222').disabled=true;layer.classList.add('closing');
-   const a=card.getBoundingClientRect(),b=visibleRect(bulb),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?0:1050;
+   if(!opened||closing)return;closing=true;const wasTrial=learn282.end();layer.querySelector('#flightGuideStart222').disabled=true;layer.classList.add('closing');
+   const a=card.getBoundingClientRect(),b=visibleRect(bulb),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=(wasTrial||reduced)?0:440;
    const dx=b?(b.left+b.width/2)-(a.left+a.width/2):0,dy=b?(b.top+b.height/2)-(a.top+a.height/2):0,scale=b?Math.min(b.width/a.width,b.height/a.height)*.78:.09;
    lastFold={duration,from:[a.left+a.width/2,a.top+a.height/2],to:b?[b.left+b.width/2,b.top+b.height/2]:null,dx,dy,scale};if(!duration){finish();return}
    let done=false;const end=()=>{if(done)return;done=true;finish()};
@@ -10765,9 +11053,9 @@ const landscapeLight=(()=>{
    if(!checked){checked=true;briefRotate()}
  }
  window.requestFlightGuide224=()=>{pendingEntry224=true;requestedEntry224++;return true};window.cancelFlightGuide224=()=>{pendingEntry224=false};window.flightOnboarding222Open=()=>opened;window.flightOnboarding222Tick=tick;window.openFlightOnboarding222=open;window.flightOnboarding222Recording=recordLive;window.flightOnboarding222OwnsHints=()=>true;
- window.flightOnboarding222Proof=()=>({open:opened,closing,mode:mode||inputMode(),seen:seen(mode||inputMode()),entryPending:pendingEntry224,entryRequested:requestedEntry224,entryConsumed:consumedEntry224,stored:(()=>{try{return localStorage.getItem(KEY+(mode||inputMode()))==='seen'}catch{return false}})(),bulb:!!visibleRect(bulb),rotate:!!visibleRect(rotate),fold:lastFold,held:held?{position:held.position,quaternion:held.quaternion,yaw:held.yaw,pitch:held.pitch}:null});
- window.addEventListener('keydown',e=>{if(!opened)return;const b=layer.querySelector('#flightGuideStart222');if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();const list=Array.from(layer.querySelectorAll('button:not([disabled])')).filter(n=>n.offsetWidth),j=list.indexOf(document.activeElement);(list[(j+(e.shiftKey?-1:1)+list.length)%list.length]||b).focus({preventScroll:true});return}if((e.target===b||e.target.closest?.('#flightTip267 button'))&&(e.key==='Enter'||e.key===' '))return;e.preventDefault();e.stopImmediatePropagation()},true);
- addEventListener('resize',()=>{if(held)held.fov=C.fov;if(!matchMedia('(orientation:portrait)').matches)hideRotate()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hideRotate()});
+ window.practice282=learn282;window.flightOnboarding222Proof=()=>({open:opened,closing,mode:mode||inputMode(),seen:seen(mode||inputMode()),entryPending:pendingEntry224,entryRequested:requestedEntry224,entryConsumed:consumedEntry224,stored:(()=>{try{return localStorage.getItem(KEY+(mode||inputMode()))==='seen'}catch{return false}})(),bulb:!!visibleRect(bulb),rotate:!!visibleRect(rotate),fold:lastFold,held:held?{position:held.position,quaternion:held.quaternion,yaw:held.yaw,pitch:held.pitch}:null});
+ window.addEventListener('keydown',e=>{if(!opened)return;const b=layer.querySelector('#flightGuideStart222');if(learn282.key(e))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();const list=Array.from(layer.querySelectorAll('button:not([disabled])')).filter(n=>n.offsetWidth),j=list.indexOf(document.activeElement);(list[(j+(e.shiftKey?-1:1)+list.length)%list.length]||b).focus({preventScroll:true});return}if(e.target.closest?.('#flightGuide222 button')&&(e.key==='Enter'||e.key===' '))return;e.preventDefault();e.stopImmediatePropagation()},true);
+ addEventListener('resize',()=>{if(held)held.fov=C.fov;learn282.resize();if(!matchMedia('(orientation:portrait)').matches)hideRotate()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hideRotate()});
 })();
 
 
@@ -12582,7 +12870,7 @@ const nameVisual262=(()=>{
  }
  function stateKind(){
   if(!window.nameHeritage262||recover252||window.boardHold16||menuUp||nb15?.isOpen||transit||flight||hist||atPanel||epsOpen||archivePreview237||window.history23?.isOpen?.()||historyFree204||window.northGallery238?.isOpen()||document.querySelector('dialog[open]')||shell19?.menuOpen?.()||window.capturePreview215Open?.()||window.flightOnboarding222Open?.()||activeApproach19()||window.autopilot222Proof?.()?.active||window.storySwitchBusy20?.())return null;
-  if(readingReady235())return 'library';
+  if(readingReady235())return window.reader281?.walking()?null:'library';
   const g=window.story20Proof?.();
   if(region(state)==='K'&&previewAllowed237()&&(stickOn||(g?.active&&!g.finished&&g.id==='kl_gate2008'&&g.phase==='at')))return 'gate';
   return null;
@@ -12625,7 +12913,7 @@ const nameVisual262=(()=>{
  function libraryCandidate(){
   if(!ribbon)return null;ribbon.updateWorldMatrix(true,false);const world=ribbon.getWorldPosition(V()),distance=world.distanceTo(C.position),v=project(world);
   // Show only on the actual reading desk, viewed from above the top surface.
-  if(distance>7.5||distance<.20||C.position.y<world.y+.035||v.z< -1||v.z>1||v.x<8||v.x>innerWidth-8||v.y<8||v.y>innerHeight-8)return null;
+  if(distance>4.33||distance<.20||C.position.y<world.y+.035||v.z< -1||v.z>1||v.x<8||v.x>innerWidth-8||v.y<8||v.y>innerHeight-8)return null;
   const cc=[[-.10,-.15],[.10,-.15],[.10,.15],[-.10,.15]].map(([x,z])=>project(ribbon.localToWorld(V(x,.01,z))));
   const b={left:Math.min(...cc.map(q=>q.x)),right:Math.max(...cc.map(q=>q.x)),top:Math.min(...cc.map(q=>q.y)),bottom:Math.max(...cc.map(q=>q.y))};
   if(b.bottom-b.top<2||b.right-b.left<5)return null;
@@ -12636,7 +12924,7 @@ const nameVisual262=(()=>{
   const gap=24,v=q.point,b=q.b,candidates=[[v.x,b.top-gap],[v.x,b.bottom+gap],[b.right+69,v.y],[b.left-69,v.y],[b.right+69,b.top+23],[b.left-69,b.top+23],[b.right+69,b.bottom-23],[b.left-69,b.bottom-23]];
   // Model-attached cues never take priority over route controls; omit the optional
   // callout when it cannot fit, retaining the existing archive/reading entry.
-  const obstacles=[...markerHUD212(now)];for(const id of ['pin','stationPin','head','seq','name','copy','story20Panel','flightRotateHint222','roomToast16']){
+  const obstacles=[...markerHUD212(now),...(state===1?window.reader281?.avoidLabel()||[]:[])];for(const id of ['pin','stationPin','head','seq','name','copy','story20Panel','flightRotateHint222','roomToast16']){
    const n=el(id);if(n&&!n.hidden&&n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&+getComputedStyle(n).opacity>.02){const r=n.getBoundingClientRect();if(r.width&&r.height)obstacles.push(r)}
   }
   for(const n of document.querySelectorAll('#spatialMarkers212:not([hidden]) .marker212:not([hidden]) .m212-title')){
@@ -12802,6 +13090,7 @@ window.way266=(()=>{
  function layer(one){
    const ng=window.northGallery238,q=window.xgActivities;
    if(atlas.open){shut();return true}
+   if(window.reader281?.isOpen()){window.reader281.back(one);return true}
    if(nb15.isOpen){
      if(one){
        const n=sheet.querySelector('.nb-cleanbox:not([hidden]) [data-cancel], .nb-flipnav [data-unflip]:not([hidden])');
@@ -13239,3 +13528,335 @@ function prepareSheet(){
 })();
 window.campusWorkProof=travelBudget.proof;
 if(window.xgPocket.mobile)window.xgPocket.collect(scene);
+
+window.reader281=(()=>{
+ const {books,tables,sources}=window.librarySet281,{desks,volumes}=room.shelves281;
+ const d=document, make=(name,klass,parent,txt)=>{
+  const q=d.createElement(name);
+  if(klass)q.className=klass;if(txt)q.textContent=txt;
+  if(parent)parent.append(q);
+  return q;
+ };
+ function btn(parent,text,cb,klass='',label=''){
+   const b=make('button',klass,parent,text);b.type='button';b.onclick=cb;if(label)b.setAttribute('aria-label',label);return b
+ }
+ const panel=make('section','',d.body);panel.id='walk281';panel.hidden=true;panel.setAttribute('aria-label','阅览室漫步');
+ const pad=make('div','wander281',panel);pad.setAttribute('aria-hidden','true');
+ const dot=make('i','',make('span','',pad));
+ const hint=make('small','',pad,matchMedia('(pointer:coarse)').matches?'走动 · 滑屏环顾':'WASD · 拖动环顾');
+ const toggle=btn(panel,'',()=>index(true),'browse281','四张书桌，选书或走到桌前');
+ toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1V20M5 9l4 .4M5 13l4 .4M15 9l4-.4M15 13l4-.4"/></svg><span>四桌选书</span>';
+ const guide=make('small','tip281',panel,'点书翻阅');guide.setAttribute('aria-hidden','true');
+ const pick=make('dialog','',d.body);pick.id='shelf281';pick.setAttribute('aria-labelledby','shelfTitle281');
+ const page=make('section','leaf281',pick),head=make('header','',page);
+ const top=make('div','top281',head),kicker=make('small','',top),title=make('h2','',top);title.id='shelfTitle281';
+ const closer=btn(head,'合上',close,'close281');closer.autofocus=true;
+ const text=make('div','sheet281',page),foot=make('footer','',page);
+ let selected=-1,choice=-1,fromIndex=false,lastFocus=null,trip=null,last=0,stick=null,ux=0,uz=0,lastTouch=-1,aim=-1,signal='';
+ const keys=new Set();
+ let walkedAt=-1000;
+ const walking=()=>!panel.hidden&&(stick!=null||keys.size>0||!!trip||performance.now()-walkedAt<180);
+ function bookplate(parent,i){
+   let c=make('canvas','print281',parent);c.width=224;c.height=320;
+   window.libraryPrint281(c.getContext('2d'),i);c.setAttribute('aria-hidden','true')
+ }
+ const id=i=>'wq_library_archive:book-'+books[i][0];
+ const saved=i=>window.lightTrail235?.snapshot?.().find(r=>r.id===id(i));
+ function slot(i){return ['一','二','三','四'][i]+'桌'}
+ function sound(){window.xgScoreCue?.('page')}
+ function open(){
+   stop();trip=null;hide();
+   if(pick.open)return;
+   lastFocus=d.activeElement;
+   pick.showModal();d.body.classList.add('bookOpen281');
+ }
+ function close(){
+   if(!pick.open)return;
+   pick.close();afterClose()
+ }
+ function afterClose(){
+   if(pick.open)return;
+   d.body.classList.remove('bookOpen281');stop();dirty=true;
+   input19?.refresh();shell19?.refresh?.();
+   if(lastFocus?.isConnected&&lastFocus!==d.body&&lastFocus.offsetWidth)lastFocus.focus({preventScroll:true});
+   lastFocus=null
+ }
+ pick.addEventListener('close',afterClose);
+ pick.addEventListener('cancel',e=>{e.preventDefault();back(true)});
+ pick.addEventListener('pointerdown',e=>{if(e.target===pick)lastTouch=e.pointerId});
+ pick.addEventListener('pointerup',e=>{if(e.target===pick&&e.pointerId===lastTouch)close();lastTouch=-1});
+ function drawPage(k,t,listing){
+   text.replaceChildren();foot.replaceChildren();page.classList.toggle('index281',listing);
+   kicker.textContent=k;title.textContent=t;open();text.scrollTop=0
+ }
+ function index(enter=false){
+   if(enter&&!ready())return;
+   const prev=selected;selected=choice=-1;fromIndex=false;
+   drawPage('温泉校区　/　黄文弼图书馆','选择一张书桌',true);
+   const grid=make('div','desks281',text);sound();
+   for(const [k,label] of tables.entries()){
+     const group=make('section','desk281',grid);group.style.setProperty('--desk281',books[3*k][3]);
+     const rack=make('div','rack281',group);
+     const heading=make('h3','',rack);make('small','',heading,'0'+(k+1));make('span','',heading,label);
+     const visit=btn(rack,'到桌前',()=>lead(k),'lead281','走到第'+slot(k)+'，'+label);visit.dataset.go=k;
+     const row=make('div','row281',group);
+     for(let i=k*3;i<k*3+3;i++){
+       const b=btn(row,'',()=>read(i,true),'card281','翻阅《'+books[i][1]+'》');b.dataset.read=i;bookplate(b,i);
+       make('span','',b,books[i][1]);
+       if(saved(i)||i===7&&lib18.proof().completed){b.classList.add('marked281');b.setAttribute('aria-label',books[i][1]+'，已收录')}
+     }
+   }
+   make('span','',foot,'点书翻阅，或选「到桌前」走近看看。');
+   if(prev>=0)text.querySelector('[data-read="'+prev+'"]')?.focus();else closer.focus({preventScroll:true})
+ }
+
+ function read(i,from=false){
+   if((!pick.open&&!ready())||trip)return;
+   stop();
+   if(i===7){close();openBook18();return}
+   selected=i;choice=-1;fromIndex=from;
+   const row=books[i],k=Math.floor(i/3),note=saved(i);
+   drawPage('第'+slot(k)+'　/　'+tables[k],row[1],false);
+   page.style.setProperty('--book281',row[3]);
+   const body=make('article','folio281',text),spine=make('div','spine281',body);
+   bookplate(spine,i);
+   const right=make('div','extract281',body);
+   make('small','by281',right,row[2]);
+   make('p','para281',right,row[4]);make('p','prompt281',right,row[5]);
+   const turn=make('div','turn281',right);
+   for(let n=0;n<2;n++){
+     const b=btn(turn,row[6+n*2],()=>choose(n,true),'');
+     b.dataset.side=n;b.setAttribute('aria-pressed','false')
+   }
+   const answer=make('div','answer281',right);
+   answer.setAttribute('aria-live','polite');answer.hidden=true;
+   const response=make('p','',answer);
+   const refs=make('nav','refs281',right);refs.setAttribute('aria-label','延伸阅读');
+   for(let j of row.slice(10)){
+     const [s,url]=sources[j],a=make('a','',refs,s+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+   }
+   btn(foot,'全部书桌',()=>index(),'back281');
+   const collect=btn(foot,'收入手记',()=>{
+     if(choice===-1||saved(i))return;
+     const [caption,url]=sources[row[10]];
+     const ok=window.lightTrail235.mark({id:id(i),title:'图书馆 · '+row[1],campus:'W',kind:'观察',action:'读《'+row[1]+'》',detail:row[7+2*choice],source:{title:caption,url}});
+     if(ok||saved(i)){collected();dirty=true}
+     else {collect.textContent='手记已满';collect.disabled=true}
+   },'collect281');
+   collect.disabled=true;
+   function collected(){
+    const record=saved(i);
+    collect.disabled=true;collect.textContent='已收入手记';
+    for(let b of turn.children)b.classList.toggle('pinned281',record?.detail===row[7+2*Number(b.dataset.side)])
+   }
+   function choose(n,interact){
+     choice=n;
+     for(let b of turn.children)b.setAttribute('aria-pressed',String(Number(b.dataset.side)===n));
+     answer.hidden=false;response.textContent=row[7+2*n];
+     if(!saved(i))collect.disabled=false;
+     if(interact){
+       sound();
+       const bottom=answer.getBoundingClientRect().bottom-text.getBoundingClientRect().bottom;
+       if(bottom>0)text.scrollTop+=bottom+9
+     }
+   }
+   if(note){choose(note.detail===row[9]?1:0,false);collected()}
+   else if(pick.open)sound();
+   closer.focus({preventScroll:true});
+ }
+ function back(one){
+   if(!pick.open)return;
+   if(one&&choice>=0){
+     choice=-1;
+     text.querySelector('.answer281').hidden=true;
+     for(const b of text.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed','false');
+     foot.querySelector('.collect281').disabled=true;text.scrollTop=0;return
+   }
+   if(one&&fromIndex){index();return}
+   close()
+ }
+ const local=(p=C.position)=>L.worldToLocal(p.clone()),world=(x,y,z)=>wp(L,x,y,z);
+ function ready(){
+   if(state!==1||!indoor16.active||indoor16.state!==1||!readingReady235()||window.way266?.held()||document.hidden||window.approach19Active?.()||window.storySwitchBusy20?.())return false;
+   return !window.paper18Active?.()&&!window.flightOnboarding222Open?.()&&!window.warmVis202&&!hist&&!epsOpen&&!window.capturePreview215Open?.();
+ }
+ function valid(x,z){
+   if(Math.abs(x)>4.975||z< -5.57||z>.48)return false;
+   if(Math.abs(x-.12)<.983&&z< -5.285)return false;
+   for(let k=0;k<desks.length;k++){
+     const a=Math.abs(x-desks[k][0]),b=z-desks[k][1];
+     if(a<1.407&&Math.abs(b)<.732)return false;
+     if(b>.34&&b<1.236&&a<1.026)return false
+   }
+   return true
+ }
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),mix=(x,y,t)=>x+(y-x)*t;
+ function clear(a,b){
+   const n=Math.max(1,Math.ceil(dist(a,b)/.035));
+   for(let i=1;i<=n;i++)if(!valid(mix(a.x,b.x,i/n),mix(a.z,b.z,i/n)))return false;
+   return true
+ }
+ // Six wide turning points per side in the three aisles. A line of sight is checked before walking a segment.
+ function path(a,b){
+   let bank=[a,b];for(let z of [-5.15,-2.63,-.075])for(let x of [-4.72,-1.48,1.48,4.72])bank.push({x,z});
+   for(let [x,z] of desks)bank.push({x,z:z+1.356});
+   const cost=bank.map(()=>Infinity),from=[],visited=new Set();cost[0]=0;
+   for(let n=0;n<bank.length;n++){
+    let j=-1;for(let i=0;i<bank.length;i++)if(!visited.has(i)&&cost[i]<(j<0?Infinity:cost[j]))j=i;
+    if(j<0)break;
+    if(j===1){let r=[];for(let k=1;k!=null;k=from[k])r.unshift(bank[k]);return r}
+    visited.add(j);
+    for(let i=0;i<bank.length;i++){
+     if(visited.has(i))continue;
+     const now=cost[j]+dist(bank[i],bank[j])+.11;
+     if(now<cost[i]&&clear(bank[j],bank[i])){cost[i]=now;from[i]=j}
+    }
+   }
+   return null
+ }
+
+ function lead(k){
+   const [x,z]=desks[k],p=local(),end={x,z:z+1.628};
+   let route=path(p,end);
+   if(!route){guide.textContent='沿中间过道走几步';return}
+   close();stop();
+   let len=[0];for(let j=1;j<route.length;j++)len.push(len[j-1]+dist(route[j],route[j-1]));
+   const total=len.at(-1),eye=world(x,6.50,end.z),to=world(x,5.35,z);
+   const look=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(eye,to,V(0,1,0)));
+   trip={route,len,total,t:0,duration:reduce?390:Math.max(840,Math.min(3700,530+total*286)),k,q:C.quaternion.clone(),f0:C.fov,f1:Math.min(76,Math.max(47,Math.atan(.848/C.aspect)*360/Math.PI)),look};
+   dirty=true
+ }
+ function glide(dt){
+   const a=trip;a.t+=dt;const t=Math.min(1,a.t/a.duration),f=t*t*(3-2*t),l=a.total*f;
+   let i=0;while(i<a.route.length-2&&l>a.len[i+1])i++;
+   const u=(l-a.len[i])/Math.max(.00001,a.len[i+1]-a.len[i]),b=a.route[i],c=a.route[i+1];
+   const p=world(mix(b.x,c.x,u),mix(a.route[0].y,6.50,f),mix(b.z,c.z,u));
+   const dir=V(0,0,-1).applyQuaternion(a.q.clone().slerp(a.look,f));
+   indoor16.step281(p,dir,mix(a.f0,a.f1,f));
+   if(t===1)trip=null
+ }
+ function stop(){
+   const old=stick;stick=null;ux=uz=0;keys.clear();dot.style.transform='';pad.classList.remove('held');
+   if(old!=null)try{pad.releasePointerCapture(old)}catch{}
+ }
+ function drag(e){
+   if(e.pointerId!==stick)return;
+   e.stopPropagation();e.preventDefault();
+   const r=pad.getBoundingClientRect(),x=e.clientX-r.x-r.width*.5,z=r.y+r.height*.5-e.clientY,mag=Math.hypot(x,z),range=r.width*.321;
+   const k=Math.max(0,Math.min(1,(mag-3)/Math.max(1,range-3)))/Math.max(mag,.0001);
+   ux=x*k;uz=z*k;dot.style.transform='translate('+ux*range+'px,'+(-uz*range)+'px)'
+ }
+ pad.addEventListener('pointerdown',e=>{
+   if(e.button>0||!ready()||stick!==null)return;
+   trip=null;stick=e.pointerId;
+   try{pad.setPointerCapture(stick)}catch{stop();return}
+   pad.classList.add('held');drag(e)
+ });
+ pad.addEventListener('pointermove',drag);
+ for(const k of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(k,e=>{
+   if(stick===e.pointerId){e.stopPropagation();stop()}
+ });
+ function key(e){
+   if(pick.open){
+     if(d.querySelector('dialog[open]#wayAtlas266'))return;
+     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)back(true)}
+     else if(/^(Key[WASDF]|ArrowUp|ArrowLeft|ArrowDown|ArrowRight|Space|Enter)$/.test(e.code))e.stopImmediatePropagation();
+     return
+   }
+   if(!/^Key[WASD]$/.test(e.code)||e.altKey||e.ctrlKey||e.metaKey||!ready()||e.target.closest?.('input,textarea,select,[contenteditable=true]'))return;
+   trip=null;if(!e.repeat||keys.has(e.code))keys.add(e.code);
+   e.preventDefault();e.stopImmediatePropagation()
+ }
+ addEventListener('keydown',key,true);addEventListener('keyup',e=>keys.delete(e.code),true);
+ for(const k of ['pagehide','blur','resize'])addEventListener(k,()=>{if(!panel.hidden){stop();trip=null}});
+ d.addEventListener('visibilitychange',()=>{stop();trip=null});
+ function walk(dt){
+   const x=ux+keys.has('KeyD')-keys.has('KeyA'),z=uz+keys.has('KeyW')-keys.has('KeyS');
+   if(!x&&!z)return;
+   const p=local(),forward=local(C.position.clone().add(C.getWorldDirection(V()))).sub(p);forward.y=0;forward.normalize();
+   const delta=2.08*dt*.001/Math.max(1,Math.hypot(x,z)),n=Math.max(1,Math.ceil(delta/.024));
+   const dx=(z*forward.x-x*forward.z)*delta/n,dz=(z*forward.z+x*forward.x)*delta/n;
+   let nx=p.x,nz=p.z;
+   for(let i=0;i<n;i++){
+     if(valid(nx+dx,nz+dz)){nx+=dx;nz+=dz}
+     else if(valid(nx+dx,nz))nx+=dx;
+     else if(valid(nx,nz+dz))nz+=dz;
+   }
+   if(nx===p.x&&nz===p.z)return;
+   indoor16.step281(world(nx,mix(p.y,6.18,1-Math.exp(-dt*.004)),nz))
+ }
+
+ function point(x,y,margin=0){
+   const rect=cvs.getBoundingClientRect();
+   const src=local(),v=local(V(2*(x-rect.left)/rect.width-1,1-2*(y-rect.top)/rect.height,.5).unproject(C)).sub(src).normalize();
+   if(v.y>-.02)return -1;
+   let best=Infinity,id=-1;
+   for(const b of volumes){
+     const t=(b.y-src.y)/v.y,dx=src.x+t*v.x-b.x,dz=src.z+t*v.z-b.z,c=Math.cos(b.r),s=Math.sin(b.r);
+     const u=(dx*c-dz*s)/(b.w*.5),w=(dx*s+dz*c)/(b.d*.5),m=Math.max(Math.abs(u),Math.abs(w));
+     if(t<=0||m>1+margin||m>=best)continue;
+     best=m;id=b.i
+   }
+   return id
+ }
+ function tap(e){
+   if(!ready()||trip||stick!==null||keys.size)return true;
+   const q=point(e.clientX,e.clientY,e.pointerType==='touch'?.15:.038);
+   if(q>=0){
+     const s=cvs.getBoundingClientRect(),b=volumes[q];
+     ray.setFromCamera(new T.Vector2(2*(e.clientX-s.left)/s.width-1,1-2*(e.clientY-s.top)/s.height),C);
+     const first=ray.intersectObject(L,true).find(v=>v.object.visible);
+     if(first){
+       const s=L.worldToLocal(first.point.clone());
+       if(Math.abs(s.x-b.x)>b.w*.69||Math.abs(s.z-b.z)>b.d*.68||s.y<b.y-.084)return true
+     }
+     read(q)
+   }
+   return true
+ }
+ function shade(id){
+   if(id===aim)return;
+   aim=id;
+   for(let b of volumes)if(b.gild)b.gild.visible=b.i===id;
+   const msg=aim>=0?'点读《'+books[aim][1]+'》':'点书翻阅';if(msg!==signal)guide.textContent=signal=msg;
+   dirty=true
+ }
+ let mx=null,my=null,lastCheck=0;
+ cvs.addEventListener('pointermove',e=>{if(!panel.hidden&&e.pointerType==='mouse'&&!e.buttons){mx=e.clientX;my=e.clientY;lastCheck=0}else mx=null});
+ cvs.addEventListener('pointerleave',()=>{mx=null});
+ function hide(){if(panel.hidden)return;stop();trip=null;mx=null;panel.hidden=true;d.body.classList.remove('stacks281');shade(-1)}
+ function tick(now){
+   if(state!==1){if(pick.open)close();hide();return}
+   if(!ready()){hide();return}
+   if(panel.hidden){panel.hidden=false;d.body.classList.add('stacks281');last=now;lastCheck=0}
+   const dt=Math.max(0,Math.min(60,now-last));last=now;
+   if(trip||keys.size||stick!==null)walkedAt=performance.now();
+   if(trip)glide(dt);else walk(dt);
+   if(now-lastCheck>92){
+     lastCheck=now;
+     if(trip||stick!=null||keys.size||pts.size)mx=null;
+     shade(trip?-1:point(mx??innerWidth*.5,mx==null?innerHeight*.5:my,.045))
+   }
+ }
+ function proof(){
+   const p=local(),dir=local(C.position.clone().add(C.getWorldDirection(V()))).sub(p),r=cvs.getBoundingClientRect();
+   return {ready:ready(),active:!panel.hidden,open:pick.open,selected,choice,aim,trip:trip?.k,moving:!!trip,held:stick!==null,free:valid(p.x,p.z),eye:p.toArray(),look:dir.toArray(),plate:volumes[0].face.material.map.image.width,
+    volumes:volumes.map(b=>{let v=world(b.x,b.y,b.z).project(C);return {i:b.i,title:books[b.i][1],screen:[r.left+(1+v.x)*.5*r.width,r.top+(1-v.y)*.5*r.height],visible:Math.abs(v.x)<1&&Math.abs(v.y)<1&&Math.abs(v.z)<1,saved:!!saved(b.i)}})}
+ }
+ function avoidLabel(){
+   const boxes=[pad,guide,toggle].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+   for(const b of volumes){
+     let q=world(b.x,b.y,b.z);
+     if(q.distanceToSquared(C.position)>28)continue;
+     q.project(C);if(Math.abs(q.x)>1.34||Math.abs(q.y)>1.4||Math.abs(q.z)>1)continue;
+     const c=Math.cos(b.r),s=Math.sin(b.r),X=[],Y=[];
+     for(let x of [-b.w*.51,b.w*.51])for(let z of [-b.d*.51,b.d*.51]){
+       const v=world(b.x+x*c+z*s,b.y,b.z+z*c-x*s).project(C);
+       X.push((1+v.x)*.5*innerWidth);Y.push((1-v.y)*.5*innerHeight)
+     }
+     boxes.push({left:Math.min(...X),right:Math.max(...X),top:Math.min(...Y),bottom:Math.max(...Y)})
+   }
+   return boxes
+ }
+ return {walking,avoidLabel,isOpen:()=>pick.open,interrupt:()=>{trip=null},proof,back,tick,tap}
+})();
