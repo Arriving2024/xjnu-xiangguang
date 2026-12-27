@@ -636,10 +636,91 @@ const fixed229=[0,5].includes(state),guided201=fixed229,source230=portalHover230
  const route201=guided201?bridgeTrack201(p,C.quaternion.clone(),padEye,padLook,src):null;
  if(guided201&&!route201){noticeFix19("这里的起飞点暂不可安全到达，请回正视角。");return false}
  if(route201)bridgeProof201.cross.push({src,dst,start:p.toArray(),pad:padEye.toArray(),length:route201.exteriorLength,checked:route201.exteriorSafe});
- let H=Math.max(4400,Math.min(30000,Math.max(6900/Math.max(.25,C.aspect),4100)/Math.max(.20,Math.tan(C.fov*Math.PI/360))));const base202=reduce?5500:14500,move202=route201?Math.max(base202*.19,Math.max(route201.timing202?.duration||0,route201.gaze202?.duration||0)*1000*(reduce?.40:1)):base202*.19,pre229=fixed229&&route201?.preAlign229?route201.preAlign229.duration*1000*(reduce?.40:1):0,approach202=move202+pre229,city202=base202*.81;const f={route201,fixed229,source230,dest230,preFirst229:pre229/approach202,first202:approach202/(approach202+city202),src,dst,n,old:state,op:op.clone(),dp:dp.clone(),startP:p,startA:a,padEye,padLook,endP,endA,peak:H,approach:smoothCurve([p,...prep,padEye]),along:0,t0:performance.now(),base:0,paused:false,reverse:false,duration:approach202+city202};transit=f;protocol.push(src+'→'+dst);document.body.classList.add('travel');el('crossbar').hidden=false;el('jPause').textContent='暂停';el('jCancel').disabled=false;el('jSkip').textContent='直接抵达';el('journeyName').textContent=(src==='K'?'昆仑 → 温泉':'温泉 → 昆仑')+'　/　起飞';el('jPause').focus();dirty=true}
-function renderTrip(f,t){let p,a;if(t<=f.first202){const ratio=clamp(0,t/f.first202,1),pre=f.fixed229?f.preFirst229:0,z=sstep(pre,1,ratio);if(f.route201){let q=pre&&ratio<pre?ap19.sample(f.route201.preAlign229,sstep(0,pre,ratio)):ap19.sample(f.route201,z);p=q.p;a=p.clone().add(V(0,0,-1).applyQuaternion(q.q).multiplyScalar(Math.max(4,p.distanceTo(f.padLook))))}else{p=f.approach.getPoint(z);a=f.startA.clone().lerp(f.padLook,z)}}
-else{const u=clamp(0,(t-f.first202)/(1-f.first202),1);p=fixedTripPosition229(f,u);a=fixedTripAim229(f,u,p,f.endA);if(u>=1){p.copy(f.endP);a.copy(f.endA)}}
-visibilityDuringTrip(p.y,p.x,p.z);setCam(p,a);syncCampus230();R.render(scene,C);crossSamples++;let show=p.y>1400;drawMark('kunMark',kOr,show);drawMark('wenMark',ge.anchors.wenTower,show);el('placeTitle').hidden=!show;el('jProgress').style.width=(100*t).toFixed(1)+'%';let phase=t<.2?'前往起飞点':t<.38?'从校园升起':t<.77?'乌鲁木齐　·　约 9.8 km':t<.90?'下降':'抵达校园';let name202=(f.src==='K'?'昆仑 → 温泉':'温泉 → 昆仑')+'　/　'+(f.reverse?'返回出发处':phase);if(el('journeyName').textContent!==name202)el('journeyName').textContent=name202}
+ let H=Math.max(4400,Math.min(30000,Math.max(6900/Math.max(.25,C.aspect),4100)/Math.max(.20,Math.tan(C.fov*Math.PI/360))));const f={route201,fixed229,source230,dest230,src,dst,n,old:state,op:op.clone(),dp:dp.clone(),startP:p,startA:a,padEye,padLook,endP,endA,peak:H,approach:smoothCurve([p,...prep,padEye]),along:0,t0:performance.now(),base:0,paused:false,reverse:false,duration:0};transit=planTransit279(f);protocol.push(src+'→'+dst);document.body.classList.add('travel');el('crossbar').hidden=false;el('jPause').textContent='暂停';el('jCancel').disabled=false;el('jSkip').textContent='直接抵达';el('journeyName').textContent=(src==='K'?'昆仑 → 温泉':'温泉 → 昆仑')+'　/　起飞';el('jPause').focus();dirty=true}
+// Integral of a smooth speed ramp. Both the velocity and acceleration join at zero.
+// The same pose is recovered by travelling backwards or resuming from pause.
+function roll279(t,a=.23){
+ t=clamp(0,t,1);
+ if(t>=1)return 1;
+ const k=1/(1-a),x=Math.min(t,1-t);
+ if(x>=a)return (t-a*.5)*k;
+ const r=x/a,p=a*k*r*r*r*(1-.5*r);
+ return t<.5?p:1-p
+}
+function tripAim279(p,yaw,pitch,r){
+ const h=Math.cos(pitch);
+ return p.clone().addScaledVector(V(Math.sin(yaw)*h,Math.sin(pitch),Math.cos(yaw)*h),r)
+}
+function bearing279(v){return [Math.atan2(v.x,v.z),Math.atan2(v.y,Math.hypot(v.x,v.z))]}
+// Use actual camera headings at the two ends, before sampling the moving eye. Looking
+// back at a point just crossed produced a fast half turn over the W campus.
+function planTransit279(f){
+ const a=bearing279(C.getWorldDirection(V())),b=bearing279(f.padLook.clone().sub(f.padEye)),c=bearing279(f.endA.clone().sub(f.endP));
+ b[0]=unwrap229(a[0],b[0]);
+ const north=unwrap229(b[0],Math.PI);
+ c[0]=unwrap229(north,c[0]);
+ const turn=Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const dist=f.route201?.total??f.startP.distanceTo(f.padEye);
+ const stationary=dist<.75;
+ const factor=reduce?.42:1;
+ const move=f.route201?Math.max(stationary?.18:Math.min(2.45,.42+dist*.066),f.route201.timing202?.duration||0):2.76;
+ const entry=1000*factor*Math.max(stationary?.16:move,turn*1.36/(cameraRad229*65));
+ // The map still reads north-up. Farther portrait views get a little more time at altitude.
+ const cruise=1000*(reduce?4.7:11.95+Math.max(0,Math.log(f.peak/10500))*1.36);
+ f.duration=cruise+entry;f.first202=entry/f.duration;
+ f.lens279={a,b,c,north,stationary,low:Math.min(f.padEye.y,f.endP.y),scale:Math.log1p(f.peak/Math.max(28,Math.min(45,f.padEye.y,f.endP.y)))};
+ return f
+}
+function fixedTripPosition229(f,u){
+ u=clamp(0,u,1);
+ const h=f.lens279;
+ // Keep changes in apparent size even, instead of rushing through the last 300 metres.
+ const w=roll279(Math.min(u,1-u)/.36,.195);
+ const height=f.peak*Math.expm1(h.scale*w)/Math.expm1(h.scale);
+ const cut=135,ramp=184,above=Math.max(0,height-cut);
+ const run=above<ramp?above*above/(2*ramp):above-ramp*.5,total=Math.max(1,f.peak-cut-ramp*.5),x=clamp(0,run/total,1);
+ const D=Math.max(1,f.padEye.distanceTo(f.endP));
+ const solve=fraction=>x/(x+(1-x)*Math.max(.025,fraction*D/(.97*total)));
+ const v=u<.36?.29*solve(.29):u>.64?1-.37*solve(.37):.29+.34*roll279((u-.36)/.28,.32);
+ const p=f.padEye.clone().lerp(f.endP,v);p.y+=height;return p
+}
+function fixedTripAim229(f,u,p,a){
+ const h=f.lens279,{b,c,north}=h;
+ const yaw=b[0]+(north-b[0])*roll279((u-.019)/.341,.27)+(c[0]-north)*roll279((u-.64)/.342,.27);
+ const mapPitch=-86*cameraRad229;
+ const pitch=b[1]+(mapPitch-b[1])*roll279((u-.022)/.338,.29)+(c[1]-mapPitch)*roll279((u-.651)/.337,.29);
+ return tripAim279(p,yaw,pitch,Math.max(20,a.distanceTo(p)))
+}
+function portalLens279(tr){
+ // Keep the approved safe route, but let the view acquire the pad before the last metre.
+ const a=angles265(C.quaternion),target=tr.quats.at(-1).clone(),b=angles265(target);
+ const turn=unwrap229(a[0],b[0])-a[0],tilt=b[1]-a[1],sweep=Math.hypot(turn,tilt);
+ guideView201(tr);flare265(tr);
+ const nominal=Math.max(.62,tr.timing202?.duration||0,tr.duration||0);
+ const settle=Math.max(.52,sweep*1.32/(cameraRad229*67));
+ tr.duration=Math.max(nominal,settle);
+ const wait=Math.max(0,Math.min(.38,1-settle/tr.duration));
+ tr.levelQ233=(pos,e,u)=>{
+  const k=roll279((u-wait)/(1-wait),.24);
+  return pose265(a[0]+turn*k,a[1]+tilt*k)
+ };
+ return null
+}
+function renderTrip(f,t){
+ let p,a;
+ if(t<=f.first202){
+   const {a:from,b:to,stationary}=f.lens279,ratio=clamp(0,t/f.first202,1),ease=sstep(0,1,ratio),turn=roll279(ratio,.26);
+   if(stationary)p=f.startP.clone().lerp(f.padEye,ease);
+   else if(f.route201)p=ap19.sample(f.route201,ease).p;
+   else p=f.approach.getPoint(ease);
+   const r=f.startP.distanceTo(f.startA)*(1-ease)+f.padEye.distanceTo(f.padLook)*ease;
+   a=tripAim279(p,from[0]+(to[0]-from[0])*turn,from[1]+(to[1]-from[1])*turn,Math.max(.1,r))
+ }else{
+   const u=clamp(0,(t-f.first202)/(1-f.first202),1);
+   p=fixedTripPosition229(f,u);a=fixedTripAim229(f,u,p,f.endA);
+   if(u>=1){p.copy(f.endP);a.copy(f.endA)}
+ }
+ visibilityDuringTrip(p.y,p.x,p.z);setCam(p,a);syncCampus230();R.render(scene,C);crossSamples++;let show=p.y>1400;drawMark('kunMark',kOr,show);drawMark('wenMark',ge.anchors.wenTower,show);el('placeTitle').hidden=!show;el('jProgress').style.width=(100*t).toFixed(1)+'%';const leg=(t-f.first202)/(1-f.first202);let phase=leg<0?(f.lens279.stationary?'调整航向':'前往起飞点'):leg<.29?'从校园升起':leg<.715?'乌鲁木齐　·　约 9.8 km':leg<.934?'下降':'抵达校园';let name202=(f.src==='K'?'昆仑 → 温泉':'温泉 → 昆仑')+'　/　'+(f.reverse?'返回出发处':phase);if(el('journeyName').textContent!==name202)el('journeyName').textContent=name202}
 
 // Transfer route-boundary focus to the real control, never the invisible legacy dock.
 // The new primary may still be settling; a passive, labelled route surface is then safest.
@@ -809,7 +890,7 @@ function scienceDoorHit263(cast){
 function geometryTap(ev){if(flight||atPanel||optic.active()||epsOpen||transit)return;if(transportHit(ev)||window.v15Hit?.(ev))return;if(state===4&&scienceNotebook235.hit(ev))return;let rect=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-rect.left)/rect.width*2-1,1-(ev.clientY-rect.top)/rect.height*2),C);if(state===3){if(scienceDoorHit263(ray))act();return}let obj=state===0?L:state===1?room.book:state===4?optic.scope:state===5?kShape:state===2?A:null;if(!obj)return;let hits=ray.intersectObject(obj,true);if(!hits.length)return;let actual=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.distance>.15);if(actual&&actual.distance<hits[0].distance-.42)return;if(state===4){startOptical();return}act()}
 cvs.addEventListener('pointerdown',e=>{if(window.v15Busy?.()||stickOn||transit||epsOpen||optic.active()||hist||atPanel||flight)return;cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){press={x:e.clientX,y:e.clientY};sessionMoved=false}if(pts.size===2){let [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);mid=[(a.x+b.x)/2,(a.y+b.y)/2];sessionMoved=true}});
 cvs.addEventListener('pointermove',e=>{let last=pts.get(e.pointerId);if(!last||flight||atPanel)return;let dx=e.clientX-last.x,dy=e.clientY-last.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>4)sessionMoved=true;
-if(pts.size===2){let [a,b]=[...pts.values()],len=Math.hypot(a.x-b.x,a.y-b.y),m=[(a.x+b.x)/2,(a.y+b.y)/2];if(len>2&&pinch>2)zoom(pinch/len);if(mid)pan(m[0]-mid[0],m[1]-mid[1]);pinch=len;mid=m;dragCount++}else if(sessionMoved){if(e.shiftKey)pan(dx,dy);else if(indoor16.isIndoor(state))tilt(-grabAngle244(dx)/.0045,grabAngle244(dy)/.0038);else tilt(dx,dy);dragCount++}});
+if(pts.size===2){let [a,b]=[...pts.values()],len=Math.hypot(a.x-b.x,a.y-b.y),m=[(a.x+b.x)/2,(a.y+b.y)/2];if(len>2&&pinch>2)zoom(pinch/len);if(mid)pan(m[0]-mid[0],m[1]-mid[1]);pinch=len;mid=m;dragCount++}else if(sessionMoved){if(e.shiftKey)pan(dx,dy);else if(indoor16.isIndoor(state))tilt(-gazeDelta279(dx)/.0045,gazeDelta279(dy)/.0038);else tilt(dx,dy);dragCount++}});
 
 function endPtr(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(e.type==='pointerup'&&!sessionMoved&&pts.size===0)geometryTap(e);if(pts.size<2){mid=null;pinch=0}if(!pts.size)press=null}cvs.addEventListener('pointerup',endPtr);cvs.addEventListener('pointercancel',endPtr);cvs.addEventListener('wheel',e=>{e.preventDefault();if(!hist&&!flight&&!atPanel&&!stickOn&&!transit&&!epsOpen&&!optic.active())zoom(Math.exp(clamp(-1,e.deltaY*.0013,1)))},{passive:false});
 addEventListener('keydown',e=>{if(window.xgActivities?.active?.()||e.defaultPrevented||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=combobox]'))return;if(window.paper18Active?.()||menuUp||stickOn||transit||epsOpen||optic.active())return;if(hist){if(e.key==='Escape')histClose();return}if(e.key==='Escape'){if(atPanel)el('close').click();else if(flight)stopFlight();else if(state>0)el('back').click();return}if(atPanel||flight)return;let m={'ArrowLeft':[16,0],'ArrowRight':[-16,0],'ArrowUp':[0,-13],'ArrowDown':[0,13]};if(m[e.key]){e.preventDefault();tilt(...m[e.key])}else if(e.key==='+'||e.key==='=')zoom(.88);else if(e.key==='-')zoom(1.14);else if(e.key==='Home'){e.preventDefault();el('home').click()}});
@@ -4984,7 +5065,7 @@ const stops=[
     const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
     if(!pan.drag&&Math.hypot(dx,dy)<5)return;
     const v=new T.Euler().setFromQuaternion(look,'YXZ'),angle=innerHeight*glass.projectionMatrix.elements[5]*.5;
-    v.y+=Math.atan2(dx,angle);v.x=Math.max(-1.42,Math.min(1.42,v.x+Math.atan2(dy,angle)));v.z=0;look.setFromEuler(v);
+    v.y+=gazeDelta279(dx,angle);v.x=Math.max(-1.42,Math.min(1.42,v.x+gazeDelta279(dy,angle)));v.z=0;look.setFromEuler(v);
     pan.x=e.clientX;pan.y=e.clientY;pan.drag=true;dirtyView=true;e.preventDefault()
  };
  view.addEventListener('pointermove',move);
@@ -5036,7 +5117,9 @@ window.gymMoment236Proof=()=>q16('kl_gym')?.room?.getState()?.moment||'opening';
  function gymGradNote236(){if(document.getElementById('gymGradNote236')?.open)return;const d=document.createElement('dialog');d.id='gymGradNote236';d.style.cssText='border:1px solid #bda37c;border-radius:14px;background:#f1e5cf;color:#604b38;padding:24px;width:min(420px,86vw);box-shadow:0 12px 60px #0007';d.innerHTML='<h2>写给毕业的自己</h2><p>翻过两页校历，把这一笔带向下一程。</p><textarea aria-label="毕业寄语" rows="4" maxlength="160" style="display:block;width:100%;box-sizing:border-box;background:#fff8e7;color:#443b2e;border:1px solid #c7b28b;padding:10px"></textarea><p><a href="https://www.xjnu.edu.cn/info/1069/5291.htm" target="_blank" rel="noopener noreferrer">2024年毕业典礼 · 校方报道 ↗</a></p><footer style="display:flex;gap:12px"><button type="button">保存本机寄语</button><button type="button">返回</button></footer><p data-save-status role="status" aria-live="polite"></p>';document.body.append(d);const t=d.querySelector('textarea'),b=d.querySelectorAll('button');try{t.value=localStorage.getItem('xjnu-gym-grad-236')||''}catch{}const ready=()=>{b[0].disabled=!t.value.trim()};t.addEventListener('input',ready);ready();b[0].onclick=()=>{if(!t.value.trim())return;try{localStorage.setItem('xjnu-gym-grad-236',t.value);if(localStorage.getItem('xjnu-gym-grad-236')!==t.value)throw Error('not saved')}catch{d.querySelector('[data-save-status]').textContent='未能保存在本机。文字仍在这里，可重试或复制。';t.focus({preventScroll:true});return}q16('kl_gym').room.markGradNote();d.close()};b[1].onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();dirty=true;show16()},{once:true});d.showModal();}
  function feedback16(s){el('roomToast16').textContent=s;dirty=true}
 // Camera grab: measured in CSS pixels; both touch and mouse move the visible model with the pointer.
-function grabAngle244(delta){return Math.atan(delta*2*Math.tan(C.fov*Math.PI/360)/Math.max(1,innerHeight))}
+function gazeDelta279(delta,focal=innerHeight/(2*Math.tan(C.fov*Math.PI/360))){
+ return -Math.atan2(delta,Math.max(1,focal))
+}
 function paintHeld16(){if(!cam16.aim||!field15)return;let base=cam16.aim,eye=base.p,dir=base.a.clone().sub(eye),length=dir.length(),ang=Math.atan2(dir.x,dir.z)+cam16.panX,p=Math.asin(dir.y/length)+cam16.panY;setCam(eye,eye.clone().add(V(Math.sin(ang)*Math.cos(p),Math.sin(p),Math.cos(ang)*Math.cos(p)).multiplyScalar(length)));field15.look.copy(target);field15.focus.copy(eye)}
 function aimRoom16(r,id){const portrait=innerWidth<innerHeight;if(portrait&&id==='kl_gym'){const st=r.getState();if(st.moment==='opening'&&st.selected<0){const seat=r.targets.find(o=>o.userData.seat==='near');if(seat){seat.updateWorldMatrix(true,false);return seat.getWorldPosition(V())}}}if(r.wideRoom234)return dormAim234(r);return r.look.clone()}
 function bookClose509Fov(p,a){const r=q16('kl_main509')?.room,o=r?.targets.find(x=>x.userData?.action==='page');if(!o)return storyRoomFov244('kl_main509');if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);const box=o.geometry.boundingBox,aspect=innerWidth/Math.max(1,innerHeight),view=new T.PerspectiveCamera(45,aspect,.13,6200);view.position.copy(p);view.lookAt(a);view.updateMatrixWorld(true);let half=.15;for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y]){const v=o.localToWorld(V(x,y,0)).applyMatrix4(view.matrixWorldInverse),d=Math.max(.1,-v.z);half=Math.max(half,Math.abs(v.x)/d/Math.max(.1,aspect)/.90,Math.abs(v.y)/d/(innerWidth<innerHeight?.72:.60))}return clamp(28,2*Math.atan(half)*180/Math.PI,108)}
@@ -5085,7 +5168,7 @@ function cueRoomHit241(e){
  return picked.length===1?picked[0]:null;
 }
 function pointer16(e,stage){if(!usable16())return;const r=q16(field15.id).room;if(stage==='down'){if(e.button>0||cam16.press)return;const direct=hitRoom16(e),cue=!direct?cueRoomHit241(e):null,h=direct||cue,draw=h&&field15.id==='kl_tjb104'&&h.object.userData.action!=='reset';cam16.press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,h,cue:cue?.object,draw,old:null,delta:0,phase:'start'};cvs.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();}
- else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h||a.delta>=8){let mx=a.dragged?sx:dx,my=a.dragged?sy:dy;a.dragged=true;const limitMeal=diningID(field15.id),limitQi245=limitMeal?Math.PI*2:field15.id==='wq_qixue'?85*Math.PI/180:.52;cam16.panX=Math.min(limitQi245,Math.max(-limitQi245,cam16.panX+grabAngle244(mx)));cam16.panY=Math.min(limitMeal?.62:.22,Math.max(limitMeal?-.62:-.22,cam16.panY+grabAngle244(my)));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'&&(!a.cue||(hitRoom16(e)||cueRoomHit241(e))?.object===a.cue)){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
+ else{let a=cam16.press;if(!a||a.id!==e.pointerId)return;let dx=e.clientX-a.x,dy=e.clientY-a.y,touch=e.pointerType==='touch',sx=e.clientX-a.lastX,sy=e.clientY-a.lastY;a.lastX=e.clientX;a.lastY=e.clientY;a.delta=Math.max(a.delta,Math.hypot(dx,dy));if(stage==='move'){if(a.delta>3){if(a.draw){let h=hitRoom16(e);if(h?.object===a.h.object&&h.uv){if(a.phase==='start'){r.traceUV(a.h.uv,'start');glowDone232(field15.id,a.h.object);a.phase='move'}r.traceUV(h.uv,'move');a.old=h.uv.clone();dirty=true}}else if(!a.h||a.delta>=8){let mx=a.dragged?sx:dx,my=a.dragged?sy:dy;a.dragged=true;const limitMeal=diningID(field15.id),limitQi245=limitMeal?Math.PI*2:field15.id==='wq_qixue'?85*Math.PI/180:.52;cam16.panX=Math.min(limitQi245,Math.max(-limitQi245,cam16.panX+gazeDelta279(mx)));cam16.panY=Math.min(limitMeal?.62:.22,Math.max(limitMeal?-.62:-.22,cam16.panY+gazeDelta279(my)));paintHeld16()}}}else{if(a.draw&&a.phase==='move'){if(stage==='cancel')r.traceUV(a.old||a.h.uv,'cancel');else{r.traceUV(a.old||a.h.uv,'end');cam16.actions++;feedback16('连线已同步到议课厅')}}else if(a.h&&a.delta<8&&stage!=='cancel'&&(!a.cue||(hitRoom16(e)||cueRoomHit241(e))?.object===a.cue)){use16(a.h)}cam16.press=null;try{cvs.releasePointerCapture(e.pointerId)}catch{}}e.preventDefault();e.stopImmediatePropagation()}}
 for(let [kind,phase]of Object.entries({pointerdown:'down',pointermove:'move',pointerup:'up',pointercancel:'cancel'}))cvs.addEventListener(kind,e=>pointer16(e,phase),true);
 el('scInto16').onclick=()=>doTravel16(true);el('scOut16').onclick=()=>doTravel16(false);el('scUse16').onclick=()=>use16();el('scReset16').onclick=()=>{if(!usable16())return;if(field15.id==='kl_gym'){if(q16('kl_gym').room.getState().moment==='graduation'){gymGradNote236();return}glowDone232('gym-wish');el('scReset16').classList.remove('glow232Button');document.body.classList.remove('glow232Wish');gymWish20?.open();return}q16(field15.id).room.reset();cam16.actions++;feedback16('两块屏均已擦净')};el('flightHint16').onclick=()=>{if(cam16.leg){cam16.leg.start-=cam16.leg.dur;dirty=true}};
 const leaveOrig16=el('fieldLeave15').onclick;el('fieldLeave15').onclick=()=>{if(usable16())doTravel16(false);else leaveOrig16()};
@@ -5997,26 +6080,7 @@ function portalHover230(campus,portal){const S=planGuide202(()=>localSafety19('g
  const ymin=Math.max(35,roof.highest+12);for(let y=ymin;y<=155;y+=5){const p=portal.clone().setY(y),top=p.clone().setY(200);
   if(S.safe(p)&&S.bounds.contains(p,2)&&S.safe.segment(p,top))return {p,portal:portal.toArray(),roof:roof.highest,verticalSafe:true}}
  return null}
-function fixedTripPosition229(f,u){u=Math.max(0,Math.min(1,u));const w=u<.36?sstep(0,.36,u):1-sstep(.64,1,u),h=Math.pow(w,2.38),height=f.peak*h,D=Math.max(1,f.padEye.distanceTo(f.endP));
- const cut=135,ramp=60,above=Math.max(0,height-cut),run=above<ramp?above*above/(2*ramp):above-ramp*.5,total=Math.max(1,f.peak-cut-ramp*.5),x=Math.min(1,run/total);
- // Actual portal-to-portal distance governs the shallow oblique approach. End all lateral travel well above roofs.
- const solve=fraction=>{let c=fraction*D/(1.10*total);return x/(x+(1-x)*Math.max(.025,c))};
- const v=u<.36?.29*solve(.29):u>.64?1-.37*solve(.37):.29+.34*sstep(.36,.64,u),p=f.padEye.clone().lerp(f.endP,v);p.y+=height;return p}
 function fixedTripEndAim229(n,endP,endA){const target=remoteNav203?.id||window.story20Proof?.()?.id,pad=window.landing22Pads?.[target],site=sites15?.[target];let dest=pad?V(...pad.approach):site?.focus?.clone();if(!dest)return endA;let ray=dest.sub(endP),xz=Math.hypot(ray.x,ray.z);if(xz<1)return endA;const yaw=Math.atan2(ray.x,ray.z),pitch=Math.max(-25*cameraRad229,Math.min(12*cameraRad229,Math.atan2(ray.y,xz))),r=Math.max(30,endP.distanceTo(endA));return endP.clone().addScaledVector(V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)),r)}
-function fixedTripAim229(f,u,p,a){
- const base=f.endP.clone().sub(f.padEye),sy=Math.atan2(base.x,base.z),finish=f.endA.clone().sub(f.endP),ey=Math.atan2(finish.x,finish.z),ep=Math.atan2(finish.y,Math.hypot(finish.x,finish.z));
- const start=f.padLook.clone().sub(f.padEye),sp=Math.atan2(start.y,Math.hypot(start.x,start.z)),climb=sstep(0,.23,u),map=sstep(.21,.37,u)*(1-sstep(.63,.80,u));
- const flyPitch=-Math.max(20,Math.min(38,Math.atan2(p.y,Math.max(6200,p.y*1.31))/cameraRad229))*cameraRad229;
- const center=f.dst==='K'?kOverviewAt:V(-55,9,-20),d=center.clone().sub(p),cy=unwrap229(sy,Math.atan2(d.x,d.z)),cp=Math.max(-45*cameraRad229,Math.min(-7*cameraRad229,Math.atan2(d.y,Math.hypot(d.x,d.z))));
- const lay=sstep(.78,.96,u),last=sstep(.90,1,u),finalYaw=unwrap229(cy,ey),flyYaw=sy+(cy-sy)*lay+(finalYaw-cy)*last;
- const down=sstep(.74,.94,u),flyP=sp+(flyPitch-sp)*climb+(cp-flyPitch)*down+(ep-cp)*last;
- // Restore the original north-up city atlas at cruise altitude only; departure and arrival retain safe forward/oblique gaze.
- // The portal's initial ascent is a real vertical column. Face the horizon during this
- // local leg; only after clearing it blend to the authored aerial city-map viewpoint.
- const localRise=u<.36?sstep(135,200,p.y-f.padEye.y):1;
- const north=unwrap229(flyYaw,Math.PI),yaw=flyYaw+(north-flyYaw)*map,pitch=(flyP+(-86*cameraRad229-flyP)*map)*localRise,r=Math.max(20,a.distanceTo(p));
- return p.clone().addScaledVector(V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)),r);
-}
 function guideView201(tr){
  if(!tr||tr.guideView201)return tr;let a=[],prev=0;
  for(let i=0;i<tr.quats.length;i++){let e=new T.Euler().setFromQuaternion(tr.quats[i],'YXZ'),y=e.y;
@@ -6649,7 +6713,7 @@ function autoClick222(m,button){
  }else{
   let route=m.kind==='history'?info.tr:info;
   const start=C.position.clone();setOrb(start,start.clone().addScaledVector(C.getWorldDirection(V()),12));hideTransportInfo();
-  const postAlign=m.kind==='history'?null:guideFinishTurn229(route),preAlign=guideDirectional229(route,{prealign:true,pad:m.kind==='history'});
+  const preAlign=m.kind==='cross'?portalLens279(route):guideDirectional229(route,{prealign:true,pad:m.kind==='history'});
   const arrived=()=>{
    if(m.kind==='history'){
     const restored=autoResume222(autoSnapshot222(snap));autoFinish222('archive-arrived',{restored});if(restored&&!startDiscovery204(info.loc))noticeFix19('已飞抵旧影附近，选择往日旧影查看。');
@@ -6657,7 +6721,7 @@ function autoClick222(m,button){
     const curr=C.position.clone(),q=C.quaternion.clone(),a=curr.clone().addScaledVector(V(0,0,-1).applyQuaternion(q),12);autoFinish222('portal-arrived');
     stick.close();setOrb(curr,a);window.autoPortal222=true;try{startTransit()}finally{window.autoPortal222=false}if(transit)transit.resumeFree204=true;else{exactFlight203=true;try{el('freeFly').click()}finally{exactFlight203=false}}
    }
-  };const cruise=()=>startMotion19(route,false,()=>postAlign?startMotion19(postAlign,false,arrived):arrived());
+  };const cruise=()=>startMotion19(route,false,arrived);
   if(preAlign)startMotion19(preAlign,false,cruise);else cruise();
  }
  autoUI222();dirty=true;return true
@@ -12045,7 +12109,7 @@ const birds=mount('bird','鸟类展区 · 林间的栖枝',[8.965,0,2.661],-Math
  // and let a single-pointer drag manipulate the actual rendered camera, not a queued tour.
  let lookGesture=null;
  const canLook=()=>!!origin&&!job&&(phase==='foyer'||phase==='gallery');
- function lookDelta(dx,dy){if(!dx&&!dy)return;manualView=true;const e=new T.Euler().setFromQuaternion(C.quaternion,'YXZ');e.y+=grabAngle244(dx);e.x=Math.max(-1.35,Math.min(1.35,e.x+grabAngle244(dy)));e.z=0;C.quaternion.setFromEuler(e);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));dirty=true}
+ function lookDelta(dx,dy){if(!dx&&!dy)return;manualView=true;const e=new T.Euler().setFromQuaternion(C.quaternion,'YXZ');e.y+=gazeDelta279(dx);e.x=Math.max(-1.35,Math.min(1.35,e.x+gazeDelta279(dy)));e.z=0;C.quaternion.setFromEuler(e);C.updateMatrixWorld(true);target.copy(C.position).add(C.getWorldDirection(V()).multiplyScalar(8));dirty=true}
  function galleryTap(e){if(!canLook())return;const r=d.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/Math.max(1,r.width)*2-1,1-(e.clientY-r.top)/Math.max(1,r.height)*2),latestLens||C);
    if(phase==='foyer'){if(throughPortal(ray))window.xgScoreCue?.('page');return}
    if(wingMode){
