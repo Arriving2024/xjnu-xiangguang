@@ -225,7 +225,7 @@ const active=()=>!!(enabled&&wanted&&(node&&ctx?.state==="running"||media&&!medi
 const paused=()=>!node&&(!media||media.paused);
 function paint(){const playing=active();const busy=!!(pending&&enabled&&wanted);const state=String(playing||busy?1:0);if(btn.dataset.playing!==state){btn.dataset.playing=state;btn.innerHTML='<svg viewBox="0 0 22 22" aria-hidden="true">'+(state==="1"?sound:muted)+'</svg>';}let label=playing||busy?"静音背景音乐":wanted&&enabled?"恢复背景音乐":"播放背景音乐";btn.title=label;btn.setAttribute("aria-label",fail&&!playing?"播放背景音乐（轻点重试）":label);btn.setAttribute("aria-pressed",String(playing||busy));if(busy)btn.setAttribute("aria-busy","true");else btn.removeAttribute("aria-busy")}
 function place(){initArrangement();
- const dialog=[...document.querySelectorAll("dialog[open]:not(#xgContact):not(#xgCoffee)")].reverse().find(visible);let host=null,loc="",anchor=null;
+ const dialog=[...document.querySelectorAll("dialog[open]:not(#xgContact):not(#xgCoffee):not(#still279)")].reverse().find(visible);let host=null,loc="",anchor=null;
  if(dialog){if(dialog.id==="paper18"&&dialog.querySelector("header")){host=dialog.querySelector("header");loc="paper";anchor=host.querySelector("[data-n18=close]")}else{host=dialog;loc="dialog"}}
  else if(visible(get("northGallery238"))){host=get("northGallery238").querySelector("header");loc="gallery";anchor=host?.querySelector("[data-close]")}
  else if(visible(get("v15nb"))){const head=get("v15nb").querySelector(".nb-head"),close=head?.querySelector(".nb-close");if(head&&close){host=head.querySelector(".nb-music225-group");if(!host){host=document.createElement("span");host.className="nb-music225-group";close.before(host);host.append(close)}loc="notebook";anchor=close}}
